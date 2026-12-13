@@ -50,46 +50,10 @@ if (viewer?.showModal) {
       viewer.showModal();
     });
   }
+  viewer.addEventListener('close', () => image.removeAttribute('src'));
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
   });
-}
-
-// Play the source clip only while it is visible. Keep a manual pause across view changes.
-const video = document.querySelector('.clip video');
-if (video) {
-  const button = document.querySelector('#play');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = !reduced.matches && !navigator.connection?.saveData;
-  let visible = false;
-  function syncClip() {
-    button.classList.toggle('playing', !video.paused);
-    button.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + ' EgoPass preview');
-  }
-  function update() {
-    if (enabled && visible && !document.hidden) {
-      video.play().catch(syncClip);
-    } else {
-      video.pause();
-    }
-  }
-  video.muted = true;
-  video.addEventListener('play', syncClip);
-  video.addEventListener('pause', syncClip);
-  video.addEventListener('error', () => { button.hidden = true; });
-  button.hidden = !!video.error;
-  button.addEventListener('click', () => { enabled = video.paused; update(); });
-  document.addEventListener('visibilitychange', update);
-  reduced.addEventListener('change', () => { enabled = !reduced.matches; update(); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      visible = entries[entries.length - 1].isIntersecting;
-      update();
-    }, {threshold: 0.1}).observe(video);
-  } else {
-    visible = true;
-    update();
-  }
 }
 
 // The study steps and all results are readable in order without scripting.
@@ -108,9 +72,44 @@ document.querySelectorAll('[data-switch]').forEach(group => {
   buttons.forEach((button, i) => {
     const id = group.getAttribute('aria-labelledby') + '-' + i;
     panels[i].id = id;
-    panels[i].setAttribute('aria-live', 'polite');
+    if (!panels[i].parentElement.hasAttribute('aria-live')) panels[i].setAttribute('aria-live', 'polite');
     button.setAttribute('aria-controls', id);
     button.addEventListener('click', () => select(i));
   });
   select(0);
 });
+
+// Equation 98. Read the values from the accessible payoff table itself.
+const game = document.querySelector('[data-game]');
+if (game) {
+  const cells = [...game.querySelectorAll('tbody td')];
+  const readout = game.querySelector('.readout');
+  const buttons = cells.map((cell, i) => {
+    const button = document.createElement('button');
+    const a = Math.floor(i / 3);
+    const b = i % 3;
+    const value = cell.textContent;
+    button.type = 'button';
+    button.textContent = value;
+    button.setAttribute('aria-label', 'Player A chooses ' + a + ', player B chooses ' + b + ', reward ' + value);
+    button.setAttribute('aria-pressed', String(i === 0));
+    button.addEventListener('click', () => {
+      buttons.forEach(other => other.setAttribute('aria-pressed', String(button === other)));
+      readout.querySelector('.label').textContent = 'Player A chooses ' + a + ' · Player B chooses ' + b;
+      readout.querySelector('h3').textContent = 'Shared reward of ' + value;
+      let explanation;
+      if (a === 2 && b === 2) {
+        explanation = 'Both players selected 2. This is the unique optimum. Either player moving away on their own would reduce the shared reward to zero.';
+      } else if (a === 2 || b === 2) {
+        const [first, second] = a === 2 ? ['A', 'B'] : ['B', 'A'];
+        explanation = 'Player ' + second + ' can switch to 2 to reach the optimum of 1. Player ' + first + ' can also recover a reward of 0.9 by switching back to 0 or 1. The same zero reward can lead in either direction.';
+      } else {
+        explanation = 'Each player can switch between 0 and 1 without changing the reward. Switching to 2 alone drops the reward to zero. Both must choose 2 to earn 1.';
+      }
+      readout.querySelector('p:last-child').textContent = explanation;
+    });
+    cell.replaceChildren(button);
+    return button;
+  });
+  game.querySelector('.hint').hidden = false;
+}

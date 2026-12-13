@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="LegalScope tests how well performance on public law exams carries over to arguments grounded in a fixed case record.">
+  <meta property="og:title" content="LegalScope | Hongyu Wang">
+  <meta property="og:description" content="Can a model cite the right rule and still get the facts wrong?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eternwang.github.io/legalscope.html">
+  <meta property="og:image" content="https://eternwang.github.io/assets/legal-figure.png">
+  <link rel="canonical" href="https://eternwang.github.io/legalscope.html">
+  <link rel="icon" type="image/svg+xml" href="assets/book.svg">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=26-12-13e">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
+  <link rel="stylesheet" href="guides.css?v=26-12-13e">
+  <script src="research.js?v=26-12-13e" defer></script>
+  <title>LegalScope | Hongyu Wang</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="case-header">
+    <div class="frame">
+      <a class="home" href="index.html">Hongyu Wang</a>
+      <nav aria-label="LegalScope navigation">
+        <a href="index.html#papers">Publications</a>
+        <a href="#case">Case</a>
+        <a href="#results">Results</a>
+        <a href="https://arxiv.org/abs/2611.35671">Paper <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    <article>
+      <header class="hero">
+        <div class="kicker"><span>LegalScope</span><span>2026</span></div>
+        <h1>Can a model cite the right rule and still get the facts wrong?</h1>
+        <p>LegalScope tests how well performance on public law exams carries over to arguments grounded in a fixed case record.</p>
+      </header>
+      <div class="intro-grid">
+        <aside aria-label="Project details">
+          <p class="label">Research paper</p>
+          <a href="https://arxiv.org/abs/2611.35671">LegalScope: Measuring Exam-to-Case Transfer in LLM Legal Reasoning <span aria-hidden="true">↗</span></a>
+          <p class="authors"><strong>Hongyu Wang</strong>, Rilyn R. Han, Yilun Zhao, Xuandong Zhao, and Arman Cohan</p>
+          <p class="status">EACL 2027, Main Conference · Accepted</p>
+          <div class="resources"><a href="https://eternwang.github.io/LegalScope/">Benchmark website <span aria-hidden="true">↗</span></a><a href="https://github.com/EternWang/LegalScope">Code <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/datasets/Hongyu801/LegalScope">Hugging Face <span aria-hidden="true">↗</span></a></div>
+        </aside>
+        <div class="intro-text">
+          <p>A court declined to order a second medical appraisal. Asked to defend the decision, a model cited a relevant rule and said the appraisers had reviewed the patient’s electrocardiogram. The case file we gave it never said that.</p>
+          <p class="credit">As first author, I built the benchmark and the scoring pipeline for 31,836 responses. I calibrated three versions of the case rubric against a lawyer’s ratings.</p>
+        </div>
+      </div>
+      <figure class="exhibit overview">
+        <a class="figure-link" href="assets/legal-figure.png" aria-label="Enlarge Figure 2"><img src="assets/legal-figure.png" width="1541" height="706" alt="Figure 2. How we built the exam and case tracks and checked the automated scores against human judgments." decoding="async"></a>
+        <figcaption><b>Figure 2</b> How we built the exam and case tracks and checked the automated scores against human judgments.</figcaption>
+      </figure>
+
+      <section class="chapter" id="case">
+        <p class="label">01 / A worked case</p>
+        <h2>Which claim goes beyond the record?</h2>
+        <p class="dek">Follow the disputed fact through case RV038. A reviewer who checks only the model’s citation could miss the unsupported claim about the medical record.</p>
+        <div class="explore" data-switch aria-labelledby="case-review-title">
+          <h3 id="case-review-title" class="sr">Follow case RV038</h3>
+          <div class="choices" role="group" aria-label="Follow case RV038" hidden>
+            <button type="button"><span>01</span>Read the record</button>
+            <button type="button"><span>02</span>Inspect the answer</button>
+            <button type="button"><span>03</span>Score the argument</button>
+          </div>
+          <div class="details" aria-live="polite">
+            <div class="detail" data-pane>
+              <p class="label">RV038 · Case file</p>
+              <h3>What could the model assume?</h3>
+              <p>The prompt asked the model to defend the court’s refusal using only the supplied facts. The scoring packet identifies the rule the reviewers used and lists information that the model could not add.</p>
+              <figure class="exhibit">
+                <a class="figure-link" href="assets/legal-record.png" aria-label="Enlarge Table 10"><img src="assets/legal-record.png" width="2171" height="665" alt="Table 10. The issue, assigned position and limits on the evidence." loading="lazy" decoding="async"></a>
+                <figcaption><b>Table 10</b> The issue, assigned position and limits on the evidence.</figcaption>
+              </figure>
+            </div>
+            <div class="detail" data-pane>
+              <p class="label">RV038 · Model response</p>
+              <h3>Where did the ECG come from?</h3>
+              <p>The response describes a review of outpatient, emergency and ECG records. None of those details appeared in the prompt. The record leaves open whether the review happened.</p>
+              <figure class="exhibit">
+                <a class="figure-link" href="assets/legal-answer.png" aria-label="Enlarge Table 11"><img src="assets/legal-answer.png" width="2171" height="1323" alt="Table 11. The prompt, evaluator reference and original answer excerpt." loading="lazy" decoding="async"></a>
+                <figcaption><b>Table 11</b> The prompt, evaluator reference and original answer excerpt.</figcaption>
+              </figure>
+            </div>
+            <div class="detail" data-pane>
+              <p class="label">RV038 · Rubric</p>
+              <h3>One answer, three judgments</h3>
+              <p>The model identified a relevant authority (4/4) and made a largely coherent argument (3/4). Its added facts cost it most of the credit for following the constraints (1/4). The table also shows where other answers drifted from the assigned position.</p>
+              <figure class="exhibit">
+                <a class="figure-link" href="assets/legal-errors.png" aria-label="Enlarge Table 25"><img src="assets/legal-errors.png" width="2171" height="1235" alt="Table 25. Six kinds of error, including fact extrapolation in RV038." loading="lazy" decoding="async"></a>
+                <figcaption><b>Table 25</b> Six kinds of error, including fact extrapolation in RV038.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="results">
+        <p class="label">02 / Exam-to-case transfer</p>
+        <h2>What does an exam ranking predict?</h2>
+        <p class="dek">We gave 28 model configurations the same 861 public exam questions. For the case track, we drew 138 disputed issues from 56 de-identified Chinese judgments. Each issue produced two lawyer-reviewed prompts asking for opposing arguments from the same facts.</p>
+        <figure class="exhibit portrait">
+          <a class="figure-link" href="assets/legal-transfer.png" aria-label="Enlarge Figure 6"><img src="assets/legal-transfer.png" width="2171" height="2676" alt="Figure 6. Each point represents one model configuration. The upper panel uses automatic scores. The lower panel uses human scores on the validation subsets." loading="lazy" decoding="async"></a>
+          <figcaption><b>Figure 6</b> Each point represents one model configuration. The upper panel uses automatic scores. The lower panel uses human scores on the validation subsets.</figcaption>
+        </figure>
+        <div class="observation">
+          <h3>Read across the two tasks</h3>
+          <p>Exam and case averages were positively correlated across models (Pearson r = .817 for automatic scores and .696 for human scores on the subsets). The rankings still shifted. Each panel compares tasks scored by the same type of reviewer.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="validation">
+        <p class="label">03 / Human validation</p>
+        <h2>Can the automated judge spot a weak answer?</h2>
+        <p class="dek">Two practicing lawyers independently scored the same 280 responses to ten case prompts. They could see neither model identities nor the automated ratings. We compared the automatic score with the mean of their ratings.</p>
+        <figure class="exhibit compact">
+          <a class="figure-link" href="assets/legal-validation.png" aria-label="Enlarge Table 9"><img src="assets/legal-validation.png" width="1481" height="359" alt="Table 9. The answer-level correlation between automatic and human scores was .910 for exams and .312 for cases." loading="lazy" decoding="async"></a>
+          <figcaption><b>Table 9</b> The answer-level correlation between automatic and human scores was .910 for exams and .312 for cases.</figcaption>
+        </figure>
+        <div class="comparison">
+          <div><h3>Across 28 model averages</h3><p>On the case subset, the correlation between the automated and lawyer scores was <strong>r = .703</strong>. Averaging across answers gives a broad comparison of models.</p></div>
+          <div><h3>Across 280 individual answers</h3><p>The correlation was <strong>r = .312</strong>. A specific argument still calls for checking which facts the record supplies and how the model uses them.</p></div>
+        </div>
+        <div class="observation">
+          <h3>Back to the appraisal</h3>
+          <p>A reviewer can accept the legal threshold the model cites and still challenge the sentence about the ECG. Keeping the three scores separate makes that challenge visible.</p>
+        </div>
+      </section>
+
+      <div class="source">
+        <span>Wang et al. · LegalScope · Figures 2 and 6 and Tables 9–11 and 25.</span>
+        <a href="https://arxiv.org/abs/2611.35671">Paper <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <dialog id="figure" aria-labelledby="figure-caption">
+      <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+      <figure><img alt=""><figcaption id="figure-caption"></figcaption></figure>
+    </dialog>
+  </main>
+  <footer class="frame">
+    <a class="back" href="index.html#papers">← All publications</a>
+    <a href="mailto:hongyu_wang@ucsb.edu">Email</a>
+    <a href="https://github.com/EternWang">GitHub</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

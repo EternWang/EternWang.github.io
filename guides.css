@@ -1,0 +1,53 @@
+.resources{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}
+.resources a{font-size:.9rem;color:var(--teal)}
+.hero h1{text-wrap:balance}
+.case-header nav a{white-space:nowrap}
+.skip:focus{position:fixed;top:0;z-index:5}
+.exhibit.portrait{max-width:880px}
+.exhibit.medium{max-width:940px}
+.exhibit.compact{max-width:680px}
+.exhibit.narrow{max-width:530px}
+.explore,.game{display:grid;grid-template-columns:35% minmax(0,1fr);gap:6%;margin:44px 0 0;align-items:start}
+.explore .choices button{font-size:clamp(1.07rem,1.65vw,1.39rem);gap:14px;padding:20px 3px}
+.explore .choices button span{color:inherit}
+.detail,.readout{padding:clamp(22px,2.5vw,36px);background:var(--tint);border-radius:12px}
+.detail+.detail{margin-top:15px}
+.explore:has(.choices:not([hidden])) .detail{margin:0}
+.detail h3,.readout h3{margin:10px 0 13px;line-height:1.2}
+.detail p:last-of-type,.readout p:last-of-type{color:var(--mid)}
+.detail .label,.readout .label{font-size:.86rem;font-weight:550;color:var(--teal)}
+.detail .exhibit{margin-top:22px}
+.detail .exhibit a{padding:10px}
+.detail figcaption,.hint{font-size:.87rem;line-height:1.48;color:var(--mid)}
+.game{grid-template-columns:minmax(270px,40%) minmax(0,1fr);align-items:center}
+.payoffs{width:100%;table-layout:fixed;border-spacing:5px;font-variant-numeric:tabular-nums;font-size:1.2rem}
+.payoffs th,.payoffs caption{font-size:.95rem;color:var(--mid);font-weight:500}
+.payoffs th:first-child,.payoffs thead td{width:12%}
+.payoffs td{padding:0;text-align:center}
+.payoffs tbody td,.payoffs button{background:#eff3f9;border-radius:6px;line-height:3.05}
+.payoffs button{display:block;width:100%;color:var(--ink)}
+.payoffs button[aria-pressed=true]{background:var(--teal);color:white;font-weight:600}
+.payoffs button:hover{box-shadow:0 0 0 2px var(--teal);text-decoration:none}
+.hint{text-align:center;margin-top:8px}
+@media(max-width:880px){
+  .explore .choices button{gap:9px}
+}
+@media(max-width:680px){
+  .case-header nav{gap:12px}
+  .explore,.game{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:24px}
+  .explore .choices button,.explore .choices button:last-child{padding:9px;font-size:.875rem}
+  .detail,.readout{padding:19px}
+  .detail .exhibit a{padding:5px}
+  .payoffs{font-size:1.07rem}
+  .payoffs button{min-height:44px}
+}
+@media(max-width:375px){
+  .case-header nav{gap:9px}
+  .case-header .frame{font-size:.77rem;gap:5px}
+}
+@media print{
+  .explore{display:block}
+  .detail,.readout,.game{break-inside:avoid}
+  .detail+.detail{margin-top:20px!important}
+  .hint{display:none}
+}

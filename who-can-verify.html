@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="When research teams share AI-assisted work, a short handoff can hide what a colleague actually checked and what still needs review.">
+  <meta property="og:title" content="Who Can Verify? | Hongyu Wang">
+  <meta property="og:description" content="What does “references checked” mean to the next person?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eternwang.github.io/who-can-verify.html">
+  <meta property="og:image" content="https://eternwang.github.io/assets/verify-fig1.png">
+  <link rel="canonical" href="https://eternwang.github.io/who-can-verify.html">
+  <link rel="icon" type="image/svg+xml" href="assets/book.svg">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=26-12-13e">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
+  <link rel="stylesheet" href="guides.css?v=26-12-13e">
+  <script src="research.js?v=26-12-13e" defer></script>
+  <title>Who Can Verify? | Hongyu Wang</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="case-header">
+    <div class="frame">
+      <a class="home" href="index.html">Hongyu Wang</a>
+      <nav aria-label="Who Can Verify? navigation">
+        <a href="index.html#papers">Publications</a>
+        <a href="#cases">Cases</a>
+        <a href="#review">Review</a>
+        <a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view">Paper <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    <article>
+      <header class="hero">
+        <div class="kicker"><span>Who Can Verify?</span><span>2026</span></div>
+        <h1>What does “references checked” mean to the next person?</h1>
+        <p>When research teams share AI-assisted work, a short handoff can hide what a colleague actually checked and what still needs review.</p>
+      </header>
+      <div class="intro-grid">
+        <aside aria-label="Project details">
+          <p class="label">Research paper</p>
+          <a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view">Who Can Verify? Failures, Evidence, and Responsibility in AI-Mediated Research <span aria-hidden="true">↗</span></a>
+          <p class="authors">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
+          <p class="status">Manuscript under review</p>
+        </aside>
+        <div class="intro-text">
+          <p>On a public health team, a researcher marked a spreadsheet “references checked” after confirming that the cited papers existed. The lead investigator read that note as confirmation that the studies supported the claims. One paper concerned a different population.</p>
+          <p class="credit">Through interviews with 19 researchers and staff, I traced 17 decisions about using AI-assisted work. For one code repair, I checked a neuroscientist’s and a software engineer’s accounts against the patch to identify what each had verified.</p>
+        </div>
+      </div>
+      <figure class="exhibit overview">
+        <a class="figure-link" href="assets/verify-fig1.png" aria-label="Enlarge Figure 1"><img src="assets/verify-fig1.png" width="1541" height="491" alt="Figure 1. The review identifies what a check requires. The interviews trace who could perform it and act on the result." decoding="async"></a>
+        <figcaption><b>Figure 1</b> The review identifies what a check requires. The interviews trace who could perform it and act on the result.</figcaption>
+      </figure>
+
+      <section class="chapter" id="cases">
+        <p class="label">01 / Interview cases</p>
+        <h2>When is a bibliographic check sufficient?</h2>
+        <p class="dek">Two teams checked the identity of cited papers. The consequences depended on what the next person needed to do. A third case shows what happened when the checker could not obtain the evidence.</p>
+        <div class="explore" data-switch aria-labelledby="handoff-title">
+          <h3 id="handoff-title" class="sr">Three decisions about using research material</h3>
+          <div class="choices" role="group" aria-label="Three decisions about using research material" hidden>
+            <button type="button"><span>01</span>Draft a manuscript</button>
+            <button type="button"><span>02</span>Import a catalogue</button>
+            <button type="button"><span>03</span>Validate a scoring system</button>
+          </div>
+          <div class="details" aria-live="polite">
+            <div class="detail" data-pane>
+              <p class="label">E02 · Public health</p>
+              <h3>A note travels further than the check</h3>
+              <p>When the lead investigator compared the passage with its source, the population mismatch surfaced. The team removed the claim and used the summary only to locate candidate papers pending a passage-by-passage review.</p>
+            </div>
+            <div class="detail" data-pane>
+              <p class="label">E13 · Library</p>
+              <h3>A limited check completes the task</h3>
+              <p>A staff member verified the identity and metadata of the references. The list was ready for import. The team had explicitly assigned interpretation of the papers to someone else.</p>
+            </div>
+            <div class="detail" data-pane>
+              <p class="label">E12 · Education</p>
+              <h3>The evidence sits with a partner</h3>
+              <p>A researcher could see an aggregate agreement report. The partner held the marked scripts needed to inspect disputed categories. The researcher deferred the scoring decision while seeking access.</p>
+            </div>
+          </div>
+        </div>
+        <div class="observation">
+          <h3>What the contrast tells us</h3>
+          <p>The teams worked on different tasks. Their accounts illustrate how a clear division of responsibility can matter, but they cannot establish what changing a handoff would cause.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="patch">
+        <p class="label">02 / Following a code repair</p>
+        <h2>Who decides which peaks count?</h2>
+        <p class="dek">A neuroscience postdoc needed to extract events from a signal. The software engineer could check the calculation. Interpreting the events required another judgment. We traced the division of work through two interviews and the versioned change.</p>
+        <div class="explore" data-switch aria-labelledby="patch-review-title">
+          <h3 id="patch-review-title" class="sr">Follow one repair across two roles</h3>
+          <div class="choices" role="group" aria-label="Follow one repair across two roles" hidden>
+            <button type="button"><span>01</span>Send a reference</button>
+            <button type="button"><span>02</span>Test the conversion</button>
+            <button type="button"><span>03</span>Inspect the events</button>
+          </div>
+          <div class="details" aria-live="polite">
+            <div class="detail" data-pane>
+              <p class="label">E05 · Neuroscience postdoc</p>
+              <h3>Make the expected result inspectable</h3>
+              <p>The postdoc sent the AI-generated extraction code, a trace worked out by hand and the expected units. The engineer could now compare the transformation with an independent reference.</p>
+            </div>
+            <div class="detail" data-pane>
+              <p class="label">E05 · Research software engineer</p>
+              <h3>Repair one operation</h3>
+              <p>The engineer identified a unit conversion error, returned a patch and added a regression test. The test established whether the code converted the quantities correctly.</p>
+            </div>
+            <div class="detail" data-pane>
+              <p class="label">E05 · Neuroscience postdoc</p>
+              <h3>Decide whether to use the repair</h3>
+              <p>The postdoc reran the analysis and inspected the events before adopting the change. Which peaks counted as biological events remained the postdoc’s decision.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="exhibit portrait">
+          <a class="figure-link" href="assets/verify-cases.png" aria-label="Enlarge Table 22"><img src="assets/verify-cases.png" width="2171" height="1796" alt="Table 22. All 17 decisions. Eight rest on retrospective accounts alone. The table distinguishes those from cases supported by shared materials or linked accounts." loading="lazy" decoding="async"></a>
+          <figcaption><b>Table 22</b> All 17 decisions. Eight rest on retrospective accounts alone. The table distinguishes those from cases supported by shared materials or linked accounts.</figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter" id="review">
+        <p class="label">03 / Scoping review</p>
+        <h2>How often is the proposed check itself tested?</h2>
+        <p class="dek">The review covered 1,600 sources. We extracted 4,548 failure episodes from 1,233 of them and recorded 5,848 proposed or implemented responses. For each response, we asked what comparison could show whether it worked.</p>
+        <figure class="exhibit">
+          <a class="figure-link" href="assets/verify-fig2.png" aria-label="Enlarge Figure 2"><img src="assets/verify-fig2.png" width="2171" height="748" alt="Figure 2. Selection of studies and extraction of failure episodes. One study could contribute several episodes." loading="lazy" decoding="async"></a>
+          <figcaption><b>Figure 2</b> Selection of studies and extraction of failure episodes. One study could contribute several episodes.</figcaption>
+        </figure>
+        <div class="observation">
+          <h3>A missing comparison</h3>
+          <p>Of 956 recommendations for human review, 241 specified both what to check and what to compare it against. Only 17 evaluated human review against a comparison.</p>
+        </div>
+        <figure class="exhibit">
+          <a class="figure-link" href="assets/verify-fig3.png" aria-label="Enlarge Figure 3"><img src="assets/verify-fig3.png" width="2171" height="838" alt="Figure 3. The darkest segment shows how often a response was evaluated against a comparison, by failure family and type of response." loading="lazy" decoding="async"></a>
+          <figcaption><b>Figure 3</b> The darkest segment shows how often a response was evaluated against a comparison, by failure family and type of response.</figcaption>
+        </figure>
+        <div class="observation">
+          <h3>What the bars measure</h3>
+          <p>The review found that 23.3% of tool changes and 4.7% of practice changes had been evaluated against a comparison. These percentages describe the available evaluations. They do not measure how often either approach succeeded.</p>
+        </div>
+        <div class="observation">
+          <h3>What a handoff should carry</h3>
+          <p>For the public health summary, a useful note would specify that the citations resolved, that the study populations still needed checking, and who could withhold a claim from the manuscript.</p>
+        </div>
+      </section>
+
+      <div class="source">
+        <span>Zhao et al. · Who Can Verify? · Figures 1–3 and Table 22.</span>
+        <a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view">Paper <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <dialog id="figure" aria-labelledby="figure-caption">
+      <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+      <figure><img alt=""><figcaption id="figure-caption"></figcaption></figure>
+    </dialog>
+  </main>
+  <footer class="frame">
+    <a class="back" href="index.html#papers">← All publications</a>
+    <a href="mailto:hongyu_wang@ucsb.edu">Email</a>
+    <a href="https://github.com/EternWang">GitHub</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>
