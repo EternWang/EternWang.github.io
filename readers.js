@@ -3,7 +3,7 @@
 // and accounts opening the required evidence, for the lower or higher use.
 const scenarios = [
   ['S01 · Related work', 'Discuss', 'Submit', [24, 4.0, 12, 18, 17], [24, 5.6, 9, 52, 17],
-    'The lab slide could flag uncertain references. Submitting the passage required checking each citation against the claim it supported. In both conditions, 17% opened the relevant source evidence.'],
+    'A slide for lab discussion could flag uncertain references. Submitting the passage required checking each citation against the claim it supported. In both conditions, 17% opened the evidence needed for submission.'],
   ['S04 · School evidence', 'Discuss', 'Select schools', [25, 3.2, 26, 16, 28], [24, 4.5, 14, 30, 21],
     'Choosing schools required comparing the study context with candidate schools. Participants opened more items, yet a smaller share of those items addressed that comparison.'],
   ['S06 · Survey coverage', 'Discuss', 'Reallocate', [24, 3.6, 28, 12, 33], [24, 5.3, 17, 52, 29],
@@ -19,10 +19,10 @@ const scenarios = [
 // Table 22. The positions below follow the rows in the original PDF,
 // including the shorter entries for decisions such as E01 and E08.
 const episodes = [
-  ['Catalogue search', 'Accepted', 'M', 'A researcher used AI suggestions to search a historical catalogue. With direct access to the records, they could inspect the results, read the sources and decide which search terms to keep.'],
+  ['Catalog search', 'Accepted', 'M', 'A researcher used AI suggestions to search a historical catalog. With direct access to the records, they could inspect the results, read the sources and decide which search terms to keep.'],
   ['Public health summary', 'Restricted', 'ML', 'One researcher confirmed that citations resolved. The lead compared a passage with its source, found a population mismatch and stopped the claim from going into the manuscript.'],
   ['Materials science', 'Repaired', 'M', 'A colleague obtained the source paper and compared it with the summary alongside the researcher who made the decision. They discussed the correction without a written record of the check.'],
-  ['Interview summaries', 'Abandoned', 'A', 'The researcher held the transcripts, compared them with the generated summaries and decided against using the summaries. Access to the evidence made rejection possible.'],
+  ['Interview summaries', 'Abandoned', 'A', 'The researcher compared the generated summaries with the original interview transcripts and decided to set the summaries aside.'],
   ['Neuroscience code', 'Repaired', 'ML', 'An engineer checked the transformation against a hand-worked trace. The postdoc inspected the resulting events and decided which peaks counted. A versioned change and a task note preserved that division.'],
   ['Ecological data', 'Accepted', 'M', 'The researcher checked a diagnostic plot against known site values, units and grouping. The methods section recorded the use of AI. Details of the check came from the interview.'],
   ['Interpretive coding', 'Restricted', 'A', 'The researcher compared suggested codes with the passages. Multiple readings were defensible, and there was no single reference label. The researcher limited the use of the suggestions.'],
@@ -31,14 +31,14 @@ const episodes = [
   ['Biomedical annotations', 'Accepted', 'M', 'Specialists independently labeled examples. The researcher compared those labels with the pipeline’s output across categories and documented the check in a validation worksheet and the methods section.'],
   ['Ambiguous speech', 'Repaired', 'M', 'Human adjudication revealed drift in the labels assigned to ambiguous utterances. The researcher revised the prompt, checked it again and recorded the work in private notes.'],
   ['Educational scoring', 'Unresolved', 'A', 'An aggregate agreement report concealed disagreements within categories. A project partner held the marked scripts, so the researcher deferred the decision.'],
-  ['Catalogue import', 'Accepted', 'A', 'The checker confirmed each record’s identity and metadata and approved the import. Under the agreed division of work, the research team retained responsibility for interpreting the papers.'],
+  ['Catalog import', 'Accepted', 'A', 'The checker confirmed each record’s identity and metadata and approved the import. Under the agreed division of work, the research team retained responsibility for interpreting the papers.'],
   ['Health score', 'Restricted', 'M', 'The researcher compared the validation cohort with the population proposed for use. Without data for the target population, they restricted the score to exploratory work.'],
   ['Engineering analysis', 'Repaired', 'A', 'The checker compared the code with the assumptions of the task and returned the analysis for correction. The corrected method was run again.'],
   ['Model as a judge', 'Abandoned', 'A', 'A researcher compared the model’s judgments with an answer key, found errors shared by models and rejected the proposed use of the judge.'],
   ['Psychology item ranking', 'Accepted', 'M', 'The researcher inspected how items were ranked and accepted the ranking for navigation. People later scored the selected items. A workflow note preserved that boundary.']
 ];
 const rowEdges = [241, 256.5, 278.3, 293, 307.8, 329.5, 344.4, 366.1, 380.9, 395.6, 417.5, 439.25, 461, 482.7, 504.5, 526.25, 548, 571.5];
-const basis = {A: 'Interview account only', M: 'Interview and shared materials', ML: 'Two linked accounts and shared materials'};
+const basis = {A: 'Interview only', M: 'Interview and shared materials', ML: 'Two linked accounts and shared materials'};
 
 function drawRow(reader, top, height) {
   const row = reader.querySelector('.row-focus');
@@ -118,8 +118,15 @@ if (odds) {
 // Keep the section links usable without scripting, including deep links.
 const sectionLinks = [...document.querySelectorAll('.case-header nav a[href^="#"]')];
 const chapters = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+const header = document.querySelector('.case-header');
+if (header && 'ResizeObserver' in window) {
+  // The navigation can wrap when a reader uses a larger default font.
+  new ResizeObserver(() => {
+    document.documentElement.style.scrollPaddingTop = header.offsetHeight + 10 + 'px';
+  }).observe(header);
+}
 function updateNavigation() {
-  const marker = Math.min(190, innerHeight / 3);
+  const marker = Math.max(header.offsetHeight + 16, Math.min(190, innerHeight / 3));
   const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
   const active = atEnd ? chapters[chapters.length - 1]
     : chapters.filter(section => section.getBoundingClientRect().top <= marker).pop();

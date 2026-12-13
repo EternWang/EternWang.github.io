@@ -15,8 +15,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <link rel="preload" href="assets/fonts/stix-two.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13k">
-  <script src="research.js?v=26-12-13g" defer></script>
+  <link rel="stylesheet" href="style.css?v=26-12-13r">
+  <script src="research.js?v=26-12-13r" defer></script>
   <title>Hongyu Wang | Research</title>
 </head>
 <body id="top">
@@ -65,7 +65,7 @@
     <section class="section about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
       <div class="bio">
-        <p>I study how models reason from evidence and how people verify AI-generated claims before acting on them. <a href="https://eternwang.github.io/LegalScope/">LegalScope</a> (EACL 2027) tests whether models that score well on legal exams can build arguments grounded in case records. <a href="egopass.html">EgoPass-Bench</a>, which I led as first author, examines whether models can identify objects that may obstruct the camera wearer’s path in first-person video. I also study how researchers decide what to check and how they communicate what remains uncertain.</p>
+        <p>I study how AI models reason from evidence and how people decide when to rely on their answers. My first-author work includes <a href="https://eternwang.github.io/LegalScope/">LegalScope</a> (EACL 2027), a study of whether legal exam scores predict how well models argue from case records, and <a href="egopass.html">EgoPass-Bench</a>, a benchmark for identifying obstacles in first-person video. I also study what researchers verify before using AI-generated material and how they tell colleagues which claims still need checking.</p>
         <p>I work with <a href="https://armancohan.com/">Arman Cohan</a> and <a href="https://yilunzhao.github.io/">Yilun Zhao</a> at the Yale NLP Lab and with <a href="https://hua-shen.org/">Hua Shen</a> at NYU Shanghai’s BiAlign Lab. I earned my B.A. in Physics from UC Santa Barbara, where <a href="https://xuandongzhao.github.io/">Xuandong Zhao</a> and <a href="https://eric-xw.github.io/">Xin (Eric) Wang</a> advised my research. Outside the lab, I play the violin and volunteer in community music and educational outreach programs.</p>
       </div>
     </section>
@@ -82,57 +82,57 @@
       <div id="results" class="sr" role="status"></div>
       <div id="papers-list">
         <article class="paper" id="legal" data-topic="Model evaluation">
-          <a class="thumb figure-link" href="assets/legal-figure.png" aria-label="Enlarge LegalScope, Figure 2. Construction of the exam and case benchmarks and verification of the scores."><img src="assets/legal-figure.png" alt="LegalScope, Figure 2. Construction of the exam and case benchmarks and verification of the scores."></a>
+          <a class="thumb figure-link" href="assets/legal-figure.png" aria-label="Enlarge LegalScope, Figure 2. Construction of the exam and case benchmarks and verification of the scores."><img src="assets/legal-figure.png" srcset="assets/responsive/legal-figure-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="LegalScope, Figure 2. Construction of the exam and case benchmarks and verification of the scores."></a>
           <div class="citation">
             <h3>LegalScope: Measuring Exam-to-Case Transfer in LLM Legal Reasoning</h3>
             <p class="authors"><strong>Hongyu Wang</strong>, Rilyn R. Han, Yilun Zhao, Xuandong Zhao, and Arman Cohan</p>
             <p class="venue"><em>EACL 2027, Main Conference · Accepted</em></p>
-            <div class="refs"><a href="https://arxiv.org/abs/2611.35671">Paper</a><a href="https://eternwang.github.io/LegalScope/">Project</a><a href="https://github.com/EternWang/LegalScope">Code</a><a href="https://huggingface.co/datasets/Hongyu801/LegalScope">Hugging Face</a></div>
+            <div class="refs"><a href="https://arxiv.org/abs/2611.35671" aria-label="Paper · LegalScope">Paper</a><a href="https://eternwang.github.io/LegalScope/" aria-label="Project · LegalScope">Project</a><a href="https://github.com/EternWang/LegalScope" aria-label="Code · LegalScope">Code</a><a href="https://huggingface.co/datasets/Hongyu801/LegalScope" aria-label="Hugging Face · LegalScope">Hugging Face</a></div>
           </div>
         </article>
         <article class="paper" id="ego" data-topic="Model evaluation">
-          <a class="thumb figure-link" href="assets/egopass-fig1.png" aria-label="View the full EgoPass-Bench Figure 1"><img src="assets/ego-cover.jpg" width="582" height="353" alt="EgoPass-Bench, Figure 1. The wearer’s path and a car’s trajectory intersect. The timing of their movements matters for passage."></a>
+          <a class="thumb figure-link" href="assets/egopass-fig1.png" aria-label="View the full EgoPass-Bench Figure 1"><img src="assets/ego-cover.jpg" srcset="assets/responsive/ego-cover-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" width="582" height="353" alt="EgoPass-Bench, Figure 1. The wearer’s path and a car’s trajectory intersect. The timing of their movements matters for passage."></a>
           <div class="citation">
             <h3>EgoPass-Bench: Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video</h3>
             <p class="authors"><strong>Hongyu Wang</strong>, Chuhan Li, Congjin Xu, Xuandong Zhao, and Hua Shen</p>
             <p class="venue"><em>arXiv 2026</em></p>
-            <div class="refs"><a href="https://arxiv.org/abs/2611.24995">Paper</a><a href="egopass.html">Project</a></div>
+            <div class="refs"><a href="https://arxiv.org/abs/2611.24995" aria-label="Paper · EgoPass-Bench">Paper</a><a href="egopass.html" aria-label="Project · EgoPass-Bench">Project</a></div>
           </div>
         </article>
         <article class="paper" id="join" data-topic="Human–AI interaction">
-          <a class="thumb figure-link" href="assets/labbridge-fig1.png" aria-label="Enlarge What Does Joining Require?, Figure 1. The formative study, LabBridge evaluations and findings."><img src="assets/labbridge-fig1.png" alt="What Does Joining Require?, Figure 1. The formative study, LabBridge evaluations and findings."></a>
+          <a class="thumb figure-link" href="assets/labbridge-fig1.png" aria-label="Enlarge What Does Joining Require?, Figure 1. The formative study, LabBridge evaluations and findings."><img src="assets/labbridge-fig1.png" srcset="assets/responsive/labbridge-fig1-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="What Does Joining Require?, Figure 1. The formative study, LabBridge evaluations and findings."></a>
           <div class="citation">
             <h3>What Does Joining Require? Making Assumptions Correctable in AI-Assisted Research Entry</h3>
             <p class="authors">M. Chen, Y. Hou, <strong>H. Wang</strong>, C. Qu, A. Cohan, H. Shen, and Y. Zhao</p>
             <p class="venue"><em>Manuscript under review</em></p>
-            <div class="refs"><a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view">Paper</a><a href="labbridge.html">Project</a></div>
+            <div class="refs"><a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view" aria-label="Paper · LabBridge">Paper</a><a href="labbridge.html" aria-label="Project · LabBridge">Project</a></div>
           </div>
         </article>
         <article class="paper" id="enough" data-topic="Human–AI interaction">
-          <a class="thumb figure-link" href="assets/enough-fig1.png" aria-label="Enlarge Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."><img src="assets/enough-fig1.png" alt="Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."></a>
+          <a class="thumb figure-link" href="assets/enough-fig1.png" aria-label="Enlarge Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."><img src="assets/enough-fig1.png" srcset="assets/responsive/enough-fig1-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."></a>
           <div class="citation">
             <h3>Enough for What? Early-Career Researchers’ Verification of AI-Assisted Research</h3>
             <p class="authors">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
             <p class="venue"><em>Manuscript under review</em></p>
-            <div class="refs"><a href="https://drive.google.com/file/d/1d85LqymYsPE61K7IGheutxOIAYKpoioH/view">Paper</a><a href="enough-for-what.html">Project</a></div>
+            <div class="refs"><a href="https://drive.google.com/file/d/1d85LqymYsPE61K7IGheutxOIAYKpoioH/view" aria-label="Paper · Enough for What?">Paper</a><a href="enough-for-what.html" aria-label="Project · Enough for What?">Project</a></div>
           </div>
         </article>
         <article class="paper" id="verify" data-topic="Human–AI interaction">
-          <a class="thumb figure-link" href="assets/verify-fig1.png" aria-label="Enlarge Who Can Verify?, Figure 1. Evidence, roles and authority needed to verify a research decision."><img src="assets/verify-fig1.png" alt="Who Can Verify?, Figure 1. Evidence, roles and authority needed to verify a research decision."></a>
+          <a class="thumb figure-link" href="assets/verify-fig1.png" aria-label="Enlarge Who Can Verify?, Figure 1. Evidence, roles and authority needed to verify a research decision."><img src="assets/verify-fig1.png" srcset="assets/responsive/verify-fig1-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="Who Can Verify?, Figure 1. Evidence, roles and authority needed to verify a research decision."></a>
           <div class="citation">
             <h3>Who Can Verify? Failures, Evidence, and Responsibility in AI-Mediated Research</h3>
             <p class="authors">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
             <p class="venue"><em>Manuscript under review</em></p>
-            <div class="refs"><a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view">Paper</a><a href="who-can-verify.html">Project</a></div>
+            <div class="refs"><a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view" aria-label="Paper · Who Can Verify?">Paper</a><a href="who-can-verify.html" aria-label="Project · Who Can Verify?">Project</a></div>
           </div>
         </article>
         <article class="paper" id="bandits" data-topic="Statistical learning">
-          <a class="thumb figure-link" href="assets/bandit-figure.png" aria-label="Enlarge Common-reward bandits, appendix Figure 1. Learning trajectories and the probability of reaching an optimal action profile."><img src="assets/bandit-figure.png" alt="Common-reward bandits, appendix Figure 1. Learning trajectories and the probability of reaching an optimal action profile."></a>
+          <a class="thumb figure-link" href="assets/bandit-figure.png" aria-label="Enlarge Common-reward bandits, appendix Figure 1. Learning trajectories and the probability of reaching an optimal action profile."><img src="assets/bandit-figure.png" srcset="assets/responsive/bandit-figure-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="Common-reward bandits, appendix Figure 1. Learning trajectories and the probability of reaching an optimal action profile."></a>
           <div class="citation">
             <h3>Characterizing Oblivious Common-Reward Multi-Player Bandits: Universal Stationarity, Coordination Traps, and Certified Global Rates</h3>
             <p class="authors">Mingxiao Li, Wenhai Lai, and <strong>Hongyu Wang</strong></p>
             <p class="venue"><em>arXiv 2026</em></p>
-            <div class="refs"><a href="https://arxiv.org/abs/2610.29673">Paper</a><a href="bandits.html">Project</a></div>
+            <div class="refs"><a href="https://arxiv.org/abs/2610.29673" aria-label="Paper · Common-reward bandits">Paper</a><a href="bandits.html" aria-label="Project · Common-reward bandits">Project</a></div>
           </div>
         </article>
       </div>
@@ -145,25 +145,25 @@
         <article class="entry" id="nyu">
           <p class="date">Aug 2026 – <span>Present</span></p>
           <div><h3>NYU Shanghai BiAlign Lab</h3>
-            <p>Research collaborator with Hua Shen · How researchers verify AI outputs and how creators evaluate AI-assisted edits.</p>
+            <p><span class="position">Research collaborator with Hua Shen</span> I designed a preregistered experiment on how researchers check AI outputs. In a separate study with 64 game creators, I compared four interfaces for checking whether AI-assisted edits preserved gameplay goals.</p>
           </div>
         </article>
         <article class="entry" id="yale">
           <p class="date">Jan 2026 – <span>Present</span></p>
           <div><h3>Yale NLP Lab</h3>
-            <p>Research assistant with Yilun Zhao, advised by Arman Cohan · Legal reasoning, joining research labs and how edits to AI instructions affect model behavior.</p>
+            <p><span class="position">Research assistant with Yilun Zhao, advised by Arman Cohan</span> I developed LegalScope and co-designed <a href="labbridge.html">LabBridge</a>. In a study with 24 participants, I examined how people predict an AI agent’s behavior on new inputs after revising its instructions.</p>
           </div>
         </article>
         <article class="entry">
           <p class="date">Mar 2026 – <span>Nov 2026</span></p>
           <div><h3>UCSB NLP Group</h3>
-            <p>Research assistant with Chuhan Li, advised by Xuandong Zhao and Xin (Eric) Wang · First-person video understanding and human evaluation for EgoPass-Bench.</p>
+            <p><span class="position">Research assistant with Chuhan Li, advised by Xuandong Zhao and Xin (Eric) Wang</span> I designed 394 pairs of questions for EgoPass-Bench. Each pair tests whether a model can recognize an object’s motion and judge its effect on a pedestrian’s path.</p>
           </div>
         </article>
         <article class="entry">
           <p class="date">Jun 2025 – <span>Nov 2026</span></p>
           <div><h3>Dalian University of Technology</h3>
-            <p>Teaching assistant and research collaborator with Wenhai Lai · Graduate teaching in statistical learning and experiments on multi-agent learning with shared rewards.</p>
+            <p><span class="position">Teaching assistant and research collaborator with Wenhai Lai</span> I assisted with a graduate course in statistical learning and ran experiments on how independent agents learn from a shared reward.</p>
           </div>
         </article>
       </div>
@@ -175,7 +175,7 @@
         <article class="entry">
           <p class="date">Jul 2026 – <span>Present</span></p>
           <div><h3>University of Colorado Boulder</h3>
-            <p>Non-degree graduate coursework in artificial intelligence · Algorithms, Markov chains and Monte Carlo methods.</p>
+            <p>Non-degree graduate coursework in artificial intelligence, including algorithms, Markov chains and Monte Carlo methods.</p>
           </div>
         </article>
         <article class="entry">

@@ -50,8 +50,8 @@
 }
 @media(max-width:600px){
   .sequence .figure-link{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .sequence .figure-link img{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
-  .sequence .figure-link::before,.sequence .figure-link::after{display:block;content:"";aspect-ratio:262/491;background:url(assets/ego-frames.jpg) no-repeat 38.9% 50% / auto 100%}
+  .sequence .figure-link img{position:absolute;width:1px;height:1px;clip-path:inset(50%);object-fit:contain}
+  .sequence .figure-link::before,.sequence .figure-link::after{display:block;content:"";aspect-ratio:262/491;background:url(assets/responsive/ego-frames-1637.webp) no-repeat 38.9% 50% / auto 100%}
   .sequence .figure-link::after{background-position:100% 50%}
   .small-note{display:inline}
   .wide-note{display:none}

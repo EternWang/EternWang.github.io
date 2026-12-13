@@ -19,7 +19,7 @@ if (list) {
       } else {
         list.append(...papers);
       }
-      document.querySelector('#results').textContent = grouped ? 'Six papers grouped by topic' : 'All papers';
+      document.querySelector('#results').textContent = grouped ? papers.length + ' papers grouped by topic' : 'All papers';
     });
   }
   document.querySelector('.pub-tools').hidden = false;
@@ -41,21 +41,40 @@ if (viewer?.showModal) {
   size.type = 'button';
   size.className = 'size-toggle';
   viewer.prepend(size);
-  function centerSelection() {
+  // Keep the tapped part of a figure in view, or follow the selected table row.
+  let point = null;
+  function positionImage() {
+    if (!point || !image.naturalWidth) return;
     const marker = frame.querySelector('.row-focus');
-    if (marker) zoom.scrollTop = marker.offsetTop + (marker.offsetHeight - zoom.clientHeight) / 2;
+    const y = marker ? marker.offsetTop + marker.offsetHeight / 2 : image.height * point.y;
+    zoom.scrollTo(image.width * point.x - zoom.clientWidth / 2, y - zoom.clientHeight / 2);
   }
-  function setZoom(expanded) {
+  function setZoom(expanded, event) {
     size.textContent = expanded ? 'Fit to window' : 'Full size';
     zoom.setAttribute('aria-label', size.textContent);
+    if (expanded) {
+      const box = image.getBoundingClientRect();
+      point = event.currentTarget === zoom && event.detail && box.width && box.height
+        ? { x: (event.clientX - box.left) / box.width, y: (event.clientY - box.top) / box.height }
+        : { x: 0.5, y: 0.5 };
+    } else {
+      point = null;
+    }
     zoom.setAttribute('aria-pressed', String(expanded));
-    zoom.scrollTo(0, 0);
-    if (expanded) centerSelection();
+    if (expanded) positionImage();
+    else zoom.scrollTo(0, 0);
   }
-  const toggleZoom = () => setZoom(zoom.getAttribute('aria-pressed') !== 'true');
+  const toggleZoom = event => setZoom(!point, event);
   zoom.addEventListener('click', toggleZoom);
   size.addEventListener('click', toggleZoom);
-  image.addEventListener('load', centerSelection);
+  image.addEventListener('load', positionImage);
+  zoom.addEventListener('keydown', event => {
+    if (!point) return;
+    const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!move) return;
+    event.preventDefault();
+    zoom.scrollBy(move[0] * zoom.clientWidth / 4, move[1] * zoom.clientHeight / 4);
+  });
   for (const link of document.querySelectorAll('.figure-link')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -74,9 +93,16 @@ if (viewer?.showModal) {
       viewer.scrollTop = 0;
     });
   }
-  viewer.addEventListener('close', () => image.removeAttribute('src'));
+  viewer.addEventListener('close', () => {
+    if (viewer.open) return;
+    point = null;
+    image.removeAttribute('src');
+  });
   viewer.addEventListener('click', event => {
-    if (event.target === viewer) viewer.close();
+    if (event.target !== viewer) return;
+    const bounds = viewer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
   });
 }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="EgoPass-Bench tests whether video models can identify which objects affect a pedestrian’s path. Explore the five tasks, try a question and see the benchmark results.">
   <meta property="og:title" content="EgoPass-Bench | Hongyu Wang">
   <meta property="og:description" content="Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video">
@@ -15,13 +15,13 @@
   <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13k">
-  <link rel="stylesheet" href="labbridge.css?v=26-12-13m">
-  <link rel="stylesheet" href="guides.css?v=26-12-13m">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13m">
-  <script src="research.js?v=26-12-13g" defer></script>
-  <script src="readers.js?v=26-12-13k" defer></script>
-  <link rel="stylesheet" href="egopass.css?v=26-12-13m">
+  <link rel="stylesheet" href="style.css?v=26-12-13r">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13r">
+  <link rel="stylesheet" href="guides.css?v=26-12-13r">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13r">
+  <script src="research.js?v=26-12-13r" defer></script>
+  <script src="readers.js?v=26-12-13r" defer></script>
+  <link rel="stylesheet" href="egopass.css?v=26-12-13r">
   <script src="egopass.js?v=26-12-13k" defer></script>
   <title>EgoPass-Bench | Hongyu Wang</title>
 </head>
@@ -49,7 +49,7 @@
           <p class="byline"><strong>Hongyu Wang</strong>, Chuhan Li, Congjin Xu, Xuandong Zhao, and Hua Shen</p>
         </div>
         <figure class="exhibit">
-          <a class="figure-link" href="assets/egopass-fig1.png" aria-label="Open the complete Figure 1"><img src="assets/ego-path.jpg" fetchpriority="high" width="1454" height="880" alt="Figure 1. A pedestrian and a car approach a shared point. Time markers trace when each would reach it."></a>
+          <a class="figure-link" href="assets/egopass-fig1.png" aria-label="Open the complete Figure 1"><img src="assets/ego-path.jpg" srcset="assets/responsive/ego-path-1024.webp 1024w, assets/ego-path.jpg 1454w" sizes="(max-width: 800px) 93vw, (max-width: 1100px) 47vw, 544px" fetchpriority="high" width="1454" height="880" alt="Figure 1. A pedestrian and a car approach a shared point. Time markers trace when each would reach it."></a>
           <figcaption><b>Figure 1</b> Two paths cross. Will the car and the pedestrian arrive at the same time?</figcaption>
         </figure>
       </header>
@@ -57,16 +57,16 @@
       <section class="chapter" id="tasks">
         <p class="label">01 / Benchmark</p>
         <h2>One scene, five questions</h2>
-        <p class="dek">An object can stay still and become harder to pass as the wearer approaches. EgoPass-Bench tests this distinction with 2,201 questions across 284 clips recorded with smart glasses. The first four tasks offer answer choices. The fifth asks the model to identify relevant objects on its own.</p>
+        <p class="dek">The pole and the scooter are both stationary. Only the pole lies in the wearer’s path. EgoPass-Bench tests this distinction with 2,201 questions across 284 clips recorded with smart glasses. The first four tasks use multiple choice. In the fifth, the model must find the relevant objects on its own.</p>
         <div class="task-view">
           <figure class="exhibit">
-            <a class="figure-link" href="assets/ego-motion.jpg" aria-label="Enlarge Figure 2"><img src="assets/ego-motion.jpg" width="2261" height="1002" alt="Figure 2. Six frames show the wearer moving forward and turning the camera. A white pole is on the sidewalk and a white scooter is on the road." loading="lazy"></a>
-            <figcaption><b>Figure 2</b> The white scooter is outlined in blue and the pole in red.</figcaption>
+            <a class="figure-link" href="assets/ego-motion.jpg" aria-label="Enlarge Figure 2"><img src="assets/ego-motion.jpg" srcset="assets/responsive/ego-motion-1216.webp 1216w, assets/ego-motion.jpg 2261w" sizes="(max-width: 960px) 91vw, 520px" fetchpriority="low" width="2261" height="1002" alt="Figure 2. Six frames show the wearer moving forward and turning the camera. A white pole is on the sidewalk and a white scooter is on the road." loading="lazy"></a>
+            <figcaption><b>Figure 2</b> Blue marks the scooter and red marks the pole.</figcaption>
           </figure>
           <ol class="task-list">
             <li><h3>Is the wearer moving?</h3><p>Yes. The wearer is walking forward.</p></li>
             <li><h3>Does the wearer turn or just look to the side?</h3><p>The camera turns as the wearer continues straight ahead.</p></li>
-            <li><h3>Is the white scooter moving?</h3><p>The scooter is stationary.</p></li>
+            <li><h3>Is the white scooter moving?</h3><p>No. It stays in the same place as the camera moves.</p></li>
             <li><h3>How does the scooter affect passage at 0 and 2 seconds?</h3><p>It does not affect the wearer’s path at either time.</p></li>
             <li><h3>Which objects need more or less attention?</h3><p>From 0 to 1.5 seconds, the white pole ahead requires more attention as the wearer approaches.</p></li>
           </ol>
@@ -78,7 +78,7 @@
         <h2>An approaching pedestrian</h2>
         <p class="dek">Compare the space around the pedestrian outlined in orange at 16.0 and 17.5 seconds.</p>
         <figure class="exhibit sequence">
-          <a class="figure-link" href="assets/ego-frames.jpg" aria-label="Enlarge the six frames from Figure 3"><img src="assets/ego-frames.jpg" width="1637" height="491" loading="lazy" alt="Six views of a pedestrian approaching and stepping to the left. The space to the right opens between 16.0 and 17.5 seconds."></a>
+          <a class="figure-link" href="assets/ego-frames.jpg" aria-label="Enlarge the six frames from Figure 3"><img src="assets/ego-frames.jpg" srcset="assets/responsive/ego-frames-1637.webp 1637w" sizes="(max-width: 1100px) 90vw, 1000px" width="1637" height="491" loading="lazy" alt="Six views of a pedestrian approaching and stepping to the left. The space to the right opens between 16.0 and 17.5 seconds."></a>
           <figcaption><b>Figure 3</b> <span class="wide-note">Six frames at half-second intervals.</span><span class="small-note">The two comparison frames. Tap to view all six.</span></figcaption>
         </figure>
         <div class="question">
@@ -92,7 +92,7 @@
             </div>
           </div>
           <div class="answer" aria-live="polite" aria-atomic="true">
-            <p class="hint-text" hidden>Select an answer to compare your judgment with the reference and see how eight models responded.</p>
+            <p class="hint-text" hidden>Choose an answer to see the reference and the predictions of eight video models.</p>
             <div class="explanation">
               <div class="answer-label">Reference answer · D</div>
               <h3>The pedestrian yields.</h3>
@@ -107,19 +107,19 @@
       <section class="chapter" id="results">
         <h2>Results</h2>
         <figure class="exhibit">
-          <a class="figure-link" href="assets/ego-table2.png" aria-label="Enlarge Table 2"><img src="assets/ego-table2.png" width="1998" height="1035" alt="Table 2. Performance of 14 visual configurations and three baselines without visual history." loading="lazy"></a>
-          <figcaption><b>Table 2</b> Each visual model sees only the current clip, as ordered frames or native video. Scores are percentages.</figcaption>
+          <a class="figure-link" href="assets/ego-table2.png" aria-label="Enlarge Table 2"><img src="assets/ego-table2.png" width="1998" height="1035" alt="Table 2. All 14 visual configurations scored higher on object motion than on passage. With ordered frames, GPT-6 Astra scored 91.29% on motion and 49.48% on passage." loading="lazy"></a>
+          <figcaption><b>Table 2</b> Scores are percentages. Models received the current clip as a sequence of frames or as native video, without footage from earlier clips.</figcaption>
         </figure>
         <div class="reading-notes">
           <div>
             <h3>Motion and passage</h3>
-            <p><strong>Overall</strong> pools all 1,627 multiple-choice questions. Across all 14 visual configurations, models were more accurate at identifying an object’s motion than at judging how it affected passage.</p>
-            <p>The difference held when both questions concerned the same object. In 394 matched pairs, GPT-6 Astra answered 360 motion questions correctly and 262 passage questions correctly.</p>
+            <p>Across all 14 visual configurations, models identified an object’s motion more accurately than they judged its effect on passage. <strong>Overall</strong> pools all 1,627 multiple-choice questions across four tasks.</p>
+            <p>The gap persisted when the questions concerned the same object. In 394 matched pairs, GPT-6 Astra answered <strong>360</strong> motion questions and <strong>262</strong> passage questions correctly using ordered frames (Appendix, Table 21).</p>
           </div>
           <div>
             <h3>Finding the right objects</h3>
-            <p>The 574 free-response questions give no target cue. <strong>Discovery</strong> rewards finding the relevant objects and penalizes extra reports. <strong>Labels</strong> scores changes in attention only for correctly matched objects. <strong>Exact</strong> requires the entire set and every label to be correct.</p>
-            <p>In Figure 2, reporting the scooter as well as the pole would lower the Discovery score and rule out an exact match.</p>
+            <p>The 574 free-response questions leave the objects unnamed. <strong>Discovery</strong> rewards correct matches and penalizes extra reports. The <strong>Labels</strong> score measures how often the model predicts the right change in attention for objects it correctly identifies. <strong>Exact</strong> requires the entire set of objects and their labels to be correct.</p>
+            <p>In Figure 2, the pole is the only target. Adding the scooter brings the Discovery score for that question down from 1 to 0, even if the model labels the pole correctly.</p>
           </div>
         </div>
       </section>

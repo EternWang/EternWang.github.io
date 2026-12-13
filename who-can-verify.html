@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="A team can assign someone to check an AI-generated claim and still leave them without the evidence or authority to act on what they find.">
   <meta property="og:title" content="Who Can Verify? | Hongyu Wang">
   <meta property="og:description" content="What does “references checked” mean to the next person?">
@@ -15,12 +15,12 @@
   <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13k">
-  <link rel="stylesheet" href="labbridge.css?v=26-12-13m">
-  <link rel="stylesheet" href="guides.css?v=26-12-13m">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13m">
-  <script src="research.js?v=26-12-13g" defer></script>
-  <script src="readers.js?v=26-12-13k" defer></script>
+  <link rel="stylesheet" href="style.css?v=26-12-13r">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13r">
+  <link rel="stylesheet" href="guides.css?v=26-12-13r">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13r">
+  <script src="research.js?v=26-12-13r" defer></script>
+  <script src="readers.js?v=26-12-13r" defer></script>
   <title>Who Can Verify? | Hongyu Wang</title>
 </head>
 <body id="top" class="verify">
@@ -42,54 +42,54 @@
       <header class="hero">
         <div class="kicker"><span>Who Can Verify?</span><span>Under review · 2026</span></div>
         <h1>What does “references checked” mean to the next person?</h1>
-        <p>A researcher checked that the cited papers existed. The team lead took that to mean the papers supported the claims. One study covered a different population. The project examines how teams define a check and who can act on its results.</p>
+        <p>A researcher marked “references checked” in a shared spreadsheet after confirming that the cited papers existed. The lead investigator took this to mean the papers supported the claims in an AI-assisted summary. While drafting the manuscript, the lead found that one paper studied a different population.</p>
         <p class="byline">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
       </header>
 
       <figure class="exhibit overview">
-        <a class="figure-link" href="assets/verify-fig1.png" aria-label="Enlarge Figure 1"><img src="assets/verify-fig1.png" width="1541" height="491" alt="Figure 1. The review identifies what a check requires. The interviews trace who could perform it and act on the result." decoding="async"></a>
+        <a class="figure-link" href="assets/verify-fig1.png" aria-label="Enlarge Figure 1"><img src="assets/verify-fig1.png" srcset="assets/responsive/verify-fig1-1024.webp 1024w, assets/verify-fig1.png 1541w" sizes="(max-width: 1100px) 90vw, 1000px" fetchpriority="high" width="1541" height="491" alt="Figure 1. The review identifies what a check requires. The interviews trace who could perform it and act on the result." decoding="async"></a>
         <figcaption><b>Figure 1</b> The review identifies what a check requires. The interviews trace who could perform it and act on the result.</figcaption>
       </figure>
 
       <section class="chapter" id="cases">
         <p class="label">01 / Interview cases</p>
         <h2>When is a bibliographic check sufficient?</h2>
-        <p class="dek">Interviews with 19 researchers and staff documented 17 decisions. Two teams checked whether cited papers existed. One was preparing a manuscript, the other a library catalogue.</p>
+        <p class="dek">Interviews with 19 researchers and staff documented 17 decisions about using AI-generated material. Two teams performed similar citation checks. One was preparing a manuscript and the other a library catalog.</p>
         <div class="explore" data-switch aria-labelledby="handoff-title">
           <h3 id="handoff-title" class="sr">Three decisions about using research material</h3>
           <div class="choices" role="group" aria-label="Three decisions about using research material" hidden>
             <button type="button"><span>01</span>Draft a manuscript</button>
-            <button type="button"><span>02</span>Import a catalogue</button>
+            <button type="button"><span>02</span>Import records</button>
             <button type="button"><span>03</span>Validate a scoring system</button>
           </div>
           <div class="details" aria-live="polite">
             <div class="detail" data-pane>
               <p class="label">E02 · Public health</p>
-              <h3>The team withdrew a claim</h3>
-              <p>After discovering the population mismatch, the team removed the claim. Until someone could check each passage, the summary served only as a list of candidate papers.</p>
+              <h3>The team narrowed the use of the summary</h3>
+              <p>The team removed the unsupported claim. Until someone could check each passage against its source, the summary served only as a reading list.</p>
             </div>
             <div class="detail" data-pane>
               <p class="label">E13 · Library</p>
-              <h3>A limited check completes the task</h3>
-              <p>A staff member verified the identity and metadata of the references. The list was ready for import. The team had explicitly assigned interpretation of the papers to someone else.</p>
+              <h3>The records were ready for import</h3>
+              <p>A staff member verified the bibliographic details of each reference. Another team member was responsible for reading and interpreting the papers.</p>
             </div>
             <div class="detail" data-pane>
               <p class="label">E12 · Education</p>
-              <h3>The evidence sits with a partner</h3>
-              <p>A researcher could see an aggregate agreement report. The partner held the marked scripts needed to inspect disputed categories. The researcher deferred the scoring decision while seeking access.</p>
+              <h3>A partner held the evidence</h3>
+              <p>A researcher could see overall agreement scores but needed the graded responses to investigate disputed categories. A partner held those records. The researcher deferred the decision while seeking access.</p>
             </div>
           </div>
         </div>
         <div class="observation">
-          <h3>Where the handoff differed</h3>
-          <p>The catalogue team assigned interpretation to a specific colleague. On the manuscript team, the lead investigator assumed someone had already checked the study populations. A handoff could name that open question and who can resolve it.</p>
+          <h3>What makes a check possible?</h3>
+          <p>A team can make responsibility clear by naming the comparison a reviewer needs to make, giving them access to the evidence and identifying who can revise or withhold the material.</p>
         </div>
       </section>
 
       <section class="chapter" id="patch">
         <p class="label">02 / Following a code repair</p>
         <h2>Who decides which peaks count?</h2>
-        <p class="dek">A neuroscience postdoc needed to extract events from a signal. The software engineer could check the calculation. Interpreting the events required another judgment. The interviews, code patch and task note document how the two divided that work.</p>
+        <p class="dek">A neuroscience postdoc used AI-generated code to extract events from a signal. Interviews with the postdoc and a software engineer, along with a code patch and a task note, show how they divided the work.</p>
         <div class="explore" data-switch aria-labelledby="patch-review-title">
           <h3 id="patch-review-title" class="sr">Follow one repair across two roles</h3>
           <div class="choices" role="group" aria-label="Follow one repair across two roles" hidden>
@@ -100,13 +100,13 @@
           <div class="details" aria-live="polite">
             <div class="detail" data-pane>
               <p class="label">E05 · Neuroscience postdoc</p>
-              <h3>Make the expected result inspectable</h3>
-              <p>The postdoc sent the AI-generated extraction code, a trace worked out by hand and the expected units. The engineer could now compare the transformation with an independent reference.</p>
+              <h3>Show the expected result</h3>
+              <p>The postdoc sent the code, a trace worked out by hand and the expected units. The engineer could now compare the transformation with an independent reference.</p>
             </div>
             <div class="detail" data-pane>
               <p class="label">E05 · Research software engineer</p>
-              <h3>Repair one operation</h3>
-              <p>The engineer identified a unit conversion error, returned a patch and added a regression test. The test established whether the code converted the quantities correctly.</p>
+              <h3>Correct the unit conversion</h3>
+              <p>The engineer fixed a unit conversion error and added a regression test to catch it if it recurred.</p>
             </div>
             <div class="detail" data-pane>
               <p class="label">E05 · Neuroscience postdoc</p>
@@ -152,7 +152,7 @@
           </figure>
           <figure class="exhibit">
             <a class="figure-link" href="assets/verify-fig3.png" aria-label="Enlarge Figure 3"><img src="assets/verify-fig3.png" width="2171" height="838" alt="Figure 3. The darkest segment shows how often a response was evaluated against a comparison, by failure family and type of response." loading="lazy" decoding="async"></a>
-            <figcaption><b>Figure 3</b> Dark blue shows the share tested against an alternative. Researchers compared 23.3% of tool changes and 4.7% of changes to work practices. The chart leaves open which approach worked better.</figcaption>
+            <figcaption><b>Figure 3</b> Dark blue marks the share tested against an alternative. Across the review, researchers tested 23.3% of tool changes and 4.7% of changes in work practices this way. The percentages leave open which approach worked better.</figcaption>
           </figure>
         </div>
       </section>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="Two players learn from a shared reward. Each observes only its own choice and the payoff. Neither knows the other player exists.">
   <meta property="og:title" content="Common-reward bandits | Hongyu Wang">
   <meta property="og:description" content="Why do two learners settle for 0.9 when they could earn 1?">
@@ -15,12 +15,12 @@
   <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13k">
-  <link rel="stylesheet" href="labbridge.css?v=26-12-13m">
-  <link rel="stylesheet" href="guides.css?v=26-12-13m">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13m">
-  <script src="research.js?v=26-12-13g" defer></script>
-  <script src="readers.js?v=26-12-13k" defer></script>
+  <link rel="stylesheet" href="style.css?v=26-12-13r">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13r">
+  <link rel="stylesheet" href="guides.css?v=26-12-13r">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13r">
+  <script src="research.js?v=26-12-13r" defer></script>
+  <script src="readers.js?v=26-12-13r" defer></script>
   <title>Common-reward bandits | Hongyu Wang</title>
 </head>
 <body id="top" class="bandits">
@@ -42,12 +42,12 @@
       <header class="hero">
         <div class="kicker"><span>Common-reward bandits</span><span>arXiv 2026</span></div>
         <h1>Why do two learners settle for 0.9 when they could earn 1?</h1>
-        <p>Two players learn from a shared reward without knowing the other player exists. They could earn more by switching actions together, but either player switching alone sees the reward drop to zero.</p>
+        <p>Two players independently learn which action pays best. Each sees a shared reward without knowing the other player exists. At a reward of 0.9, either player switching to action 2 alone would earn zero. If both switch, they earn 1.</p>
         <p class="byline">Mingxiao Li, Wenhai Lai, and <strong>Hongyu Wang</strong></p>
       </header>
 
       <figure class="exhibit overview">
-        <a class="figure-link" href="assets/bandits-main.png" aria-label="Enlarge Main paper · Figure 1"><img src="assets/bandits-main.png" width="2171" height="655" alt="Main paper · Figure 1. Three learning problems under the same feedback constraint. In the center panel the players concentrate on a suboptimal set of actions." decoding="async"></a>
+        <a class="figure-link" href="assets/bandits-main.png" aria-label="Enlarge Main paper · Figure 1"><img src="assets/bandits-main.png" srcset="assets/responsive/bandits-main-1024.webp 1024w, assets/bandits-main.png 2171w" sizes="(max-width: 1100px) 90vw, 1000px" fetchpriority="high" width="2171" height="655" alt="Main paper · Figure 1. Three learning problems under the same feedback constraint. In the center panel the players concentrate on a suboptimal set of actions." decoding="async"></a>
         <figcaption><b>Main paper · Figure 1</b> Three learning problems under the same feedback constraint. In the center panel the players concentrate on a suboptimal set of actions.</figcaption>
       </figure>
 
@@ -98,7 +98,7 @@
         <h2>Can a different start change the outcome?</h2>
         <p class="dek">The reward table stays fixed. Each point in the heat map represents a different pair of starting preferences.</p>
         <figure class="exhibit">
-          <a class="figure-link" href="assets/bandit-figure.png" aria-label="Enlarge Appendix · Figure 1"><img src="assets/bandit-figure.png" width="1541" height="539" alt="Appendix · Figure 1. Dark cells indicate a low final probability of the optimal pair (2, 2). Yellow cells indicate a high probability." loading="lazy" decoding="async"></a>
+          <a class="figure-link" href="assets/bandit-figure.png" aria-label="Enlarge Appendix · Figure 1"><img src="assets/bandit-figure.png" srcset="assets/responsive/bandit-figure-1024.webp 1024w, assets/bandit-figure.png 1541w" sizes="(max-width: 1100px) 90vw, 1000px" width="1541" height="539" alt="Appendix · Figure 1. Dark cells indicate a low final probability of the optimal pair (2, 2). Yellow cells indicate a high probability." loading="lazy" decoding="async"></a>
           <figcaption><b>Appendix · Figure 1</b> Dark cells indicate a low final probability of the optimal pair (2, 2). Yellow cells indicate a high probability.</figcaption>
         </figure>
         <div class="explore" data-switch aria-labelledby="starts-title">
@@ -122,7 +122,7 @@
             <div class="detail" data-pane>
               <p class="label">Right panel · Initial preference gaps</p>
               <h3>The same reward table supports different outcomes</h3>
-              <p>A strong initial preference for 2 in one player can change the incentive the other faces. The color transition records finite runs. Its location depends on the step size and training horizon.</p>
+              <p>A strong initial preference for 2 in one player can change the incentive the other faces. Each color reflects a finite simulation. The boundary between outcomes depends on the step size and number of rounds.</p>
             </div>
           </div>
         </div>
@@ -138,14 +138,18 @@
               <figcaption><b>Appendix · Table 4</b> Best of five step sizes (η) and the remaining gap to the optimal reward. Smaller gaps are better.</figcaption>
             </figure>
             <h3>When rewards add up</h3>
-            <p>A moving baseline compares each reward with recent rewards. In the additive game, each player can improve the outcome independently. The best observed gap fell from 0.0133 to 0.0054.</p>
+            <p>A moving baseline subtracts a running estimate of past rewards from the current reward. In the additive game, each player can improve independently. The best observed gap fell from 0.0133 to 0.0054.</p>
             <h3>When players must switch together</h3>
-            <p>In the block trap, the gap stayed near 0.09. Switching to action 2 alone still gives both players zero. A small gradient can therefore leave the players far from the best joint action.</p>
+            <p>In the coordination game, the gap stayed near 0.09. Subtracting a baseline leaves the same obstacle in place. Either player risks losing the entire reward by switching to action 2 alone.</p>
           </div>
           <figure class="exhibit">
             <a class="figure-link" href="assets/bandits-dense.png" aria-label="Enlarge Appendix · Figure 4"><img src="assets/bandits-dense.png" width="1481" height="1842" alt="Appendix · Figure 4. Green tracks the probability of the optimal choices in the additive game (top) and the four-module routing simulation (bottom)." loading="lazy" decoding="async"></a>
             <figcaption><b>Appendix · Figure 4</b> The additive task and a simulated four-module routing problem. The green curves show the probability of selecting the best joint configuration.</figcaption>
           </figure>
+        </div>
+        <div class="observation">
+          <h3>What the theory guarantees</h3>
+          <p>Together, the players’ independent updates estimate the gradient of their expected shared reward. The paper proves a bound on how small that gradient gets. The coordination game shows why a small gradient can coexist with a poor outcome. Stronger guarantees depend on the structure of the reward table.</p>
         </div>
       </section>
 

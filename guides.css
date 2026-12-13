@@ -19,7 +19,7 @@
 .game{grid-template-columns:minmax(270px,40%) minmax(0,1fr);align-items:center}
 .payoffs{width:100%;table-layout:fixed;border-spacing:5px;font-variant-numeric:tabular-nums;font-size:1.2rem}
 .payoffs th,.payoffs caption{font-size:.95rem;color:var(--mid);font-weight:500}
-.payoffs th:first-child,.payoffs thead td{width:12%}
+.payoffs th:first-child,.payoffs thead td{width:max(12%,1.7em)}
 .payoffs td{padding:0;text-align:center}
 .payoffs tbody td,.payoffs button{background:var(--accent-bg);border-radius:6px;line-height:3.05}
 .payoffs button{display:block;width:100%;color:var(--ink)}
@@ -65,7 +65,7 @@
 .reader .exhibit .figure-link{padding:10px}
 .reader .plot{position:relative;display:block}
 .row-focus{position:absolute;inset-inline:0;background:var(--accent-bg);mix-blend-mode:multiply;border-left:3px solid var(--teal);pointer-events:none}
-.reader .stepper{display:flex;align-items:center;gap:8px;min-height:38px}
+.reader .stepper{display:flex;align-items:center;gap:8px;min-height:38px;flex-wrap:wrap}
 .stepper label{font-size:1.03rem;font-weight:570;letter-spacing:-.02em}
 .stepper .position,.measures,.probability,.barline{font-variant-numeric:tabular-nums}
 .stepper .position{color:var(--mid);margin-left:auto;white-space:nowrap;font-size:.88rem;margin-right:4px}
@@ -91,7 +91,7 @@
 .range input{width:100%;min-width:0;accent-color:var(--teal);cursor:pointer;height:35px;margin:0}
 .range output{min-width:4.3em;line-height:1;font-size:1.23rem;font-weight:560;text-align:right;color:var(--teal)}
 .prob-control button{font-size:.93rem;min-height:33px;text-decoration:underline;text-underline-offset:.22em}
-.barline{display:grid;grid-template-columns:55px 1fr 54px;gap:10px;align-items:center;font-size:.96rem}
+.barline{display:grid;grid-template-columns:3.55em minmax(0,1fr) 3.55em;gap:10px;align-items:center;font-size:.96rem}
 .barline .track{display:block;background:var(--tint);height:12px}
 .barline i{display:block;height:100%;background:#b6a890}
 .barline b{font-weight:500;text-align:right}
@@ -114,7 +114,7 @@
   .reader .measures{font-size:.91rem}
 }
 @media(max-width:680px){
-  .chapter>.label{font-size:.71rem}
+  .chapter>.label{font-size:.76rem}
   .choices button[aria-pressed=true]{background:var(--accent-bg)}
   .case-header .frame{font-size:.855rem}
   .case-header nav{gap:clamp(10px,3vw,18px)}
@@ -137,8 +137,13 @@
   .stepper .position{font-size:.8rem}
 }
 @media(max-width:359px){
-  .case-header .frame{gap:6px;font-size:.78rem}
+  .case-header .frame{gap:0 6px;font-size:.78rem}
   .case-header nav{gap:8px}
+}
+@container (max-width:37rem){
+  .explore,.game,.incentives{grid-template-columns:minmax(0,1fr);gap:20px}
+  .reader:has(.reader-controls:not([hidden])){display:flex;flex-direction:column;gap:18px}
+  .reader .reader-controls,.reader .exhibit{width:100%}
 }
 @media print{
   .reader .reader-controls,.row-focus,.incentives,.game .hint{display:none}
