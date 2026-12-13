@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="When research teams share AI-assisted work, a short handoff can hide what a colleague actually checked and what still needs review.">
+  <meta name="description" content="A team can assign someone to check an AI-generated claim and still leave them without the evidence or authority to act on what they find.">
   <meta property="og:title" content="Who Can Verify? | Hongyu Wang">
   <meta property="og:description" content="What does “references checked” mean to the next person?">
   <meta property="og:type" content="article">
@@ -13,20 +13,22 @@
   <link rel="canonical" href="https://eternwang.github.io/who-can-verify.html">
   <link rel="icon" type="image/svg+xml" href="assets/book.svg">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13e">
+  <link rel="stylesheet" href="style.css?v=26-12-13g">
   <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
-  <link rel="stylesheet" href="guides.css?v=26-12-13e">
-  <script src="research.js?v=26-12-13e" defer></script>
+  <link rel="stylesheet" href="guides.css?v=26-12-13g">
+  <script src="research.js?v=26-12-13g" defer></script>
+  <script src="readers.js?v=26-12-13g" defer></script>
   <title>Who Can Verify? | Hongyu Wang</title>
 </head>
-<body id="top">
+<body id="top" class="verify">
   <a class="skip" href="#main">Skip to content</a>
   <header class="case-header">
     <div class="frame">
       <a class="home" href="index.html">Hongyu Wang</a>
       <nav aria-label="Who Can Verify? navigation">
-        <a href="index.html#papers">Publications</a>
+        <a class="all-papers" href="index.html#papers">Publications</a>
         <a href="#cases">Cases</a>
+        <a href="#patch">Repair</a>
         <a href="#review">Review</a>
         <a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view">Paper <span aria-hidden="true">↗</span></a>
       </nav>
@@ -37,7 +39,7 @@
       <header class="hero">
         <div class="kicker"><span>Who Can Verify?</span><span>2026</span></div>
         <h1>What does “references checked” mean to the next person?</h1>
-        <p>When research teams share AI-assisted work, a short handoff can hide what a colleague actually checked and what still needs review.</p>
+        <p>A team can assign someone to check an AI-generated claim and still leave them without the evidence or authority to act on what they find.</p>
       </header>
       <div class="intro-grid">
         <aside aria-label="Project details">
@@ -48,7 +50,7 @@
         </aside>
         <div class="intro-text">
           <p>On a public health team, a researcher marked a spreadsheet “references checked” after confirming that the cited papers existed. The lead investigator read that note as confirmation that the studies supported the claims. One paper concerned a different population.</p>
-          <p class="credit">Through interviews with 19 researchers and staff, I traced 17 decisions about using AI-assisted work. For one code repair, I checked a neuroscientist’s and a software engineer’s accounts against the patch to identify what each had verified.</p>
+          <p class="credit">I traced 17 decisions through interviews with 19 researchers and staff. For one code repair, I compared a neuroscientist’s and an engineer’s accounts with the actual patch to see where each person’s responsibility ended.</p>
         </div>
       </div>
       <figure class="exhibit overview">
@@ -59,7 +61,7 @@
       <section class="chapter" id="cases">
         <p class="label">01 / Interview cases</p>
         <h2>When is a bibliographic check sufficient?</h2>
-        <p class="dek">Two teams checked the identity of cited papers. The consequences depended on what the next person needed to do. A third case shows what happened when the checker could not obtain the evidence.</p>
+        <p class="dek">Two teams checked that cited papers existed. One was preparing a manuscript, the other a library catalogue. Compare what those checks allowed, then consider a researcher who could not get the underlying records at all.</p>
         <div class="explore" data-switch aria-labelledby="handoff-title">
           <h3 id="handoff-title" class="sr">Three decisions about using research material</h3>
           <div class="choices" role="group" aria-label="Three decisions about using research material" hidden>
@@ -70,7 +72,7 @@
           <div class="details" aria-live="polite">
             <div class="detail" data-pane>
               <p class="label">E02 · Public health</p>
-              <h3>A note travels further than the check</h3>
+              <h3>A note misled the lead investigator</h3>
               <p>When the lead investigator compared the passage with its source, the population mismatch surfaced. The team removed the claim and used the summary only to locate candidate papers pending a passage-by-passage review.</p>
             </div>
             <div class="detail" data-pane>
@@ -87,14 +89,14 @@
         </div>
         <div class="observation">
           <h3>What the contrast tells us</h3>
-          <p>The teams worked on different tasks. Their accounts illustrate how a clear division of responsibility can matter, but they cannot establish what changing a handoff would cause.</p>
+          <p>The catalogue team had agreed who would interpret the papers. The manuscript team discovered the ambiguity only when a claim failed review. The interviews document that contrast across different tasks. Testing the effect of a clearer handoff would require a controlled comparison.</p>
         </div>
       </section>
 
       <section class="chapter" id="patch">
         <p class="label">02 / Following a code repair</p>
         <h2>Who decides which peaks count?</h2>
-        <p class="dek">A neuroscience postdoc needed to extract events from a signal. The software engineer could check the calculation. Interpreting the events required another judgment. We traced the division of work through two interviews and the versioned change.</p>
+        <p class="dek">A neuroscience postdoc needed to extract events from a signal. The software engineer could check the calculation. Interpreting the events required another judgment. We followed the repair through the interviews, the patch and its accompanying task note.</p>
         <div class="explore" data-switch aria-labelledby="patch-review-title">
           <h3 id="patch-review-title" class="sr">Follow one repair across two roles</h3>
           <div class="choices" role="group" aria-label="Follow one repair across two roles" hidden>
@@ -120,10 +122,26 @@
             </div>
           </div>
         </div>
-        <figure class="exhibit portrait">
-          <a class="figure-link" href="assets/verify-cases.png" aria-label="Enlarge Table 22"><img src="assets/verify-cases.png" width="2171" height="1796" alt="Table 22. All 17 decisions. Eight rest on retrospective accounts alone. The table distinguishes those from cases supported by shared materials or linked accounts." loading="lazy" decoding="async"></a>
-          <figcaption><b>Table 22</b> All 17 decisions. Eight rest on retrospective accounts alone. The table distinguishes those from cases supported by shared materials or linked accounts.</figcaption>
+        <div class="reader" data-reader="episodes">
+          <div class="reader-controls" hidden>
+            <div class="stepper">
+              <label for="record">Explore the case records</label>
+              <span class="position"></span>
+              <button class="previous" type="button" aria-label="Previous case">←</button>
+              <button class="next" type="button" aria-label="Next case">→</button>
+            </div>
+            <select id="record" aria-label="Choose a case"></select>
+            <div aria-live="polite" aria-atomic="true">
+              <h3 class="outcome"></h3>
+              <p class="row-note"></p>
+              <p class="basis"></p>
+            </div>
+          </div>
+          <figure class="exhibit portrait">
+          <a class="figure-link" href="assets/verify-cases.png" aria-label="Enlarge Table 22"><span class="plot"><span class="row-focus" hidden></span><img src="assets/verify-cases.png" width="2171" height="1796" alt="Table 22. All 17 decisions. Eight rely on retrospective accounts alone. The other nine include materials that participants showed us." loading="lazy" decoding="async"></span></a>
+          <figcaption><b>Table 22</b> All 17 decisions. Eight rely on retrospective accounts alone. The other nine include materials that participants showed us.</figcaption>
         </figure>
+        </div>
       </section>
 
       <section class="chapter" id="review">
@@ -148,7 +166,7 @@
         </div>
         <div class="observation">
           <h3>What a handoff should carry</h3>
-          <p>For the public health summary, a useful note would specify that the citations resolved, that the study populations still needed checking, and who could withhold a claim from the manuscript.</p>
+          <p>For the public health summary, a useful note would say that the citations resolved, identify which study populations still needed checking and name who could withhold a claim. <a href="enough-for-what.html">Enough for What?</a> examines how the intended use changes the evidence a researcher needs.</p>
         </div>
       </section>
 

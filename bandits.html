@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Two players learn from the same reward. Each sees only its own action and the reward, and does not even know another player exists.">
+  <meta name="description" content="Two players learn from a shared reward. Each observes only its own choice and the payoff. Neither knows the other player exists.">
   <meta property="og:title" content="Common-reward bandits | Hongyu Wang">
   <meta property="og:description" content="Why do two learners settle for 0.9 when they could earn 1?">
   <meta property="og:type" content="article">
@@ -13,20 +13,22 @@
   <link rel="canonical" href="https://eternwang.github.io/bandits.html">
   <link rel="icon" type="image/svg+xml" href="assets/book.svg">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13e">
+  <link rel="stylesheet" href="style.css?v=26-12-13g">
   <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
-  <link rel="stylesheet" href="guides.css?v=26-12-13e">
-  <script src="research.js?v=26-12-13e" defer></script>
+  <link rel="stylesheet" href="guides.css?v=26-12-13g">
+  <script src="research.js?v=26-12-13g" defer></script>
+  <script src="readers.js?v=26-12-13g" defer></script>
   <title>Common-reward bandits | Hongyu Wang</title>
 </head>
-<body id="top">
+<body id="top" class="bandits">
   <a class="skip" href="#main">Skip to content</a>
   <header class="case-header">
     <div class="frame">
       <a class="home" href="index.html">Hongyu Wang</a>
       <nav aria-label="Common-reward bandits navigation">
-        <a href="index.html#papers">Publications</a>
+        <a class="all-papers" href="index.html#papers">Publications</a>
         <a href="#game">Game</a>
+        <a href="#start">Learning</a>
         <a href="#results">Results</a>
         <a href="https://arxiv.org/abs/2610.29673">Paper <span aria-hidden="true">↗</span></a>
       </nav>
@@ -37,7 +39,7 @@
       <header class="hero">
         <div class="kicker"><span>Common-reward bandits</span><span>2026</span></div>
         <h1>Why do two learners settle for 0.9 when they could earn 1?</h1>
-        <p>Two players learn from the same reward. Each sees only its own action and the reward, and does not even know another player exists.</p>
+        <p>Two players learn from a shared reward. Each observes only its own choice and the payoff. Neither knows the other player exists.</p>
       </header>
       <div class="intro-grid">
         <aside aria-label="Project details">
@@ -47,7 +49,7 @@
           <p class="status">arXiv 2026</p>
         </aside>
         <div class="intro-text">
-          <p>Suppose a player switches to the action that belongs to the best joint solution. Its reward immediately falls to zero. The switch pays off only if the other player makes it too. What can either learn from that feedback?</p>
+          <p>One player tries the action that would earn the highest reward if both chose it. The other stays put. Their reward drops to zero. For the player who switched, that looks like evidence against trying again.</p>
           <p class="credit">I implemented independent softmax gradient bandits in Python, tested five step sizes and reproduced a coordination trap. The experiments helped us distinguish slow learning from a problem with the incentives each player faces.</p>
         </div>
       </div>
@@ -80,8 +82,21 @@
           </div>
         </div>
         <div class="observation">
-          <h3>Why small updates can stall</h3>
-          <p>At a uniform start, choosing 0 or 1 gives an expected reward of 0.6 against the other player’s three equally likely choices. Choosing 2 gives only ⅓. On average, early updates favor the block of four 0.9 outcomes.</p>
+          <h3>When does it pay to choose 2?</h3>
+          <p>Suppose player B chooses 2 with probability <i>q</i>. Player A can earn an expected 0.9 × (1 − <i>q</i>) by choosing 0 or 1, or <i>q</i> by choosing 2. The two options break even at <i>q</i> = 9/19, about 47.4%. With a uniform start, B chooses 2 only one third of the time.</p>
+        </div>
+        <div class="incentives" hidden>
+          <div class="prob-control">
+            <label for="opponent">Probability that B chooses 2</label>
+            <div class="range"><input id="opponent" type="range" min="0" max="300" step="1" value="100"><output class="probability" for="opponent"></output></div>
+            <button type="button">Reset to uniform</button>
+          </div>
+          <div class="expectations">
+            <h3>Player A’s expected reward</h3>
+            <div class="barline"><span>0 or 1</span><span class="track"><i></i></span><b></b></div>
+            <div class="barline"><span>2</span><span class="track"><i></i></span><b></b></div>
+            <p class="verdict" aria-live="polite"></p>
+          </div>
         </div>
       </section>
 
@@ -137,8 +152,8 @@
           <figcaption><b>Appendix · Figure 4</b> The additive task and a simulated four-module routing problem. The green curves show the probability of selecting the best joint configuration.</figcaption>
         </figure>
         <div class="observation">
-          <h3>What the theory establishes</h3>
-          <p>The players’ independent updates jointly estimate a gradient of expected shared reward. A small gradient can coexist with a substantial gap to the optimum. The paper gives conditions on the reward table under which stronger global guarantees hold. The plots illustrate the mechanisms over finite runs.</p>
+          <h3>Where the guarantee ends</h3>
+          <p>The independent updates jointly estimate the gradient of expected shared reward. In the game above, that gradient can become small even while both players miss the best outcome. The paper establishes a general guarantee of approximate stationarity and gives additional conditions on the reward table for global convergence. The plots show finite runs of the algorithm.</p>
         </div>
       </section>
 

@@ -33,21 +33,45 @@ if (viewer?.showModal) {
   zoom.type = 'button';
   zoom.className = 'zoom';
   image.replaceWith(zoom);
-  zoom.append(image);
+  const frame = document.createElement('span');
+  frame.className = 'zoom-frame';
+  frame.append(image);
+  zoom.append(frame);
+  const size = document.createElement('button');
+  size.type = 'button';
+  size.className = 'size-toggle';
+  viewer.prepend(size);
+  function centerSelection() {
+    const marker = frame.querySelector('.row-focus');
+    if (marker) zoom.scrollTop = marker.offsetTop + (marker.offsetHeight - zoom.clientHeight) / 2;
+  }
   function setZoom(expanded) {
-    zoom.setAttribute('aria-label', expanded ? 'Fit image to window' : 'View at full size');
+    size.textContent = expanded ? 'Fit to window' : 'Full size';
+    zoom.setAttribute('aria-label', size.textContent);
     zoom.setAttribute('aria-pressed', String(expanded));
     zoom.scrollTo(0, 0);
+    if (expanded) centerSelection();
   }
-  zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
+  const toggleZoom = () => setZoom(zoom.getAttribute('aria-pressed') !== 'true');
+  zoom.addEventListener('click', toggleZoom);
+  size.addEventListener('click', toggleZoom);
+  image.addEventListener('load', centerSelection);
   for (const link of document.querySelectorAll('.figure-link')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      frame.querySelector('.row-focus')?.remove();
+      const highlight = link.querySelector('.row-focus:not([hidden])');
+      if (highlight) frame.append(highlight.cloneNode(false));
       image.src = link.href;
       caption.textContent = link.dataset.caption || link.querySelector('img').alt;
+      if (highlight) {
+        const select = link.closest('[data-reader]').querySelector('select');
+        caption.textContent = select.selectedOptions[0].text + ' · ' + caption.textContent;
+      }
       setZoom(false);
       viewer.showModal();
+      viewer.scrollTop = 0;
     });
   }
   viewer.addEventListener('close', () => image.removeAttribute('src'));
