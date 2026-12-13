@@ -1,28 +1,56 @@
-const list = document.querySelector('#papers-list');
-if (list) {
-  const papers = [...list.querySelectorAll('.paper')];
-  const views = [...document.querySelectorAll('[data-view]')];
-  const topics = [...new Set(papers.map(paper => paper.dataset.topic))];
-  for (const button of views) {
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      views.forEach(view => view.setAttribute('aria-pressed', String(view === button)));
-      const grouped = button.dataset.view === 'topic';
-      list.querySelectorAll('.list-title').forEach(heading => heading.remove());
-      if (grouped) {
-        for (const topic of topics) {
-          const heading = document.createElement('h3');
-          heading.className = 'list-title';
-          heading.textContent = topic;
-          list.append(heading, ...papers.filter(paper => paper.dataset.topic === topic));
-        }
-      } else {
-        list.append(...papers);
-      }
-      document.querySelector('#results').textContent = grouped ? papers.length + ' papers grouped by topic' : 'All papers';
+const publications = document.querySelector('#papers-list');
+if (publications) {
+  const papers = [...publications.querySelectorAll('.paper')];
+  const filters = document.querySelector('.views');
+  const all = 'All';
+
+  function filterBy(topic) {
+    for (const button of filters.children) {
+      button.setAttribute('aria-pressed', String(button.textContent === topic));
+    }
+    let count = 0;
+    for (const paper of papers) {
+      paper.hidden = topic !== all && paper.dataset.topic !== topic;
+      if (!paper.hidden) count++;
+    }
+    document.querySelector('#results').textContent = count + (count === 1 ? ' paper' : ' papers') + ' · ' + topic;
+  }
+
+  for (const topic of new Set([all, ...papers.map(p => p.dataset.topic)])) {
+    const button = document.createElement('button');
+    button.textContent = topic;
+    button.setAttribute('aria-controls', 'papers-list');
+    button.setAttribute('aria-pressed', String(topic === all));
+    button.addEventListener('click', () => filterBy(topic));
+    filters.append(button);
+  }
+  filters.hidden = false;
+
+  // Keep direct links to individual papers usable after filtering the list.
+  const links = [...document.querySelectorAll('.mast nav a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let lastSection = -1;
+  function markSection() {
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = bottom ? sections.length - 1 : sections.reduce((i, section, j) =>
+      section.getBoundingClientRect().top <= 110 ? j : i, 0);
+    if (current === lastSection) return;
+    lastSection = current;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   }
-  document.querySelector('.pub-tools').hidden = false;
+  window.addEventListener('scroll', markSection, {passive:true});
+  window.addEventListener('resize', markSection);
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.paper[hidden]')) {
+      filterBy(all);
+      target.scrollIntoView();
+    }
+  });
+  markSection();
 }
 
 const viewer = document.querySelector('#figure');

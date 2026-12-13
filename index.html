@@ -15,8 +15,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-14b">
-  <script src="research.js?v=26-12-13r" defer></script>
+  <link rel="stylesheet" href="style.css?v=26-12-14c">
+  <script src="research.js?v=26-12-14c" defer></script>
   <title>Hongyu Wang | Research</title>
 </head>
 <body id="top">
@@ -25,17 +25,16 @@
     <div class="frame mast-inner">
       <a class="wordmark" href="#top">Hongyu Wang</a>
       <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#papers">Publications</a>
+        <a href="#about" aria-current="location">About</a>
+        <a href="#research">Research</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
-        <a href="assets/Hongyu-Wang-CV.pdf?v=26-12-14">CV</a>
       </nav>
     </div>
   </header>
   <main class="frame" id="main">
 
-    <section class="intro" aria-labelledby="name">
+    <section class="intro" id="about" aria-labelledby="name">
       <div class="portrait">
         <img src="assets/hongyu-wang.webp" width="720" height="958" fetchpriority="high" alt="Portrait of Hongyu Wang">
       </div>
@@ -55,87 +54,103 @@
             </a>
           </li>
         </ul>
-        <div class="contacts">
-          <a href="mailto:hongyu_wang@ucsb.edu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>hongyu_wang@ucsb.edu</a>
-          <a href="https://github.com/EternWang"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.52.5.25 5.77.25 12.27c0 5.19 3.37 9.59 8.04 11.15.59.11.8-.25.8-.56v-2.2c-3.27.71-3.96-1.39-3.96-1.39-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.81 1.22 1.81 1.22 1.05 1.79 2.75 1.27 3.42.97.11-.76.41-1.27.75-1.57-2.61-.29-5.36-1.31-5.36-5.82 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.12 0 0 .98-.32 3.23 1.2a11.12 11.12 0 015.88 0C17.51 5.33 18.5 5.65 18.5 5.65c.64 1.62.24 2.82.12 3.12.75.82 1.21 1.87 1.21 3.16 0 4.52-2.75 5.52-5.37 5.81.42.37.8 1.09.8 2.19v2.93c0 .31.21.68.81.56a11.77 11.77 0 007.94-11.15C24.01 5.77 18.73.5 12 .5Z"/></svg>GitHub</a>
+        <div class="bio">
+          <p>I study how AI models reason from evidence and how people check their answers. I work with <a href="https://armancohan.com/">Arman Cohan</a> and <a href="https://yilunzhao.github.io/">Yilun Zhao</a> at Yale and with <a href="https://hua-shen.org/">Hua Shen</a> at NYU Shanghai.</p>
+          <p>I earned my B.A. in Physics at UC Santa Barbara, where <a href="https://xuandongzhao.github.io/">Xuandong Zhao</a> and <a href="https://eric-xw.github.io/">Xin (Eric) Wang</a> advised my research. Outside the lab, I play the violin and volunteer in community music and education programs.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <div class="bio">
-        <p>I study how AI models reason from evidence and how people decide when to rely on their answers. My first-author work includes <a href="https://eternwang.github.io/LegalScope/">LegalScope</a> (EACL 2027), a study of whether legal exam scores predict how well models argue from case records, and <a href="egopass.html">EgoPass-Bench</a>, a benchmark for identifying obstacles in first-person video. I also study what researchers verify before using AI-generated material and how they tell colleagues which claims still need checking.</p>
-        <p>I work with <a href="https://armancohan.com/">Arman Cohan</a> and <a href="https://yilunzhao.github.io/">Yilun Zhao</a> at the Yale NLP Lab and with <a href="https://hua-shen.org/">Hua Shen</a> at NYU Shanghai’s BiAlign Lab. I earned my B.A. in Physics from UC Santa Barbara, where <a href="https://xuandongzhao.github.io/">Xuandong Zhao</a> and <a href="https://eric-xw.github.io/">Xin (Eric) Wang</a> advised my research. Outside the lab, I play the violin and volunteer in community music and educational outreach programs.</p>
+        <div class="contacts">
+          <a aria-label="Email hongyu_wang@ucsb.edu" title="hongyu_wang@ucsb.edu" href="mailto:hongyu_wang@ucsb.edu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+          <a href="assets/Hongyu-Wang-CV.pdf?v=26-12-14"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>CV</a>
+          <a href="https://github.com/EternWang"><img src="assets/icons/github.svg" alt="" width="16" height="16">GitHub</a>
+        </div>
       </div>
     </section>
 
     <section class="section" id="research" aria-labelledby="papers">
-      <h2 id="papers">Publications</h2>
-      <div class="publications">
-      <div class="pub-tools" hidden>
-        <div class="views" role="group" aria-label="Publication view">
-          <button data-view="all" aria-pressed="true">All</button>
-          <button data-view="topic" aria-pressed="false">By topic</button>
-        </div>
-      </div>
+      <h2 id="papers">Research</h2>
+      <div class="views" role="group" aria-label="Filter research by topic" hidden></div>
       <div id="results" class="sr" role="status"></div>
       <div id="papers-list">
         <article class="paper" id="legal" data-topic="Model evaluation">
-          <a class="thumb figure-link" href="assets/legal-figure.png" aria-label="Enlarge LegalScope, Figure 2. Construction of the exam and case benchmarks and verification of the scores."><img src="assets/legal-figure.png" srcset="assets/responsive/legal-figure-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="LegalScope, Figure 2. Construction of the exam and case benchmarks and verification of the scores."></a>
+          <a class="thumb figure-link" href="assets/legal-figure.png" aria-label="Enlarge LegalScope, Figure 2. Construction of the exam and case benchmarks and verification of the scores."><img src="assets/legal-figure.png" srcset="assets/responsive/legal-figure-512.webp 512w, assets/legal-figure.png 1541w" sizes="(max-width: 680px) 88vw, 320px" loading="lazy" decoding="async" alt="LegalScope, Figure 2. Construction of the exam and case benchmarks and verification of the scores."></a>
           <div class="citation">
-            <h3>LegalScope: Measuring Exam-to-Case Transfer in LLM Legal Reasoning</h3>
+            <h3><a href="https://eternwang.github.io/LegalScope/">LegalScope: Measuring Exam-to-Case Transfer in LLM Legal Reasoning</a></h3>
             <p class="authors"><strong>Hongyu Wang</strong>, Rilyn R. Han, Yilun Zhao, Xuandong Zhao, and Arman Cohan</p>
             <p class="venue"><em>EACL 2027, Main Conference · Accepted</em></p>
-            <div class="refs"><a href="https://arxiv.org/abs/2611.35671" aria-label="Paper · LegalScope">Paper</a><a href="https://eternwang.github.io/LegalScope/" aria-label="Project · LegalScope">Project</a><a href="https://github.com/EternWang/LegalScope" aria-label="Code · LegalScope">Code</a><a href="https://huggingface.co/datasets/Hongyu801/LegalScope" aria-label="Hugging Face · LegalScope">Hugging Face</a></div>
+            <p class="finding">Legal exam scores tracked average performance on case arguments across models. On individual answers, automated scores agreed only weakly with lawyers’ ratings.</p>
+            <div class="refs">
+              <a href="https://arxiv.org/abs/2611.35671" aria-label="Paper · LegalScope"><img src="assets/icons/arxiv.png" alt="" width="16" height="16">Paper</a>
+              <a href="https://eternwang.github.io/LegalScope/" aria-label="Website · LegalScope"><img src="assets/icons/website.svg" alt="" width="16" height="16">Website</a>
+              <a href="https://github.com/EternWang/LegalScope" aria-label="Code · LegalScope"><img src="assets/icons/github.svg" alt="" width="16" height="16">Code</a>
+              <a href="https://huggingface.co/datasets/Hongyu801/LegalScope" aria-label="Hugging Face · LegalScope"><img src="assets/icons/huggingface.svg" alt="" width="16" height="16">Hugging Face</a>
+            </div>
           </div>
         </article>
         <article class="paper" id="ego" data-topic="Model evaluation">
-          <a class="thumb figure-link" href="assets/egopass-fig1.png" aria-label="View the full EgoPass-Bench Figure 1"><img src="assets/ego-cover.jpg" srcset="assets/responsive/ego-cover-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" width="582" height="353" alt="EgoPass-Bench, Figure 1. The wearer’s path and a car’s trajectory intersect. The timing of their movements matters for passage."></a>
+          <a class="thumb figure-link" href="assets/egopass-fig1.png" aria-label="View the full EgoPass-Bench Figure 1"><img src="assets/ego-cover.jpg" srcset="assets/responsive/ego-cover-512.webp 512w" sizes="(max-width: 680px) 88vw, 320px" loading="lazy" decoding="async" width="582" height="353" alt="EgoPass-Bench, Figure 1. The wearer’s path and a car’s trajectory intersect. The timing of their movements matters for passage."></a>
           <div class="citation">
-            <h3>EgoPass-Bench: Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video</h3>
+            <h3><a href="egopass.html">EgoPass-Bench: Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video</a></h3>
             <p class="authors"><strong>Hongyu Wang</strong>, Chuhan Li, Congjin Xu, Xuandong Zhao, and Hua Shen</p>
             <p class="venue"><em>arXiv 2026</em></p>
-            <div class="refs"><a href="https://arxiv.org/abs/2611.24995" aria-label="Paper · EgoPass-Bench">Paper</a><a href="egopass.html" aria-label="Project · EgoPass-Bench">Project</a></div>
+            <p class="finding">All 14 model configurations scored higher on identifying an object’s motion than on judging how it affected the wearer’s path.</p>
+            <div class="refs">
+              <a href="https://arxiv.org/abs/2611.24995" aria-label="Paper · EgoPass-Bench"><img src="assets/icons/arxiv.png" alt="" width="16" height="16">Paper</a>
+              <a href="egopass.html" aria-label="Project · EgoPass-Bench"><img src="assets/icons/website.svg" alt="" width="16" height="16">Project</a>
+            </div>
           </div>
         </article>
         <article class="paper" id="join" data-topic="Human–AI interaction">
-          <a class="thumb figure-link" href="assets/labbridge-fig1.png" aria-label="Enlarge What Does Joining Require?, Figure 1. The formative study, LabBridge evaluations and findings."><img src="assets/labbridge-fig1.png" srcset="assets/responsive/labbridge-fig1-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="What Does Joining Require?, Figure 1. The formative study, LabBridge evaluations and findings."></a>
+          <a class="thumb figure-link" href="assets/labbridge-fig1.png" aria-label="Enlarge What Does Joining Require?, Figure 1. The formative study, LabBridge evaluations and findings."><img src="assets/labbridge-fig1.png" srcset="assets/responsive/labbridge-fig1-512.webp 512w, assets/responsive/labbridge-fig1-1024.webp 1024w" sizes="(max-width: 680px) 88vw, 320px" loading="lazy" decoding="async" alt="What Does Joining Require?, Figure 1. The formative study, LabBridge evaluations and findings."></a>
           <div class="citation">
-            <h3>What Does Joining Require? Making Assumptions Correctable in AI-Assisted Research Entry</h3>
+            <h3><a href="labbridge.html">What Does Joining Require? Making Assumptions Correctable in AI-Assisted Research Entry</a></h3>
             <p class="authors">M. Chen, Y. Hou, <strong>H. Wang</strong>, C. Qu, A. Cohan, H. Shen, and Y. Zhao</p>
             <p class="venue"><em>Manuscript under review</em></p>
-            <div class="refs"><a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view" aria-label="Paper · LabBridge">Paper</a><a href="labbridge.html" aria-label="Project · LabBridge">Project</a></div>
+            <p class="finding">LabBridge helps students check assumptions about prerequisites with a mentor. In a paired study, 18 of 21 students using LabBridge justified a decision and identified a feasible next step, compared with 7 of 21 using chat.</p>
+            <div class="refs">
+              <a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view" aria-label="Paper · LabBridge"><img src="assets/icons/drive.png" alt="" width="16" height="16">Paper</a>
+              <a href="labbridge.html" aria-label="Project · LabBridge"><img src="assets/icons/website.svg" alt="" width="16" height="16">Project</a>
+            </div>
           </div>
         </article>
         <article class="paper" id="enough" data-topic="Human–AI interaction">
-          <a class="thumb figure-link" href="assets/enough-fig1.png" aria-label="Enlarge Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."><img src="assets/enough-fig1.png" srcset="assets/responsive/enough-fig1-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."></a>
+          <a class="thumb figure-link" href="assets/enough-fig1.png" aria-label="Enlarge Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."><img src="assets/enough-fig1.png" srcset="assets/responsive/enough-fig1-512.webp 512w, assets/responsive/enough-fig1-1024.webp 1024w" sizes="(max-width: 680px) 88vw, 320px" loading="lazy" decoding="async" alt="Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."></a>
           <div class="citation">
-            <h3>Enough for What? Early-Career Researchers’ Verification of AI-Assisted Research</h3>
+            <h3><a href="enough-for-what.html">Enough for What? Early-Career Researchers’ Verification of AI-Assisted Research</a></h3>
             <p class="authors">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
             <p class="venue"><em>Manuscript under review</em></p>
-            <div class="refs"><a href="https://drive.google.com/file/d/1d85LqymYsPE61K7IGheutxOIAYKpoioH/view" aria-label="Paper · Enough for What?">Paper</a><a href="enough-for-what.html" aria-label="Project · Enough for What?">Project</a></div>
+            <p class="finding">Researchers opened more material when asked to rely on an AI summary. Most of the extra checks covered familiar details, such as whether numbers matched a source table.</p>
+            <div class="refs">
+              <a href="https://drive.google.com/file/d/1d85LqymYsPE61K7IGheutxOIAYKpoioH/view" aria-label="Paper · Enough for What?"><img src="assets/icons/drive.png" alt="" width="16" height="16">Paper</a>
+              <a href="enough-for-what.html" aria-label="Project · Enough for What?"><img src="assets/icons/website.svg" alt="" width="16" height="16">Project</a>
+            </div>
           </div>
         </article>
         <article class="paper" id="verify" data-topic="Human–AI interaction">
-          <a class="thumb figure-link" href="assets/verify-fig1.png" aria-label="Enlarge Who Can Verify?, Figure 1. Evidence, roles and authority needed to verify a research decision."><img src="assets/verify-fig1.png" srcset="assets/responsive/verify-fig1-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="Who Can Verify?, Figure 1. Evidence, roles and authority needed to verify a research decision."></a>
+          <a class="thumb figure-link" href="assets/verify-fig1.png" aria-label="Enlarge Who Can Verify?, Figure 1. Evidence, roles and authority needed to verify a research decision."><img src="assets/verify-fig1.png" srcset="assets/responsive/verify-fig1-512.webp 512w, assets/responsive/verify-fig1-1024.webp 1024w" sizes="(max-width: 680px) 88vw, 320px" loading="lazy" decoding="async" alt="Who Can Verify?, Figure 1. Evidence, roles and authority needed to verify a research decision."></a>
           <div class="citation">
-            <h3>Who Can Verify? Failures, Evidence, and Responsibility in AI-Mediated Research</h3>
+            <h3><a href="who-can-verify.html">Who Can Verify? Failures, Evidence, and Responsibility in AI-Mediated Research</a></h3>
             <p class="authors">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
             <p class="venue"><em>Manuscript under review</em></p>
-            <div class="refs"><a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view" aria-label="Paper · Who Can Verify?">Paper</a><a href="who-can-verify.html" aria-label="Project · Who Can Verify?">Project</a></div>
+            <p class="finding">“References checked” meant one researcher had found the papers. A colleague assumed the papers supported the claims. Interviews traced how teams handle gaps like this.</p>
+            <div class="refs">
+              <a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view" aria-label="Paper · Who Can Verify?"><img src="assets/icons/drive.png" alt="" width="16" height="16">Paper</a>
+              <a href="who-can-verify.html" aria-label="Project · Who Can Verify?"><img src="assets/icons/website.svg" alt="" width="16" height="16">Project</a>
+            </div>
           </div>
         </article>
         <article class="paper" id="bandits" data-topic="Statistical learning">
-          <a class="thumb figure-link" href="assets/bandit-figure.png" aria-label="Enlarge Common-reward bandits, appendix Figure 1. Learning trajectories and the probability of reaching an optimal action profile."><img src="assets/bandit-figure.png" srcset="assets/responsive/bandit-figure-512.webp 512w" sizes="(max-width: 570px) 29vw, 194px" loading="lazy" decoding="async" alt="Common-reward bandits, appendix Figure 1. Learning trajectories and the probability of reaching an optimal action profile."></a>
+          <a class="thumb figure-link" href="assets/bandit-figure.png" aria-label="Enlarge Common-reward bandits, appendix Figure 1. Learning trajectories and the probability of reaching an optimal action profile."><img src="assets/bandit-figure.png" srcset="assets/responsive/bandit-figure-512.webp 512w, assets/responsive/bandit-figure-1024.webp 1024w" sizes="(max-width: 680px) 88vw, 320px" loading="lazy" decoding="async" alt="Common-reward bandits, appendix Figure 1. Learning trajectories and the probability of reaching an optimal action profile."></a>
           <div class="citation">
-            <h3>Characterizing Oblivious Common-Reward Multi-Player Bandits: Universal Stationarity, Coordination Traps, and Certified Global Rates</h3>
+            <h3><a href="bandits.html">Characterizing Oblivious Common-Reward Multi-Player Bandits: Universal Stationarity, Coordination Traps, and Certified Global Rates</a></h3>
             <p class="authors">Mingxiao Li, Wenhai Lai, and <strong>Hongyu Wang</strong></p>
             <p class="venue"><em>arXiv 2026</em></p>
-            <div class="refs"><a href="https://arxiv.org/abs/2610.29673" aria-label="Paper · Common-reward bandits">Paper</a><a href="bandits.html" aria-label="Project · Common-reward bandits">Project</a></div>
+            <p class="finding">When two players must switch actions together to earn a higher reward, learning independently can leave both stuck. The analysis identifies conditions for convergence to the best outcome.</p>
+            <div class="refs">
+              <a href="https://arxiv.org/abs/2610.29673" aria-label="Paper · Common-reward bandits"><img src="assets/icons/arxiv.png" alt="" width="16" height="16">Paper</a>
+              <a href="bandits.html" aria-label="Project · Common-reward bandits"><img src="assets/icons/website.svg" alt="" width="16" height="16">Project</a>
+            </div>
           </div>
         </article>
-      </div>
       </div>
     </section>
 
@@ -192,7 +207,7 @@
   <footer class="frame">
     <span>Hongyu Wang</span>
     <a href="mailto:hongyu_wang@ucsb.edu">Email</a>
-    <a href="https://github.com/EternWang">GitHub</a>
+    <a href="https://github.com/EternWang"><img src="assets/icons/github.svg" alt="" width="16" height="16">GitHub</a>
     <a href="#top">Top ↑</a>
   </footer>
 </body>

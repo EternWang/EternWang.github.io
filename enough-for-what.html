@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="style.css?v=26-12-14b">
   <link rel="stylesheet" href="labbridge.css?v=26-12-14b">
   <link rel="stylesheet" href="guides.css?v=26-12-13r">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13r">
+  <link rel="stylesheet" href="evidence.css?v=26-12-14c">
   <script src="research.js?v=26-12-13r" defer></script>
   <script src="readers.js?v=26-12-13r" defer></script>
   <title>Enough for What? | Hongyu Wang</title>
@@ -103,7 +103,7 @@
       <section class="chapter" id="results">
         <p class="label">03 / Preregistered experiment</p>
         <h2>Where did the extra checking go?</h2>
-        <p class="dek">Each of the 97 participants completed six scenarios. In three, the researchers randomly assigned the intended use while keeping the AI output and source materials fixed. In the other three, participants chose the use themselves. The comparison below covers 291 tasks with an assigned use.</p>
+        <p class="dek">Each of the 97 participants completed six scenarios. In three, researchers randomly assigned how participants would use the same AI output and source materials. In the other three, participants chose the use themselves. The results below cover the 291 randomly assigned tasks.</p>
         <div class="reader" data-reader="scenarios">
           <div class="reader-controls" hidden>
             <div class="stepper">
@@ -133,14 +133,37 @@
           <figcaption><b>Figure 2</b> Open circles mark discussion or drafting. Filled circles mark reliance or submission. Table 12 gives the values by scenario. Only assessable decisions count toward “Use exceeded check.”</figcaption>
         </figure>
         </div>
-        <figure class="exhibit medium">
-          <a class="figure-link" href="assets/enough-results.png" aria-label="Enlarge Table 6"><img src="assets/enough-results.png" width="1481" height="537" alt="Table 6. Estimated effects of the intended use on verification and decisions. The last three rows are descriptive." loading="lazy" decoding="async"></a>
-          <figcaption><b>Table 6</b> Lower refers to discussion or drafting. Higher refers to relying on the output or submitting it. The last three rows are descriptive.</figcaption>
-        </figure>
-        <div class="observation">
-          <h3>What the extra checks missed</h3>
-          <p>Participants opened 5.93 items on average for more demanding uses, compared with 4.03 for discussion or drafting. The share of items that addressed the more demanding decision fell from 20.9% to 15.0%. When both groups of decisions were assessed against that same higher standard, about one in five checks met it in each condition.</p>
-        </div>
+        <section class="study-summary" aria-labelledby="study-summary-title">
+          <h3 id="study-summary-title">Across all six scenarios</h3>
+          <p>Participants opened more items when asked to rely on a summary or submit it. Most of the extra checks repeated familiar comparisons, such as matching numbers to a table.</p>
+          <div class="outcomes">
+            <table>
+              <caption>Mean items opened per task</caption>
+              <tbody>
+                <tr><th scope="row">Discuss or draft</th><td>4.03</td></tr>
+                <tr><th scope="row">Rely or submit</th><td>5.93</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Share addressing the key evidence</caption>
+              <tbody>
+                <tr><th scope="row">Discuss or draft</th><td>20.9%</td></tr>
+                <tr><th scope="row">Rely or submit</th><td>15.0%</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Decisions beyond what was checked</caption>
+              <tbody>
+                <tr><th scope="row">Discuss or draft</th><td>15.6%</td></tr>
+                <tr><th scope="row">Rely or submit</th><td>41.3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="exhibit">
+            <a class="figure-link" href="assets/enough-results.png" aria-label="Enlarge Table 6"><img src="assets/enough-results.png" width="1481" height="537" alt="Table 6. Estimated effects of the intended use on verification and decisions. Checks met the higher standard in 22.6% of lower-use tasks and 22.1% of higher-use tasks." loading="lazy" decoding="async"></a>
+            <figcaption><b>Table 6</b> “Lower” means discussing or drafting. “Higher” means relying on the output or submitting it. The last three rows are descriptive. About one in five checks in each group met the higher standard.</figcaption>
+          </figure>
+        </section>
       </section>
 
       <div class="source"><cite>Enough for What? Early-Career Researchers’ Verification of AI-Assisted Research</cite></div>

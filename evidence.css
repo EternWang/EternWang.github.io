@@ -22,7 +22,26 @@
 .split-evidence .exhibit+h3{margin-top:27px}
 .split-evidence .exhibit .figure-link{padding:12px;border-radius:5px}
 .split-evidence p+p,.split-evidence p+h3{margin-top:1.2em}
+.enough .exhibit figcaption{max-width:none}
+.study-summary{margin-top:32px;padding-top:28px;border-top:1px solid var(--rule)}
+.study-summary>p{margin:8px 0 20px;color:var(--mid);text-wrap:pretty}
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.outcomes table{background:var(--tint);border-radius:0 0 8px 8px;padding:0 clamp(12px,1.5vw,20px) 12px;border-spacing:0}
+.outcomes caption{background:var(--tint);border-radius:8px 8px 0 0;padding:17px clamp(12px,1.5vw,20px) 10px;text-align:left;font-weight:550;line-height:1.3;text-wrap:balance}
+.outcomes th,.outcomes td{padding:6px 0 3px;font-weight:400;line-height:1.3}
+.outcomes th{text-align:left;color:var(--mid);font-size:.98rem}
+.outcomes td{text-align:right;font-size:1.22rem;font-variant-numeric:lining-nums tabular-nums}
+.outcomes tr+tr>*{border-top:1px solid var(--rule)}
+.outcomes tr+tr td{color:var(--teal);font-weight:550}
+.study-summary .exhibit{margin-top:18px}
+.study-summary .figure-link{padding:clamp(3px,.6vw,9px)}
+@media(min-width:801px) and (max-width:1070px){
+  .outcomes caption{height:4.35em}
+}
 @media(max-width:800px){
+  .outcomes{grid-template-columns:1fr;gap:10px}
+  .outcomes caption{padding:13px 16px 7px}
+  .outcomes table{padding:0 16px 10px}
   .findings dt{font-size:.92rem}
   .split-evidence,.evidence-pair{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px}
 }
