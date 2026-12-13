@@ -1,38 +1,44 @@
 const list = document.querySelector('#papers-list');
 if (list) {
-  const publications = [...list.querySelectorAll('.paper')];
-  const tools = document.querySelector('.pub-tools');
-  const views = [...tools.querySelectorAll('[data-view]')];
-  const status = document.querySelector('#results');
-
-  function render(view) {
-    views.forEach(control => control.setAttribute('aria-pressed', String(view === control.dataset.view)));
-    list.querySelectorAll('.list-title').forEach(title => title.remove());
-    const grouped = view === 'date' || view === 'topic';
-    const groups = grouped ? [...new Set(publications.map(p => p.dataset[view]))] : [''];
-    for (const group of groups) {
+  const papers = [...list.querySelectorAll('.paper')];
+  const views = [...document.querySelectorAll('[data-view]')];
+  const topics = [...new Set(papers.map(paper => paper.dataset.topic))];
+  for (const button of views) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      views.forEach(view => view.setAttribute('aria-pressed', String(view === button)));
+      const grouped = button.dataset.view === 'topic';
+      list.querySelectorAll('.list-title').forEach(heading => heading.remove());
       if (grouped) {
-        const heading = document.createElement('h3');
-        heading.className = 'list-title';
-        heading.textContent = group;
-        list.append(heading);
+        for (const topic of topics) {
+          const heading = document.createElement('h3');
+          heading.className = 'list-title';
+          heading.textContent = topic;
+          list.append(heading, ...papers.filter(paper => paper.dataset.topic === topic));
+        }
+      } else {
+        list.append(...papers);
       }
-      publications.filter(item => !grouped || item.dataset[view] === group).forEach(item => {
-        item.hidden = view === 'selected' && !item.hasAttribute('data-selected');
-        list.append(item);
+      document.querySelector('#results').textContent = grouped ? 'Six papers grouped by topic' : 'All papers';
+    });
+  }
+  document.querySelector('.pub-tools').hidden = false;
+
+  const viewer = document.querySelector('#figure');
+  if (viewer?.showModal) {
+    for (const link of list.querySelectorAll('.figure-link')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        viewer.querySelector('img').src = link.href;
+        viewer.querySelector('figcaption').textContent = link.querySelector('img').alt;
+        viewer.showModal();
       });
     }
-    status.textContent = publications.filter(item => !item.hidden).length + ' papers shown';
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
   }
-  views.forEach(button => button.addEventListener('click', () => render(button.dataset.view)));
-  window.addEventListener('hashchange', () => {
-    const target = publications.find(item => '#' + item.id === location.hash);
-    if (target && target.hidden) {
-      render('all');
-      target.scrollIntoView();
-    }
-  });
-  tools.hidden = false;
 }
 
 // Play the source clip only while it is visible. Keep a manual pause across view changes.
