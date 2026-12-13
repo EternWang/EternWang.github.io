@@ -2,106 +2,165 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f2">
-  <meta name="description" content="Hongyu Wang studies how people verify AI-generated work and how language and vision models reason about real cases. Publications, research experience, and CV.">
-  <meta property="og:title" content="Hongyu Wang">
-  <meta property="og:description" content="Research in AI evaluation, multimodal reasoning, and human oversight.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Hongyu Wang studies human–AI interaction and model evaluation. Publications, projects, research experience and CV.">
+  <meta property="og:title" content="Hongyu Wang | Research">
+  <meta property="og:description" content="Hongyu Wang studies human–AI interaction and model evaluation. Publications, projects, research experience and CV.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eternwang.github.io/">
   <link rel="canonical" href="https://eternwang.github.io/">
-  <link rel="icon" type="image/png" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/stix-two.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=26-12-13">
+  <script src="research.js?v=26-12-13" defer></script>
   <title>Hongyu Wang | Research</title>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="frame mast-inner">
-      <a class="wordmark" href="#top" aria-label="Hongyu Wang, back to top">H. Wang</a>
-      <nav aria-label="Main navigation">
-        <a href="#research">Research</a>
-        <a href="#experience">Experience</a>
-        <a class="cv-link" href="./assets/Hongyu-Wang-CV.pdf">CV <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
+  <header class="mast frame">
+    <a class="wordmark" href="#top" aria-label="Hongyu Wang, home"><svg width="39" height="28" viewBox="0 0 39 28" fill="none" aria-hidden="true"><path d="M2 4v20M13 4v20M2 14h11M13 4l6 20 6-16 6 16 6-20" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></a>
+    <nav aria-label="Main navigation">
+      <a href="#papers">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a class="resume" href="assets/Hongyu-Wang-CV.pdf?v=26-12-13">CV <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
-
   <main class="frame" id="main">
+
     <section class="intro" aria-labelledby="name">
-      <div class="intro-copy">
-        <h1 id="name">Hongyu Wang</h1>
-        <p class="intro-lead">I study how people check AI-generated work and how well models reason beyond the test they were given.</p>
-        <p class="intro-bio">My background is in physics at UC Santa Barbara. My research brings together language model evaluation, first-person video, and human oversight of AI.</p>
-        <div class="contact-links">
-          <a href="mailto:hongyu_wang@ucsb.edu">hongyu_wang@ucsb.edu</a>
-          <a href="https://github.com/EternWang">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <figure class="finding">
-        <div class="figure-top"><span>Featured result</span><a href="https://eternwang.github.io/LegalScope/results.html">LegalScope <span aria-hidden="true">↗</span></a></div>
-        <figcaption>How closely do automated scores agree with human ratings?</figcaption>
-        <div class="comparison">
-          <div class="metric"><div class="metric-label"><span>Exam answers</span><b>0.910</b></div><div class="track" aria-hidden="true"><i style="--r: .910"></i></div></div>
-          <div class="metric"><div class="metric-label"><span>Case answers</span><b>0.312</b></div><div class="track" aria-hidden="true"><i style="--r: .312"></i></div></div>
-          <div class="ticks" aria-hidden="true"><span>−1</span><span>0</span><span>+1</span></div>
-        </div>
-        <p class="axis-note">Pearson correlation for individual answers</p>
-      </figure>
-    </section>
-
-    <section id="research" class="section research" aria-labelledby="work-title">
-      <header class="section-heading"><h2 id="work-title">Selected research</h2></header>
-      <article class="paper">
-        <div class="paper-meta"><span class="venue">EACL 2027</span><span>Main conference</span><span>Accepted</span></div>
-        <div class="paper-body">
-          <h3><a href="https://eternwang.github.io/LegalScope/">LegalScope: Measuring Exam-to-Case Transfer in LLM Legal Reasoning</a></h3>
-          <p class="authors"><strong>Hongyu Wang</strong>, Rilyn R. Han, Yilun Zhao, Xuandong Zhao, and Arman Cohan</p>
-          <p>We evaluated 28 model configurations on 861 legal-exam questions and 276 lawyer-reviewed case prompts. For each of 138 legal issues, we paired opposing stances on the same facts to test whether a model could argue either side.</p>
-          <div class="resource-links"><a href="https://eternwang.github.io/LegalScope/">Project</a><a href="https://openreview.net/forum?id=BNx62Wx1ej">Workshop paper</a><a href="https://github.com/EternWang/LegalScope">Code</a><a href="https://huggingface.co/datasets/Hongyu801/LegalScope">Dataset</a></div>
-        </div>
-      </article>
-      <article class="paper">
-        <div class="paper-meta"><span class="venue">arXiv 2026</span><span>Preprint</span></div>
-        <div class="paper-body">
-          <h3><a href="https://arxiv.org/abs/2610.29673">Characterizing Oblivious Common-Reward Multi-Player Bandits: Universal Stationarity, Coordination Traps, and Certified Global Rates</a></h3>
-          <p class="authors">Mingxiao Li, Wenhai Lai, and <strong>Hongyu Wang</strong></p>
-          <p>When several learners choose actions independently and see only a shared reward, which guarantees still hold? Our analysis identifies coordination traps and conditions under which the learners can recover global performance guarantees.</p>
-          <div class="resource-links"><a href="https://arxiv.org/abs/2610.29673">Preprint</a><a href="https://arxiv.org/pdf/2610.29673">PDF</a></div>
-        </div>
-      </article>
-
-      <div class="ongoing">
-        <h3>Work in progress</h3>
-        <div class="ongoing-item"><h4>First-person video reasoning</h4><p>I build evaluations that ask whether an object changes a pedestrian’s ability to pass. A matched pair of questions lets us compare noticing motion with understanding what that motion means for the wearer.</p></div>
-        <div class="ongoing-item"><h4>How people verify AI-assisted research</h4><p>I use interviews, think-aloud studies, and experiments to examine what people check before relying on an AI result, and whether the person asked to verify it has the evidence to do so.</p></div>
+      <h1 id="name">Hongyu Wang</h1>
+      <p>I study <strong>human–AI interaction</strong> and <strong>AI evaluation</strong>. I build benchmarks for legal reasoning and first-person video, and study how researchers check AI-generated claims before acting on them.</p>
+      <p>I work with the <a href="#yale">Yale NLP Lab</a> and the <a href="#nyu">BiAlign Lab at NYU Shanghai</a>. I earned my B.A. in Physics at UC Santa Barbara.</p>
+      <div class="contacts">
+        <a href="mailto:hongyu_wang@ucsb.edu">hongyu_wang@ucsb.edu</a><a href="https://github.com/EternWang">GitHub</a><a href="assets/Hongyu-Wang-CV.pdf?v=26-12-13">CV (PDF)</a>
       </div>
     </section>
 
-    <section id="experience" class="section experience" aria-labelledby="exp-title">
-      <header class="section-heading"><h2 id="exp-title">Experience</h2></header>
-      <dl class="timeline">
-        <div><dt><span>Aug 2026–present</span>NYU Shanghai BiAlign Lab</dt><dd><strong>Research collaborator</strong><p>With Hua Shen, I design studies of how researchers verify AI-assisted work and how creators judge AI-assisted revisions.</p></dd></div>
-        <div><dt><span>Jul 2026–present</span>UCSB NLP Group</dt><dd><strong>Research assistant</strong><p>With Chuhan Li, advised by Xuandong Zhao and Xin (Eric) Wang. I design and score tasks for understanding obstacles in first-person video.</p></dd></div>
-        <div><dt><span>Nov 2025–present</span>Yale NLP Lab</dt><dd><strong>Research assistant</strong><p>With Yilun Zhao, advised by Arman Cohan. My work includes LegalScope and studies of how people check model outputs against source evidence.</p></dd></div>
-        <div><dt><span>Jun 2025–present</span>Dalian University of Technology</dt><dd><strong>Teaching and research</strong><p>With Wenhai Lai, I develop graduate problem sets in statistical learning and implement common-reward bandit experiments in Python.</p></dd></div>
+    <section class="section" id="research" aria-labelledby="papers">
+      <h2 id="papers">Publications</h2>
+      <div class="pub-tools" hidden>
+        <div class="views" role="group" aria-label="Publication view">
+          <button data-view="all" aria-pressed="true">All</button>
+          <button data-view="selected" aria-pressed="false">Selected</button>
+          <button data-view="topic" aria-pressed="false">By topic</button>
+          <button data-view="date" aria-pressed="false">By date</button>
+        </div>
+        <button id="expand" aria-pressed="false">Expand summaries</button>
+      </div>
+      <div id="results" class="sr" role="status"></div>
+      <div id="papers-list">
+        <article class="paper" id="legal" data-topic="Model evaluation" data-date="2027" data-selected>
+          <a class="thumb" href="https://eternwang.github.io/LegalScope/"><img src="assets/legal-figure.png" alt="LegalScope’s exam and case evaluation pipeline."></a>
+          <div class="citation">
+            <h3>LegalScope: Measuring Exam-to-Case Transfer in LLM Legal Reasoning</h3>
+            <p class="authors"><strong>Hongyu Wang</strong>, Rilyn R. Han, Yilun Zhao, Xuandong Zhao, and Arman Cohan</p>
+            <p class="venue"><em>EACL 2027, Main Conference · Accepted</em><span class="role">First author</span></p>
+            <div class="refs"><a href="https://arxiv.org/abs/2611.35671">Paper</a><a href="https://eternwang.github.io/LegalScope/">Project</a><a href="https://github.com/EternWang/LegalScope">Code</a><a href="https://huggingface.co/datasets/Hongyu801/LegalScope">Data</a><a href="https://eternwang.github.io/LegalScope/examples.html">Task examples</a><a href="https://openreview.net/forum?id=BNx62Wx1ej">Workshop</a><details>
+              <summary aria-label="Study and my role in LegalScope: Measuring Exam-to-Case Transfer in LLM Legal Reasoning">Study &amp; my role</summary>
+              <div class="summary"><p>Can a model argue both sides of a legal dispute without changing the facts? I wrote paired prompts for 138 disputed issues, built the pipeline to score 31,836 responses and calibrated the rubric against a lawyer’s ratings.</p><p>Exam and case scores correlated across model configurations (r = .817). For individual answers, automated scores correlated more closely with human ratings on exams (r = .910) than with the mean of two lawyers’ ratings on cases (r = .312).</p></div>
+            </details></div>
+          </div>
+        </article>
+        <article class="paper" id="ego" data-topic="Model evaluation" data-date="2026" data-selected>
+          <div class="thumb clip">
+            <a href="egopass.html" aria-label="Explore EgoPass-Bench"><video muted playsinline loop preload="metadata" poster="assets/egopass-poster.jpg" src="assets/egopass-flip.mp4" aria-label="A pedestrian yields to the wearer in six anonymized frames from Figure 3."></video></a>
+            <button type="button" id="play" hidden aria-label="Play EgoPass preview"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 3l12 7-12 7z"/><path class="pause" d="M4.5 3.5h4v13h-4zm7 0h4v13h-4z"/></svg></button>
+          </div>
+          <div class="citation">
+            <h3>EgoPass-Bench: Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video</h3>
+            <p class="authors"><strong>Hongyu Wang</strong>, Chuhan Li, Congjin Xu, Xuandong Zhao, and Hua Shen</p>
+            <p class="venue"><em>arXiv 2026 · Preprint</em><span class="role">First author</span></p>
+            <div class="refs"><a href="https://arxiv.org/abs/2611.24995">Paper</a><a href="egopass.html">Project</a><a href="https://arxiv.org/pdf/2611.24995">PDF</a><details>
+              <summary aria-label="Study and my role in EgoPass-Bench: Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video">Study &amp; my role</summary>
+              <div class="summary"><p>I paired 394 questions about object motion with questions about how the same objects affected the camera wearer’s path. I led the human baseline study and implemented one-to-one matching to score the objects that models identified.</p><p>The benchmark covers 2,201 questions across 284 clips recorded with smart glasses. All 14 model configurations were more accurate at identifying motion than at judging changes in ease of passage.</p></div>
+            </details></div>
+          </div>
+        </article>
+        <article class="paper" id="join" data-topic="Human–AI interaction" data-date="Under review" data-selected>
+          <a class="thumb" href="labbridge.html"><img src="assets/labbridge-overview.jpg" alt="The LabBridge workflow, from private notes through a mentor’s reply. Figure from Mindan Chen’s design case study."></a>
+          <div class="citation">
+            <h3>What Does Joining Require? Making Assumptions Correctable in AI-Assisted Research Entry</h3>
+            <p class="authors">M. Chen, Y. Hou, <strong>H. Wang</strong>, C. Qu, A. Cohan, H. Shen, and Y. Zhao</p>
+            <p class="venue"><em>Manuscript under review</em><span class="role">Co-author · Experiment lead</span></p>
+            <div class="refs"><a href="labbridge.html">LabBridge</a><a href="https://mindandaphene.com/labbridge.html">Design by Mindan Chen</a><details>
+              <summary aria-label="Study and my role in What Does Joining Require? Making Assumptions Correctable in AI-Assisted Research Entry">Study &amp; my role</summary>
+              <div class="summary"><p>A method mentioned in a paper can look like a prerequisite for joining the lab. I co-designed LabBridge to help students check that inference with a lab member and led a randomized study with 21 matched pairs of students.</p><p>Eighteen of 21 LabBridge users justified their judgment and identified a feasible next step, compared with 7 of 21 using chat with access to the same sources and an editable brief.</p></div>
+            </details></div>
+          </div>
+        </article>
+        <article class="paper" id="enough" data-topic="Human–AI interaction" data-date="Under review">
+          <div class="thumb"><img src="assets/enough.svg" alt="Decisions exceeding the evidence checked, for discussion or drafting versus reliance or submission."></div>
+          <div class="citation">
+            <h3>Enough for What? Early-Career Researchers’ Verification of AI-Assisted Research</h3>
+            <p class="authors">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
+            <p class="venue"><em>Manuscript under review</em></p>
+            <div class="refs"><details>
+              <summary aria-label="Study and my role in Enough for What? Early-Career Researchers’ Verification of AI-Assisted Research">Study &amp; my role</summary>
+              <div class="summary"><p>How much checking is enough for a draft, and what changes before submission? I led a think-aloud study with 40 researchers and designed and ran a preregistered experiment with 97 early-career researchers. We varied the assigned use while keeping the AI output and available evidence fixed.</p><p>People inspected more materials for more demanding uses. Yet 57 of 138 decisions (41.3%) exceeded what participants had verified, compared with 22 of 141 (15.6%) for discussion or drafting. Each decision was assessed against the evidence its intended use required.</p></div>
+            </details></div>
+          </div>
+        </article>
+        <article class="paper" id="verify" data-topic="Human–AI interaction" data-date="Under review">
+          <div class="thumb"><img src="assets/verify.svg" alt="A shared verification task requires a comparison, access to evidence and authority to act."></div>
+          <div class="citation">
+            <h3>Who Can Verify? Failures, Evidence, and Responsibility in AI-Mediated Research</h3>
+            <p class="authors">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
+            <p class="venue"><em>Manuscript under review</em></p>
+            <div class="refs"><details>
+              <summary aria-label="Study and my role in Who Can Verify? Failures, Evidence, and Responsibility in AI-Mediated Research">Study &amp; my role</summary>
+              <div class="summary"><p>We traced 17 decisions through interviews with 19 researchers and research staff. I compared two accounts of a code repair with the patch itself. A software engineer corrected a unit conversion, while a neuroscientist assessed which signal peaks were biologically meaningful.</p><p>The cases show why assigning a reviewer can leave a check unfinished. Reviewers need to know what to compare, have access to the underlying evidence and be able to request changes or restrict use.</p></div>
+            </details></div>
+          </div>
+        </article>
+        <article class="paper" id="bandits" data-topic="Statistical learning" data-date="2026">
+          <a class="thumb" href="https://arxiv.org/abs/2610.29673"><img src="assets/bandit-figure.png" alt="Probability of reaching the optimal action profile for different initial preferences."></a>
+          <div class="citation">
+            <h3>Characterizing Oblivious Common-Reward Multi-Player Bandits: Universal Stationarity, Coordination Traps, and Certified Global Rates</h3>
+            <p class="authors">Mingxiao Li, Wenhai Lai, and <strong>Hongyu Wang</strong></p>
+            <p class="venue"><em>arXiv 2026 · Preprint</em></p>
+            <div class="refs"><a href="https://arxiv.org/abs/2610.29673">Paper</a><a href="https://arxiv.org/pdf/2610.29673">PDF</a><details>
+              <summary aria-label="Study and my role in Characterizing Oblivious Common-Reward Multi-Player Bandits: Universal Stationarity, Coordination Traps, and Certified Global Rates">Study &amp; my role</summary>
+              <div class="summary"><p>What can independent learners achieve when they observe only a shared reward? I implemented independent softmax gradient bandits in Python and tested five step sizes.</p><p>In a two-player coordination game, independent updates could settle at a reward of 0.9 when 1.0 was attainable. In a six-player additive task, a moving reward baseline reduced the best final optimality gap from 0.0133 to 0.0054.</p></div>
+            </details></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="experience" class="section" aria-labelledby="exp-title">
+      <h2 id="exp-title">Research experience</h2>
+      <dl>
+        <div class="job" id="nyu"><dt><span class="eyebrow">Aug 2026–present</span>NYU Shanghai BiAlign Lab</dt>
+        <dd><strong>Research collaborator</strong><p>With Hua Shen, I study how researchers verify AI outputs and how creators evaluate AI-assisted revisions.</p></dd></div>
+        <div class="job" id="yale"><dt><span class="eyebrow">Jan 2026–present</span>Yale NLP Lab</dt>
+        <dd><strong>Research assistant</strong><p>I work with Yilun Zhao under Arman Cohan’s supervision on legal reasoning, research entry and how people anticipate the effects of edits to AI instructions.</p></dd></div>
+        <div class="job"><dt><span class="eyebrow">Mar–Nov 2026</span>UCSB NLP Group</dt>
+        <dd><strong>Research assistant</strong><p>With Chuhan Li, advised by Xuandong Zhao and Xin (Eric) Wang, I developed EgoPass-Bench and led its human evaluation.</p></dd></div>
+        <div class="job"><dt><span class="eyebrow">Jun 2025–Nov 2026</span>Dalian University of Technology</dt>
+        <dd><strong>Teaching assistant &amp; research collaborator</strong><p>With Wenhai Lai, I developed graduate problem sets in statistical learning and ran experiments on learning from shared rewards.</p></dd></div>
       </dl>
     </section>
-
     <section id="education" class="section background" aria-label="Education and selected code">
       <div>
-        <header class="section-heading"><h2>Education</h2></header>
-        <div class="education-item"><span class="date">Jul 2026–present</span><h3>University of Colorado Boulder</h3><p>Non-degree graduate coursework in artificial intelligence, including discrete-time Markov chains and Monte Carlo methods.</p></div>
-        <div class="education-item"><span class="date">Sep 2022–Mar 2026</span><h3>University of California, Santa Barbara</h3><p>Bachelor of Arts in Physics.</p></div>
+        <h2>Education</h2>
+        <div><span class="eyebrow">Jul 2026–present</span><h3>University of Colorado Boulder</h3><p>Non-degree graduate coursework in artificial intelligence, including algorithms, Markov chains and Monte Carlo methods.</p></div>
+        <div><span class="eyebrow">Sep 2022–Mar 2026</span><h3>University of California, Santa Barbara</h3><p>B.A. in Physics.</p></div>
       </div>
-      <div class="code-notes">
-        <header class="section-heading"><h2>Physics code</h2></header>
-        <a class="code-item" href="https://github.com/EternWang/cavendish-torsion-balance"><div><h3>Cavendish torsion balance</h3><p>Track laser motion and estimate displacement with a systematic-error analysis.</p></div><span aria-hidden="true">↗</span></a>
-        <a class="code-item" href="https://github.com/EternWang/fourier-optics-lab"><div><h3>Fourier optics</h3><p>Compare regression methods and propagate uncertainty through an optical measurement.</p></div><span aria-hidden="true">↗</span></a>
+      <div>
+        <h2>Physics code</h2>
+        <div><h3><a href="https://github.com/EternWang/cavendish-torsion-balance">Cavendish torsion balance ↗</a></h3><p>Tracking laser motion to estimate displacement and quantify systematic error.</p></div>
+        <div><h3><a href="https://github.com/EternWang/fourier-optics-lab">Fourier optics ↗</a></h3><p>Comparing regression methods and propagating uncertainty in optical measurements.</p></div>
       </div>
     </section>
   </main>
-
-  <footer class="footer"><div class="frame footer-inner"><span>Hongyu Wang</span><a href="mailto:hongyu_wang@ucsb.edu">Email</a><a href="https://github.com/EternWang">GitHub</a><a href="./assets/Hongyu-Wang-CV.pdf">Download CV</a><a class="back" href="#top">Back to top ↑</a></div></footer>
+  <footer class="frame">
+    <span>Hongyu Wang</span>
+    <a href="mailto:hongyu_wang@ucsb.edu">Email</a>
+    <a href="https://github.com/EternWang">GitHub</a>
+    <a href="assets/Hongyu-Wang-CV.pdf?v=26-12-13" download>Download CV</a>
+    <a href="#top">Top ↑</a>
+  </footer>
 </body>
 </html>

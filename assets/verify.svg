@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 224" font-family="Arial,sans-serif" fill="#23364b">
+<g stroke-width="1.6"><rect x="10" y="12" width="112" height="98" rx="8" fill="#e0edff" stroke="#82a2cb"/><rect x="136" y="12" width="112" height="98" rx="8" fill="#ffeccf" stroke="#d8a14b"/><rect x="262" y="12" width="112" height="98" rx="8" fill="#d9f1e5" stroke="#61aa90"/></g>
+<g fill="none" stroke-width="3" stroke="#273d5a" stroke-linejoin="round" stroke-linecap="round">
+<path d="M39 49h54m-12-12 12 12-12 12M93 65H39l11-11m-11 11 10 10" transform="translate(0 -7)"/>
+<rect x="173" y="40" width="38" height="27" rx="5"/><path d="M181 40v-6c0-14 22-14 22 0m-11 17v5"/>
+<circle cx="318" cy="48" r="21"/><path d="m307 48 8 8 15-16"/>
+</g>
+<g text-anchor="middle" font-size="17" font-weight="bold"><text x="66" y="94">Comparison</text><text x="192" y="94">Access</text><text x="318" y="94">Authority</text></g>
+<path d="M66 111v21h252v-21m-126 0v43m-8-9 8 9 8-9" fill="none" stroke="#637488" stroke-width="2.5"/>
+<rect x="46" y="162" width="292" height="48" rx="7" fill="#edf1f6" stroke="#8191a6"/><text x="192" y="192" font-size="20" font-weight="bold" text-anchor="middle">Accountable verification</text>
+</svg>
