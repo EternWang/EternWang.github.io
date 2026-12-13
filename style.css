@@ -57,7 +57,7 @@ main.frame{container-type:inline-size}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.22);transform-origin:30% 56%}
 .intro h1{font-size:clamp(2.45rem,4vw,3rem);line-height:1.05;font-weight:550}
 .affiliations,.affiliations a,.contacts,.contacts a,.refs a,.views{display:flex;align-items:center}
-.affiliations{flex-wrap:wrap;gap:7px 18px;margin-top:10px;font-size:1.06rem;line-height:1.4}
+.affiliations{flex-wrap:wrap;gap:7px 18px;margin-top:20px;font-size:1.06rem;line-height:1.4}
 .profile-role{color:var(--mid)}
 @media(min-width:741px){
   .profile-role{padding-right:18px;border-right:1px solid var(--rule);line-height:1.1}
@@ -71,7 +71,6 @@ main.frame{container-type:inline-size}
 .bio a,.entries a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#d9b5b5;text-underline-offset:.18em}
 :is(.bio,.entries) a:is(:hover,:focus-visible){text-decoration-color:currentColor}
 .bio p{font-size:1.12rem;line-height:1.51;text-wrap:pretty;color:var(--mid)}
-.bio p+p{margin-top:.44em}
 .contacts{gap:10px;margin-top:16px;flex-wrap:wrap}
 .contacts svg,.contacts img,.refs img,.home footer img{flex:none;width:15px;height:15px;object-fit:contain}
 .refs img[src$="huggingface.svg"]{width:18px;height:17px}
@@ -146,7 +145,7 @@ footer span{margin-right:auto}
   .profile{display:contents}
   .portrait{grid-row:1/3}
   .intro h1{align-self:end}
-  .affiliations{display:grid;align-self:start;margin:0}
+  .affiliations{display:grid;align-self:start;margin-top:6px}
   .contacts,.bio{grid-column:1/-1;margin:0}
   .entry{grid-template-columns:8rem 1fr}
   footer{gap:12px 14px;font-size:.85rem}
