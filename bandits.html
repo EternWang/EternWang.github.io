@@ -11,11 +11,14 @@
   <meta property="og:url" content="https://eternwang.github.io/bandits.html">
   <meta property="og:image" content="https://eternwang.github.io/assets/bandits-main.png">
   <link rel="canonical" href="https://eternwang.github.io/bandits.html">
-  <link rel="icon" type="image/svg+xml" href="assets/book.svg">
+  <link rel="icon" href="favicon.ico?v=w1" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13h">
+  <link rel="stylesheet" href="style.css?v=26-12-13i">
   <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
   <link rel="stylesheet" href="guides.css?v=26-12-13h">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13i">
   <script src="research.js?v=26-12-13g" defer></script>
   <script src="readers.js?v=26-12-13h" defer></script>
   <title>Common-reward bandits | Hongyu Wang</title>
@@ -138,22 +141,37 @@
       <section class="chapter" id="results">
         <p class="label">03 / Step sizes and baselines</p>
         <h2>Does a moving reward baseline help?</h2>
-        <p class="dek">A moving baseline compares a new reward with recent rewards. We tested both update rules at five step sizes, using 80 runs and 3,000 steps. The table reports the best final gap over that grid for each rule. Smaller gaps mean higher expected reward.</p>
+        <p class="dek">A moving baseline compares the current reward with recent rewards. It helped in the additive game. The coordination trap persisted.</p>
+        <div class="split-evidence">
+          <div>
+            <h3>Best final reward gap</h3>
+            <table class="finding-table">
+              <caption class="sr">Maximum reward minus expected reward after 3,000 steps</caption>
+              <thead><tr><th scope="col">Task</th><th scope="col">No baseline</th><th scope="col">Moving baseline</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Sparse</th><td>0.0011</td><td>0.0011</td></tr>
+                <tr><th scope="row">Additive</th><td>0.0133</td><td>0.0054</td></tr>
+                <tr><th scope="row">Coordination trap</th><td>0.0922</td><td>0.0963</td></tr>
+              </tbody>
+            </table>
+            <p class="source-note">Smaller gaps mean higher expected reward. We report the best gap across five step sizes for each rule, using 80 runs of 3,000 steps.</p>
+          </div>
         <figure class="exhibit compact">
           <a class="figure-link" href="assets/bandits-gaps.png" aria-label="Enlarge Appendix · Table 4"><img src="assets/bandits-gaps.png" width="1481" height="414" alt="Appendix · Table 4. The gap is the maximum reward minus the expected reward under the learned policies. Each variant uses only its own action and the common reward." loading="lazy" decoding="async"></a>
           <figcaption><b>Appendix · Table 4</b> The gap is the maximum reward minus the expected reward under the learned policies. Each variant uses only its own action and the common reward.</figcaption>
         </figure>
-        <div class="comparison">
-          <div><h3>Additive rewards</h3><p>Each player has a way to improve the expected reward independently. With a moving baseline, the best final gap fell from <strong>0.0133 to 0.0054</strong>.</p></div>
-          <div><h3>Coordination trap</h3><p>The corresponding gap went from <strong>0.0922 to 0.0963</strong>. Subtracting a baseline leaves the disadvantage of switching alone in place.</p></div>
         </div>
+        <div class="split-evidence">
+          <div>
+            <h3>Why the games differ</h3>
+            <p>With additive rewards, each player can improve the outcome independently. In the coordination game, changing to action 2 alone still costs both players their reward. Subtracting a baseline leaves that incentive intact.</p>
+            <h3>Where the guarantee ends</h3>
+            <p>The players’ updates jointly estimate the gradient of expected shared reward. That gradient can be small even when both players miss the best outcome. The paper establishes approximate stationarity and gives additional conditions for global convergence.</p>
+          </div>
         <figure class="exhibit narrow">
           <a class="figure-link" href="assets/bandits-dense.png" aria-label="Enlarge Appendix · Figure 4"><img src="assets/bandits-dense.png" width="1481" height="1842" alt="Appendix · Figure 4. The additive task and a simulated four-module routing problem. The green curves show the probability of selecting the best joint configuration." loading="lazy" decoding="async"></a>
           <figcaption><b>Appendix · Figure 4</b> The additive task and a simulated four-module routing problem. The green curves show the probability of selecting the best joint configuration.</figcaption>
         </figure>
-        <div class="observation">
-          <h3>Where the guarantee ends</h3>
-          <p>The independent updates jointly estimate the gradient of expected shared reward. In the game above, that gradient can become small even while both players miss the best outcome. The paper establishes a general guarantee of approximate stationarity and gives additional conditions on the reward table for global convergence. The plots show finite runs of the algorithm.</p>
         </div>
       </section>
 

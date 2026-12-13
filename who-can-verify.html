@@ -11,11 +11,14 @@
   <meta property="og:url" content="https://eternwang.github.io/who-can-verify.html">
   <meta property="og:image" content="https://eternwang.github.io/assets/verify-fig1.png">
   <link rel="canonical" href="https://eternwang.github.io/who-can-verify.html">
-  <link rel="icon" type="image/svg+xml" href="assets/book.svg">
+  <link rel="icon" href="favicon.ico?v=w1" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13h">
+  <link rel="stylesheet" href="style.css?v=26-12-13i">
   <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
   <link rel="stylesheet" href="guides.css?v=26-12-13h">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13i">
   <script src="research.js?v=26-12-13g" defer></script>
   <script src="readers.js?v=26-12-13h" defer></script>
   <title>Who Can Verify? | Hongyu Wang</title>
@@ -146,27 +149,36 @@
 
       <section class="chapter" id="review">
         <p class="label">03 / Scoping review</p>
-        <h2>How often is the proposed check itself tested?</h2>
-        <p class="dek">The review covered 1,600 sources. We extracted 4,548 failure episodes from 1,233 of them and recorded 5,848 proposed or implemented responses. For each response, we asked what comparison could show whether it worked.</p>
-        <figure class="exhibit">
-          <a class="figure-link" href="assets/verify-fig2.png" aria-label="Enlarge Figure 2"><img src="assets/verify-fig2.png" width="2171" height="748" alt="Figure 2. Selection of studies and extraction of failure episodes. One study could contribute several episodes." loading="lazy" decoding="async"></a>
-          <figcaption><b>Figure 2</b> Selection of studies and extraction of failure episodes. One study could contribute several episodes.</figcaption>
-        </figure>
-        <div class="observation">
-          <h3>A missing comparison</h3>
-          <p>Of 956 recommendations for human review, 241 specified both what to check and what to compare it against. Only 17 evaluated human review against a comparison.</p>
+        <h2>How often did researchers test human review?</h2>
+        <p class="dek">Many papers recommended that a person check the output. Few compared the results of that review with another way of working.</p>
+        <dl class="findings" aria-label="Human review in the literature">
+          <div><dt>Recommendations for human review</dt><dd>956</dd></div>
+          <div><dt>Specified both what to check and what to compare it with</dt><dd>241</dd></div>
+          <div><dt>Tested human review against an alternative</dt><dd>17</dd></div>
+        </dl>
+        <div class="evidence-pair">
+          <figure class="exhibit readings">
+            <h3>What the review covered</h3>
+            <p>We reviewed 1,600 sources and identified 4,548 failure episodes in 1,233 of them. Across the review, we recorded 5,848 proposed or implemented responses.</p>
+            <a class="figure-link" href="assets/verify-fig2.png" aria-label="Enlarge Figure 2"><img src="assets/verify-fig2.png" width="2171" height="748" alt="Figure 2. Selection of studies and extraction of failure episodes. One study could contribute several episodes." loading="lazy" decoding="async"></a>
+            <figcaption><b>Figure 2</b> How we selected sources and identified failures.</figcaption>
+          </figure>
+          <figure class="exhibit readings">
+            <h3>Which changes were tested?</h3>
+            <p>Researchers reported comparative evaluations for <strong>23.3%</strong> of tool changes and <strong>4.7%</strong> of changes to work practices. The difference leaves the relative effectiveness of the two approaches open.</p>
+            <a class="figure-link" href="assets/verify-fig3.png" aria-label="Enlarge Figure 3"><img src="assets/verify-fig3.png" width="2171" height="838" alt="Figure 3. The darkest segment shows how often a response was evaluated against a comparison, by failure family and type of response." loading="lazy" decoding="async"></a>
+            <figcaption><b>Figure 3</b> Dark blue marks responses tested against a comparison.</figcaption>
+          </figure>
         </div>
-        <figure class="exhibit">
-          <a class="figure-link" href="assets/verify-fig3.png" aria-label="Enlarge Figure 3"><img src="assets/verify-fig3.png" width="2171" height="838" alt="Figure 3. The darkest segment shows how often a response was evaluated against a comparison, by failure family and type of response." loading="lazy" decoding="async"></a>
-          <figcaption><b>Figure 3</b> The darkest segment shows how often a response was evaluated against a comparison, by failure family and type of response.</figcaption>
-        </figure>
-        <div class="observation">
-          <h3>What the bars measure</h3>
-          <p>The review found that 23.3% of tool changes and 4.7% of practice changes had been evaluated against a comparison. These percentages describe the available evaluations. They do not measure how often either approach succeeded.</p>
-        </div>
-        <div class="observation">
-          <h3>What a handoff should carry</h3>
-          <p>For the public health summary, a useful note would say that the citations resolved, identify which study populations still needed checking and name who could withhold a claim. <a href="enough-for-what.html">Enough for What?</a> examines how the intended use changes the evidence a researcher needs.</p>
+        <div class="interpretation">
+          <h3>What could replace “references checked”?</h3>
+          <p>For the public health team, a more precise handoff could separate three questions.</p>
+          <dl class="details-grid">
+            <div><dt>What was checked?</dt><dd>The cited articles exist and the links resolve.</dd></div>
+            <div><dt>What remains open?</dt><dd>Do the articles cover the population named in the summary?</dd></div>
+            <div><dt>Who can act?</dt><dd>The lead investigator can withhold the claim until someone checks the study populations.</dd></div>
+          </dl>
+          <p class="next-study"><a href="enough-for-what.html">Enough for What?</a> explores how the evidence needed changes with the decision.</p>
         </div>
       </section>
 

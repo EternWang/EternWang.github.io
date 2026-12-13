@@ -11,11 +11,15 @@
   <meta property="og:url" content="https://eternwang.github.io/labbridge.html">
   <meta property="og:image" content="https://eternwang.github.io/assets/labbridge-fig1.png">
   <link rel="canonical" href="https://eternwang.github.io/labbridge.html">
-  <link rel="icon" type="image/svg+xml" href="assets/book.svg">
+  <link rel="icon" href="favicon.ico?v=w1" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=26-12-13d">
+  <link rel="stylesheet" href="style.css?v=26-12-13i">
   <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
-  <script src="research.js?v=26-12-13d" defer></script>
+  <link rel="stylesheet" href="evidence.css?v=26-12-13i">
+  <script src="research.js?v=26-12-13g" defer></script>
+  <script src="readers.js?v=26-12-13h" defer></script>
   <title>LabBridge | Hongyu Wang</title>
 </head>
 <body id="top">
@@ -27,6 +31,7 @@
         <a href="index.html#papers">Publications</a>
         <a href="#system">System</a>
         <a href="#study">Study</a>
+        <a href="#field">Field</a>
         <a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view">Paper <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -132,18 +137,24 @@
       <section id="study" class="chapter">
         <p class="label">04 / Randomized study</p>
         <h2>Could students explain what they would do next?</h2>
-        <p class="dek">Within each of four labs, we paired students by prior research experience and frequency of AI use. We randomly assigned one student in each pair to LabBridge and the other to a chat interface with an editable brief. Both groups had the same AI model, sources and control over sharing.</p>
-        <div class="columns">
-          <p>Three independent assessors graded each student’s final written account. We used the median grade. The highest grade required both a defensible judgment and a feasible next step. A student could earn it by explaining why they should wait.</p>
-          <p><strong>18 of 21</strong> LabBridge users earned the highest grade, compared with <strong>7 of 21</strong> in the chat group. Within pairs, the LabBridge account scored higher in 14, the two accounts tied in five, and the chat account scored higher in two.</p>
-        </div>
+        <p class="dek">We matched 42 students in four labs by research experience and AI use. Within each pair, one student was randomly assigned to LabBridge and the other to chat with an editable brief. Both had the same AI model, sources and sharing controls.</p>
+        <dl class="findings" aria-label="Final written accounts in the matched-pair study">
+          <div><dt>LabBridge users earned the highest grade</dt><dd>18 <small>of 21</small></dd></div>
+          <div><dt>Chat users earned the highest grade</dt><dd>7 <small>of 21</small></dd></div>
+          <div><dt>Pairs in which the LabBridge account scored higher</dt><dd>14 <small>of 21</small></dd></div>
+        </dl>
+        <div class="split-evidence">
         <figure class="exhibit">
           <a class="figure-link" href="assets/labbridge-table3.png" aria-label="Enlarge Table 3. Final accounts, matched comparisons and the separate task students completed without AI."><img src="assets/labbridge-table3.png" width="1967" height="869" alt="Table 3. Final accounts, matched comparisons and the separate task students completed without AI." loading="lazy" decoding="async"></a>
           <figcaption><b>Table 3</b> Final accounts, matched comparisons and the separate task students completed without AI.</figcaption>
         </figure>
-        <div class="observation">
-          <h3>Where the groups differed</h3>
-          <p>In each group, 19 of 21 students reached a judgment consistent with the evidence. The difference was clearer in the next step. Nineteen LabBridge users and ten chat users proposed a concrete, proportionate action or gave a reason to wait. These component scores were exploratory.</p>
+          <div>
+            <h3>What earned the highest grade?</h3>
+            <p>Three independent assessors graded each account. The median grade counted. A student needed a defensible judgment and a feasible next step, which could include a reason to wait.</p>
+            <h3>Where did the groups differ?</h3>
+            <p>In both groups, 19 students made a judgment consistent with the evidence. In an exploratory comparison, 19 LabBridge users and 10 chat users described a concrete, proportionate action or a reason to wait.</p>
+            <p>Across the 21 pairs, five tied and two favored chat.</p>
+          </div>
         </div>
       </section>
 
@@ -160,7 +171,7 @@
           <a class="figure-link" href="assets/labbridge-table5.png" aria-label="Enlarge Table 5. All nine field cases, including the questions students left unresolved."><img src="assets/labbridge-table5.png" width="1967" height="761" alt="Table 5. All nine field cases, including the questions students left unresolved." loading="lazy" decoding="async"></a>
           <figcaption><b>Table 5</b> All nine field cases, including the questions students left unresolved.</figcaption>
         </figure>
-        <div class="observation">
+        <div class="interpretation">
           <h3>What we could measure</h3>
           <p>The randomized study measured the quality of students’ written accounts. It cannot isolate the effect of a single feature or tell us who eventually joined a lab. The field study followed actions for two weeks. In one case, a student received reading suggestions while the original question about computing resources went unanswered.</p>
         </div>
