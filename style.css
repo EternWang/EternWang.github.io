@@ -83,6 +83,7 @@ html.home .venue{color:#566271}
 html.home .refs a:before,html.home .refs a:after{color:#7b8ca1}
 .entries .position{display:block;font-weight:550;color:var(--ink);margin-bottom:5px}
 .entries a{text-decoration:underline;text-decoration-color:#b5c7df}
+#experience a{display:inline-block;max-width:100%}
 
 .entries{display:grid;gap:26px}
 .entry{display:grid;grid-template-columns:max(7.6rem,19.76%) minmax(0,1fr)}
