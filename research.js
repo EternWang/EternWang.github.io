@@ -23,22 +23,36 @@ if (list) {
     });
   }
   document.querySelector('.pub-tools').hidden = false;
+}
 
-  const viewer = document.querySelector('#figure');
-  if (viewer?.showModal) {
-    for (const link of list.querySelectorAll('.figure-link')) {
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        viewer.querySelector('img').src = link.href;
-        viewer.querySelector('figcaption').textContent = link.querySelector('img').alt;
-        viewer.showModal();
-      });
-    }
-    viewer.addEventListener('click', event => {
-      if (event.target === viewer) viewer.close();
+const viewer = document.querySelector('#figure');
+if (viewer?.showModal) {
+  const image = viewer.querySelector('img');
+  const caption = viewer.querySelector('figcaption');
+  const zoom = document.createElement('button');
+  zoom.type = 'button';
+  zoom.className = 'zoom';
+  image.replaceWith(zoom);
+  zoom.append(image);
+  function setZoom(expanded) {
+    zoom.setAttribute('aria-label', expanded ? 'Fit image to window' : 'View at full size');
+    zoom.setAttribute('aria-pressed', String(expanded));
+    zoom.scrollTo(0, 0);
+  }
+  zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
+  for (const link of document.querySelectorAll('.figure-link')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      caption.textContent = link.dataset.caption || link.querySelector('img').alt;
+      setZoom(false);
+      viewer.showModal();
     });
   }
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
 }
 
 // Play the source clip only while it is visible. Keep a manual pause across view changes.

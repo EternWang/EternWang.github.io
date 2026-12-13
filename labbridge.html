@@ -3,114 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f8f5ef">
-  <meta name="description" content="A lab uses a particular method in a paper. Does a student have to learn it before reaching out?">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="How students check research prerequisites with a lab member. LabBridge’s interface, a randomized study with 42 students and a two-week field study.">
   <meta property="og:title" content="LabBridge | Hongyu Wang">
-  <meta property="og:description" content="A lab uses a particular method in a paper. Does a student have to learn it before reaching out?">
-  <meta property="og:type" content="website">
+  <meta property="og:description" content="What should a student learn before contacting a research lab?">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://eternwang.github.io/labbridge.html">
+  <meta property="og:image" content="https://eternwang.github.io/assets/labbridge-fig1.png">
   <link rel="canonical" href="https://eternwang.github.io/labbridge.html">
   <link rel="icon" type="image/svg+xml" href="assets/book.svg">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="preload" href="assets/fonts/stix-two.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13c">
-  <script src="research.js?v=26-12-13c" defer></script>
+  <link rel="stylesheet" href="style.css?v=26-12-13d">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
+  <script src="research.js?v=26-12-13d" defer></script>
   <title>LabBridge | Hongyu Wang</title>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <div class="frame mast-inner">
-      <a class="wordmark" href="index.html#top">Hongyu Wang</a>
-      <nav aria-label="Main navigation">
-        <a href="index.html#about">About</a>
+  <header class="case-header">
+    <div class="frame">
+      <a class="home" href="index.html">Hongyu Wang</a>
+      <nav aria-label="LabBridge navigation">
         <a href="index.html#papers">Publications</a>
-        <a href="index.html#experience">Experience</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="index.html#education">Education</a>
-        <a href="assets/Hongyu-Wang-CV.pdf?v=26-12-13c">CV</a>
+        <a href="#system">System</a>
+        <a href="#study">Study</a>
+        <a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view">Paper <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main class="frame" id="main">
-
-    <article class="story">
-      <header class="opening">
-        <a class="return" href="index.html#papers">← Publications</a>
-        <h1>LabBridge</h1>
-        <p class="lead">A lab uses a particular method in a paper. Does a student have to learn it before reaching out?</p>
-        <div class="byline">
-          <div><p>I co-designed LabBridge, an AI-assisted workspace for students exploring research labs. As a co-author, I led the randomized matched-pair study with 42 students across four labs.</p></div>
-          <div><span class="eyebrow">Manuscript &nbsp;·&nbsp; Under review</span><h2>What Does Joining Require? Making Assumptions Correctable in AI-Assisted Research Entry</h2>
-            <p class="authors">M. Chen, Y. Hou, <strong>H. Wang</strong>, C. Qu, A. Cohan, H. Shen, and Y. Zhao</p>
-            <div class="links"><a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view">Paper</a><a href="https://mindandaphene.com/labbridge.html" aria-label="LabBridge design by first author Mindan Chen">Design</a></div>
-          </div>
-        </div>
+    <article>
+      <header class="hero">
+        <div class="kicker"><span>LabBridge</span><span>2026</span></div>
+        <h1>Do I need to learn this method before I email the lab?</h1>
+        <p>LabBridge helps students trace an assumption about joining a lab back to its source, decide what to ask a mentor and revise their plans after a reply.</p>
       </header>
 
-      <section class="anecdote">
-        <a href="assets/labbridge-fig1.png"><img class="cover" src="assets/labbridge-fig1.png" alt="Figure 1 from What Does Joining Require? Overview of the studies and findings."></a>
-        <div>
-          <h2>Before the first email</h2>
-          <p>One student in our formative study read a lab paper that used a mixed-effects model. They enrolled in a course and waited three weeks to email the lab. When they finally wrote, they asked only about openings. They never asked whether the lab required the method.</p>
-          <p>In LabBridge, students can trace an AI-generated claim to a lab’s own materials, flag what the source leaves open and decide which question to share with a mentor. The reply goes back to the original assumption so the student can revise it.</p>
+      <div class="intro-grid">
+        <aside aria-label="Publication details">
+          <p class="label">Research paper</p>
+          <a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view">What Does Joining Require? Making Assumptions Correctable in AI-Assisted Research Entry <span aria-hidden="true">↗</span></a>
+          <p class="authors">M. Chen, Y. Hou, <strong>H. Wang</strong>, C. Qu, A. Cohan, H. Shen and Y. Zhao</p>
+          <p class="status">Manuscript under review</p>
+        </aside>
+        <div class="intro-text">
+          <p>After reading a lab’s paper, one student enrolled in a course on mixed-effects models. Three weeks later, they emailed the lab to ask about openings. They left out the question that had made them wait.</p>
+          <p class="credit">I co-designed LabBridge and led the randomized matched-pair study with 42 students across four labs. We examined whether students could explain their decision and identify a next step they could take.</p>
         </div>
-      </section>
-      <figure class="film overview">
-        <a href="assets/labbridge-overview.jpg"><img width="2384" height="1195" src="assets/labbridge-overview.jpg" alt="LabBridge pairs a student’s initial interpretation with source evidence, a selective handoff and a revision after the mentor replies."></a>
-        <figcaption>LabBridge workflow. Figure from <a href="https://mindandaphene.com/labbridge.html">Mindan Chen’s design case study</a>. Select the figure to enlarge it.</figcaption>
+      </div>
+
+      <figure class="exhibit overview">
+        <a class="figure-link" href="assets/labbridge-fig1.png" aria-label="Enlarge Figure 1. How the student interviews informed LabBridge and the two evaluations."><img src="assets/labbridge-fig1.png" width="1541" height="832" alt="Figure 1. How the student interviews informed LabBridge and the two evaluations." decoding="async"></a>
+        <figcaption><b>Figure 1</b> How the student interviews informed LabBridge and the two evaluations.</figcaption>
       </figure>
-      <section class="explore" data-switch aria-labelledby="walk-title">
-        <h2 id="walk-title">One assumption, from first reading to reply</h2>
-        <p>In this walkthrough from Figure 3 of our manuscript, a student deciding whether to apply this semester reads a lab description of language model evaluation. The exchange is illustrative.</p>
-<div class="choices" role="group" aria-label="Walkthrough stage" hidden><button type="button" aria-pressed="true">1. Interpret</button><button type="button" aria-pressed="false">2. Check</button><button type="button" aria-pressed="false">3. Ask</button><button type="button" aria-pressed="false">4. Share</button><button type="button" aria-pressed="false">5. Revise</button></div>
-        <div class="walk" data-pane>
-          <div class="note"><span class="eyebrow">Student’s first reading</span><p>I might need experience training a language model before I can contribute.</p></div>
-          <div><h3>Start with the student’s own interpretation</h3><p>The student writes down a belief before seeing an AI interpretation. LabBridge keeps this initial judgment so the student can revisit it later.</p></div>
-        </div>
-        <div class="walk" data-pane>
-          <div class="note"><span class="eyebrow">Source check</span><p>The group runs experiments to evaluate language models.</p></div>
-          <div><h3>What does the source establish?</h3><p>The project description supports that claim. It leaves open whether the group expects new students to have trained a model before joining.</p></div>
-        </div>
-        <div class="walk" data-pane>
-          <div class="note"><span class="eyebrow">Private note</span><p>If I need more experience, I’ll wait. If my Python and machine learning skills are enough, I’ll write now.</p></div>
-          <div><h3>What would change the decision?</h3><p>The student identifies the missing information and chooses to ask a mentor. Private preparation notes stay separate from the question.</p></div>
-        </div>
-        <div class="walk" data-pane>
-          <div class="note"><span class="eyebrow">Message preview</span><p>Would Python and basic machine learning be enough for this evaluation work, or should I already have trained a language model?</p></div>
-          <div><h3>What will the mentor see?</h3><p>The student selects the details to share and checks the exact message. The student can edit or withhold it. The system cannot send a message on its own.</p></div>
-        </div>
-        <div class="walk" data-pane>
-          <div class="note"><span class="eyebrow">Mentor’s reply</span><p>You can start the evaluation work with Python and basic machine learning. We don’t require previous model training.</p></div>
-          <div><h3>What changes after the reply?</h3><p>The reply appears beside the original assumption. The student revises the requirement, keeps the earlier interpretation in the history and plans to prepare a small evaluation example.</p></div>
+
+      <section id="question" class="chapter">
+        <p class="label">01 / Formative study</p>
+        <h2>Which questions made it into the email?</h2>
+        <p class="dek">We reconstructed 18 decisions with 10 students and six lab members. In nine cases, students felt they had to resolve a question on their own before contacting the very people who could answer it.</p>
+        <div class="comparison">
+          <div>
+            <h3>Three weeks before reaching out</h3>
+            <p>The course could teach the student how to fit a mixed-effects model. Only someone in the lab could say whether a newcomer needed that skill. The student never asked.</p>
+          </div>
+          <div>
+            <h3>Two evenings with a toolkit</h3>
+            <p>Another student set aside two evenings to check a hardware toolkit’s prerequisites. When that time was up, they wrote to the lab and included the question they still had.</p>
+          </div>
         </div>
       </section>
-      <section class="split">
-        <h2>What the study measured</h2>
-        <div>
-          <p>Within each of four labs, we paired students by research experience and frequency of AI use. We then randomly assigned one student in each pair to each condition. Both groups had the same model, lab materials, editing tools and control over sharing. The comparison group used source-grounded chat and an editable brief.</p>
-          <p>Three independent assessors scored the students’ final accounts. We used the median grade. The highest grade required a judgment supported by evidence and a feasible next step. Waiting could count if the student explained why.</p>
+
+      <section id="system" class="chapter">
+        <p class="label">02 / Inside LabBridge</p>
+        <h2>What can a student verify before asking?</h2>
+        <p class="dek">The student writes an interpretation first. LabBridge links each claim to the relevant passage and flags what the source leaves open. The student can reject a suggestion, look for more evidence or take a question to a mentor.</p>
+        <figure class="exhibit">
+          <a class="figure-link" href="assets/labbridge-fig2.png" aria-label="Enlarge Figure 2. The source library, reasoning canvas and inspector keep claims connected to their evidence."><img src="assets/labbridge-fig2.png" width="2175" height="1135" alt="Figure 2. The source library, reasoning canvas and inspector keep claims connected to their evidence." loading="lazy" decoding="async"></a>
+          <figcaption><b>Figure 2</b> The source library, reasoning canvas and inspector keep claims connected to their evidence.</figcaption>
+        </figure>
+        <div class="observation">
+          <h3>What the paper established</h3>
+          <p>One student accepted an AI suggestion that a lab still used the interview analysis method described in an older paper. Checking the date and rereading the passage changed their mind. The paper documented a past study. The student withdrew the claim about current practice and asked whether they could contribute before learning the method.</p>
+        </div>
+        <div class="observation">
+          <h3>What the lab member clarified</h3>
+          <p>A newcomer could pilot a prototype or prepare study materials. Only the study lead could confirm a role or grant access to interview data. The student kept interview analysis as a longer-term goal and drafted a question for the lead about a small pilot task.</p>
         </div>
       </section>
-      <section class="lab-result">
-        <div><h2>A justified decision and a next step</h2><p>Students meeting both criteria in their final account. Each circle represents one student.</p></div>
-        <div><div class="dots"><div>LabBridge <b>18 / 21</b></div><div class="marks" style="--num:18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div></div><div class="dots"><div>Chat + editable brief <b>7 / 21</b></div><div class="marks" style="--num:7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div></div></div>
+
+      <section id="walkthrough" class="chapter" data-switch aria-labelledby="walk-title">
+        <p class="label">03 / Walkthrough</p>
+        <h2 id="walk-title">Is Python experience enough to join?</h2>
+        <p class="dek">In this illustrative example from Figure 3, a student is deciding whether to apply this semester. Follow the same question from the project description to the mentor’s reply.</p>
+        <div class="walkthrough">
+          <div class="choices" role="group" aria-label="Steps in Figure 3" hidden>
+            <button type="button" aria-pressed="true"><span>01</span>Interpret the source</button>
+            <button type="button" aria-pressed="false"><span>02</span>Check the evidence</button>
+            <button type="button" aria-pressed="false"><span>03</span>Decide what to ask</button>
+            <button type="button" aria-pressed="false"><span>04</span>Preview the message</button>
+            <button type="button" aria-pressed="false"><span>05</span>Revise the plan</button>
+          </div>
+          <div class="panels">
+            <figure data-pane>
+              <a class="figure-link" href="assets/labbridge-stage1.png" aria-label="Enlarge Figure 3, step 1. Project description and the student’s first interpretation."><img src="assets/labbridge-stage1.png" width="656" height="1032" alt="Figure 3, step 1. Project description and the student’s first interpretation." loading="lazy" decoding="async"></a>
+              <figcaption><b>1. Interpret the source</b> A lab evaluates language models. The student infers that they may need to have trained one before joining.</figcaption>
+            </figure>
+            <figure data-pane>
+              <a class="figure-link" href="assets/labbridge-stage2.png" aria-label="Enlarge Figure 3, step 2. The AI separates the documented work from the assumed prerequisite."><img src="assets/labbridge-stage2.png" width="652" height="1032" alt="Figure 3, step 2. The AI separates the documented work from the assumed prerequisite." loading="lazy" decoding="async"></a>
+              <figcaption><b>2. Check the evidence</b> The sources describe evaluation tasks. They leave the skills required of a new student unspecified.</figcaption>
+            </figure>
+            <figure data-pane>
+              <a class="figure-link" href="assets/labbridge-stage3.png" aria-label="Enlarge Figure 3, step 3. A question, the decision it affects and a choice of next steps."><img src="assets/labbridge-stage3.png" width="654" height="1032" alt="Figure 3, step 3. A question, the decision it affects and a choice of next steps." loading="lazy" decoding="async"></a>
+              <figcaption><b>3. Decide what to ask</b> If training experience is required, the student will wait. If Python and basic machine learning suffice, they can reach out now.</figcaption>
+            </figure>
+            <figure data-pane>
+              <a class="figure-link" href="assets/labbridge-stage4.png" aria-label="Enlarge Figure 3, step 4. The mentor-facing preview with selected fields and an excluded private note."><img src="assets/labbridge-stage4.png" width="668" height="1608" alt="Figure 3, step 4. The mentor-facing preview with selected fields and an excluded private note." loading="lazy" decoding="async"></a>
+              <figcaption><b>4. Preview the message</b> The student shares the question and its context. A private note about how they compare with other applicants stays out of the message.</figcaption>
+            </figure>
+            <figure data-pane>
+              <a class="figure-link" href="assets/labbridge-stage5.png" aria-label="Enlarge Figure 3, step 5. The mentor’s response, updated interpretation and selected next step."><img src="assets/labbridge-stage5.png" width="656" height="1032" alt="Figure 3, step 5. The mentor’s response, updated interpretation and selected next step." loading="lazy" decoding="async"></a>
+              <figcaption><b>5. Revise the plan</b> The mentor confirms that Python and basic machine learning are enough for evaluation. The student decides to prepare a small evaluation example.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <a class="figure-link full-figure" data-caption="Figure 3. All five stages of the illustrative exchange." href="assets/labbridge-fig3.png">View Figure 3 in full <span aria-hidden="true">↗</span></a>
       </section>
-      <section class="split">
-        <h2>What changed?</h2>
-        <div>
-          <p>LabBridge received a higher grade in 14 pairs. Five pairs tied, and the comparison group scored higher in two.</p><p>In both groups, 19 of 21 students reached a judgment consistent with the evidence. The larger difference was in what students proposed to do next. Nineteen LabBridge users and ten comparison students described a concrete, proportionate action or a reason to wait.</p>
-          <p>We compared complete workflows. The results do not tell us how much any single feature contributed or whether students ultimately joined a lab.</p>
+
+      <section id="study" class="chapter">
+        <p class="label">04 / Randomized study</p>
+        <h2>Could students explain what they would do next?</h2>
+        <p class="dek">Within each of four labs, we paired students by prior research experience and frequency of AI use. We randomly assigned one student in each pair to LabBridge and the other to a chat interface with an editable brief. Both groups had the same AI model, sources and control over sharing.</p>
+        <div class="columns">
+          <p>Three independent assessors graded each student’s final written account. We used the median grade. The highest grade required both a defensible judgment and a feasible next step. A student could earn it by explaining why they should wait.</p>
+          <p><strong>18 of 21</strong> LabBridge users earned the highest grade, compared with <strong>7 of 21</strong> in the chat group. Within pairs, the LabBridge account scored higher in 14, the two accounts tied in five, and the chat account scored higher in two.</p>
+        </div>
+        <figure class="exhibit">
+          <a class="figure-link" href="assets/labbridge-table3.png" aria-label="Enlarge Table 3. Final accounts, matched comparisons and the separate task students completed without AI."><img src="assets/labbridge-table3.png" width="1967" height="869" alt="Table 3. Final accounts, matched comparisons and the separate task students completed without AI." loading="lazy" decoding="async"></a>
+          <figcaption><b>Table 3</b> Final accounts, matched comparisons and the separate task students completed without AI.</figcaption>
+        </figure>
+        <div class="observation">
+          <h3>Where the groups differed</h3>
+          <p>In each group, 19 of 21 students reached a judgment consistent with the evidence. The difference was clearer in the next step. Nineteen LabBridge users and ten chat users proposed a concrete, proportionate action or gave a reason to wait. These component scores were exploratory.</p>
         </div>
       </section>
-      <nav class="cross" aria-label="More work"><a href="index.html#papers">All papers</a><a href="index.html#projects">Projects →</a></nav>
+
+      <section id="field" class="chapter">
+        <p class="label">05 / In the field</p>
+        <h2>What happened after students reached out?</h2>
+        <p class="dek">Nine other students used LabBridge for 14 days. They chose when and how to contact a lab. Seven made contact, six had a substantive exchange and five documented how they acted on a reply.</p>
+        <div class="field-cases">
+          <div><span>Case 01</span><h3>Testing a script</h3><p>A lab member explained that piloting a script and conducting interviews required different preparation. The student asked the project lead about a pilot task.</p></div>
+          <div><span>Case 04</span><h3>Trying a smaller experiment</h3><p>A student thought they had to reproduce an entire study first. A lab member suggested a smaller baseline experiment. The student ran it and sent the result.</p></div>
+          <div><span>Case 08</span><h3>Checking funding first</h3><p>One student kept a financial constraint private and contacted the paid-research office. They chose to wait for funding information before writing to the lab.</p></div>
+        </div>
+        <figure class="exhibit">
+          <a class="figure-link" href="assets/labbridge-table5.png" aria-label="Enlarge Table 5. All nine field cases, including the questions students left unresolved."><img src="assets/labbridge-table5.png" width="1967" height="761" alt="Table 5. All nine field cases, including the questions students left unresolved." loading="lazy" decoding="async"></a>
+          <figcaption><b>Table 5</b> All nine field cases, including the questions students left unresolved.</figcaption>
+        </figure>
+        <div class="observation">
+          <h3>What we could measure</h3>
+          <p>The randomized study measured the quality of students’ written accounts. It cannot isolate the effect of a single feature or tell us who eventually joined a lab. The field study followed actions for two weeks. In one case, a student received reading suggestions while the original question about computing resources went unanswered.</p>
+        </div>
+      </section>
+      <div class="source">
+        <span>Figures 1–3 and Tables 3 and 5 from Chen et al., <cite>What Does Joining Require?</cite></span>
+        <a href="https://drive.google.com/file/d/1qcBEYL0zBvkQud-bcmaIVtlsXQpZsXIi/view">Paper ↗</a>
+      </div>
     </article>
+    <dialog id="figure" aria-labelledby="figure-caption">
+      <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+      <figure><img alt=""><figcaption id="figure-caption"></figcaption></figure>
+    </dialog>
   </main>
   <footer class="frame">
-    <span>Hongyu Wang</span>
+    <a class="back" href="index.html#papers">← All publications</a>
     <a href="mailto:hongyu_wang@ucsb.edu">Email</a>
     <a href="https://github.com/EternWang">GitHub</a>
-    <a href="assets/Hongyu-Wang-CV.pdf?v=26-12-13c" download>Download CV</a>
     <a href="#top">Top ↑</a>
   </footer>
 </body>
