@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css?v=26-12-14b">
   <link rel="stylesheet" href="labbridge.css?v=26-12-14b">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13r">
+  <link rel="stylesheet" href="evidence.css?v=26-12-14d">
   <script src="research.js?v=26-12-13r" defer></script>
   <script src="readers.js?v=26-12-13r" defer></script>
   <title>LabBridge | Hongyu Wang</title>
@@ -74,13 +74,15 @@
           <a class="figure-link" href="assets/labbridge-fig2.png" aria-label="Enlarge Figure 2. The source library, reasoning canvas and inspector keep claims connected to their evidence."><img src="assets/labbridge-fig2.png" srcset="assets/responsive/labbridge-fig2-1200.webp 1200w, assets/labbridge-fig2.png 2175w" sizes="(max-width: 1100px) 90vw, 1000px" width="2175" height="1135" alt="Figure 2. The source library, reasoning canvas and inspector keep claims connected to their evidence." loading="lazy" decoding="async"></a>
           <figcaption><b>Figure 2</b> The source library, reasoning canvas and inspector keep claims connected to their evidence.</figcaption>
         </figure>
-        <div class="observation">
-          <h3>What an older paper could establish</h3>
-          <p>One student accepted an AI suggestion that a lab still used the interview analysis method described in an older paper. Checking the date and rereading the passage changed their mind. The paper documented a past study. The student withdrew the claim about current practice and asked whether they could contribute before learning the method.</p>
-        </div>
-        <div class="observation">
-          <h3>What the lab member clarified</h3>
-          <p>A newcomer could pilot a prototype or prepare study materials. Only the study lead could confirm a role or grant access to interview data. The student kept interview analysis as a longer-term goal and drafted a question for the lead about a small pilot task.</p>
+        <div class="comparison">
+          <div>
+            <h3>What the paper established</h3>
+            <p>An AI assistant suggested the lab still used a particular interview analysis method. After checking the date, the student saw that the paper only documented past work. They asked whether they could contribute before learning the method.</p>
+          </div>
+          <div>
+            <h3>What the lab member clarified</h3>
+            <p>A newcomer could pilot a prototype or prepare study materials. Only the study lead could confirm a role or grant access to interview data. The student drafted a question for the lead about a small pilot task.</p>
+          </div>
         </div>
       </section>
 
@@ -125,24 +127,58 @@
       <section id="study" class="chapter">
         <p class="label">04 / Randomized study</p>
         <h2>Could students explain what they would do next?</h2>
-        <p class="dek">The study paired 42 students across four labs by research experience and AI use. Within each pair, one student was randomly assigned to LabBridge and the other to a chat interface with an editable brief. Both had the same model, sources and sharing controls.</p>
+        <p class="dek">Researchers paired 42 students across four labs by research experience and AI use. Within each pair, they randomly assigned one student to LabBridge and the other to chat with an editable brief. Both had the same model, sources and sharing controls.</p>
+        <div class="outcomes">
+          <table>
+            <caption>Justified decision and next step</caption>
+            <tbody>
+              <tr><th scope="row">Chat + brief</th><td>7 of 21</td></tr>
+              <tr><th scope="row">LabBridge</th><td>18 of 21</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Correct decisions without AI</caption>
+            <tbody>
+              <tr><th scope="row">Chat + brief</th><td>35 of 63</td></tr>
+              <tr><th scope="row">LabBridge</th><td>50 of 63</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Mean preparation time</caption>
+            <tbody>
+              <tr><th scope="row">Chat + brief</th><td>20.01 min</td></tr>
+              <tr><th scope="row">LabBridge</th><td>23.29 min</td></tr>
+            </tbody>
+          </table>
+        </div>
         <figure class="exhibit">
           <a class="figure-link" href="assets/labbridge-table3.png" aria-label="Enlarge Table 3. Final accounts, matched comparisons and the separate task students completed without AI."><img src="assets/labbridge-table3.png" width="1967" height="869" alt="Table 3. Final accounts, matched comparisons and the separate task students completed without AI." loading="lazy" decoding="async"></a>
-          <figcaption><b>Table 3</b> Final accounts, matched comparisons and the separate task students completed without AI.</figcaption>
+          <figcaption><b>Table 3</b> The primary outcome was each student’s final explanation. In a separate task without AI, each student made three decisions about an unfamiliar lab.</figcaption>
         </figure>
-        <div class="observation">
-          <h3>A decision and a next step</h3>
-          <p><strong>18 of 21</strong> students using LabBridge justified their decision and identified a feasible next step, compared with <strong>7 of 21</strong> using chat. Waiting counted if the student explained what information was missing and how to get it. LabBridge users spent about three more minutes preparing, so the study leaves open how much of the difference came from that extra time.</p>
+        <div class="comparison">
+          <div>
+            <h3>When waiting counted</h3>
+            <p>Students could earn full credit for deciding to wait if they explained what information they still needed and how they would get it.</p>
+          </div>
+          <div>
+            <h3>What the timing leaves open</h3>
+            <p>LabBridge users spent about three extra minutes preparing. The study cannot separate the contribution of that extra time from the other features of the interface.</p>
+          </div>
         </div>
       </section>
 
       <section id="field" class="chapter">
         <p class="label">05 / In the field</p>
         <h2>What happened after students reached out?</h2>
-        <p class="dek">In a separate two-week field study, nine students chose when and how to contact a lab. Seven made contact, six had a substantive exchange and five documented how they acted on a reply.</p>
+        <p class="dek">In a separate two-week field study, nine students chose when and how to contact a lab. The team followed each student from their initial assumption to the action they took by day 14.</p>
+        <dl class="findings" aria-label="Field observations over two weeks">
+          <div><dt>Contacted a lab</dt><dd>7 of 9</dd></div>
+          <div><dt>Had a substantive exchange</dt><dd>6 of 9</dd></div>
+          <div><dt>Documented action on a reply</dt><dd>5 of 9</dd></div>
+        </dl>
         <figure class="exhibit">
           <a class="figure-link" href="assets/labbridge-table5.png" aria-label="Enlarge Table 5. All nine field cases, including the questions students left unresolved."><img src="assets/labbridge-table5.png" width="1967" height="761" alt="Table 5. All nine field cases, including the questions students left unresolved." loading="lazy" decoding="async"></a>
-          <figcaption><b>Table 5</b> One student received reading suggestions but still needed to know whether the lab could provide computing resources.</figcaption>
+          <figcaption><b>Table 5</b> In case I-D04, the student ran a small baseline instead of reproducing an entire paper. In I-D06, the student asked for readings and left the question of computing resources unresolved.</figcaption>
         </figure>
       </section>
       <div class="source"><cite>What Does Joining Require? Making Assumptions Correctable in AI-Assisted Research Entry</cite></div>

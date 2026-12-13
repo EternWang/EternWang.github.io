@@ -18,10 +18,10 @@
   <link rel="stylesheet" href="style.css?v=26-12-14b">
   <link rel="stylesheet" href="labbridge.css?v=26-12-14b">
   <link rel="stylesheet" href="guides.css?v=26-12-13r">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13r">
+  <link rel="stylesheet" href="evidence.css?v=26-12-14d">
   <script src="research.js?v=26-12-13r" defer></script>
   <script src="readers.js?v=26-12-13r" defer></script>
-  <link rel="stylesheet" href="egopass.css?v=26-12-13r">
+  <link rel="stylesheet" href="egopass.css?v=26-12-14d">
   <script src="egopass.js?v=26-12-13k" defer></script>
   <title>EgoPass-Bench | Hongyu Wang</title>
 </head>
@@ -105,21 +105,47 @@
       </section>
 
       <section class="chapter" id="results">
-        <h2>Results</h2>
+        <p class="label">03 / Results</p>
+        <h2>Can models tell which objects affect passage?</h2>
         <figure class="exhibit">
           <a class="figure-link" href="assets/ego-table2.png" aria-label="Enlarge Table 2"><img src="assets/ego-table2.png" width="1998" height="1035" alt="Table 2. All 14 visual configurations scored higher on object motion than on passage. With ordered frames, GPT-6 Astra scored 91.29% on motion and 49.48% on passage." loading="lazy"></a>
-          <figcaption><b>Table 2</b> Scores are percentages. Models received the current clip as a sequence of frames or as native video, without footage from earlier clips.</figcaption>
+          <figcaption><b>Table 2</b> Models saw the current clip as ordered frames or native video. Overall accuracy covers 1,627 multiple-choice questions. The 574 free-response questions ask models to find the relevant objects themselves.</figcaption>
         </figure>
-        <div class="reading-notes">
+        <section class="study-summary" aria-labelledby="motion-results">
+          <h3 id="motion-results">From recognizing motion to judging passage</h3>
+          <p>All 14 visual configurations scored higher on object motion than on passage. The comparison below shows the mean of two human raters alongside GPT-6 Astra using ordered frames.</p>
+          <div class="outcomes">
+            <table>
+              <caption>Object motion</caption>
+              <tbody>
+                <tr><th scope="row">Human mean</th><td>94.12%</td></tr>
+                <tr><th scope="row">GPT-6 Astra</th><td>91.29%</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Effect on passage</caption>
+              <tbody>
+                <tr><th scope="row">Human mean</th><td>79.93%</td></tr>
+                <tr><th scope="row">GPT-6 Astra</th><td>49.48%</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Exact match in free response</caption>
+              <tbody>
+                <tr><th scope="row">Human mean</th><td>77.79%</td></tr>
+                <tr><th scope="row">GPT-6 Astra</th><td>48.26%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <div class="comparison">
           <div>
-            <h3>Motion and passage</h3>
-            <p>Across all 14 visual configurations, models identified an object’s motion more accurately than they judged its effect on passage. <strong>Overall</strong> pools all 1,627 multiple-choice questions across four tasks.</p>
-            <p>The gap persisted when the questions concerned the same object. In 394 matched pairs, GPT-6 Astra answered <strong>360</strong> motion questions and <strong>262</strong> passage questions correctly using ordered frames (Appendix, Table 21).</p>
+            <h3>Does the gap persist for the same object?</h3>
+            <p>Yes. In a separate analysis of 394 matched pairs, GPT-6 Astra answered 360 motion questions and 262 passage questions correctly using ordered frames (Appendix, Table 21).</p>
           </div>
           <div>
-            <h3>Finding the right objects</h3>
-            <p>The 574 free-response questions leave the objects unnamed. <strong>Discovery</strong> rewards correct matches and penalizes extra reports. The <strong>Labels</strong> score measures how often the model predicts the right change in attention for objects it correctly identifies. <strong>Exact</strong> requires the entire set of objects and their labels to be correct.</p>
-            <p>In Figure 2, the pole is the only target. Adding the scooter brings the Discovery score for that question down from 1 to 0, even if the model labels the pole correctly.</p>
+            <h3>What counts as an exact match?</h3>
+            <p>Every target and its attention label must be correct. Discovery penalizes extra objects. In Figure 2, reporting the scooter along with the pole drops the discovery score from 1 to 0. The label score covers only correctly identified objects.</p>
           </div>
         </div>
       </section>

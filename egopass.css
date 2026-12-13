@@ -16,12 +16,6 @@
 .task-list p{font-size:1rem;line-height:1.45;color:var(--mid);margin-top:3px}
 .question p{font-size:1rem;color:var(--mid)}
 .sequence{margin-top:24px}
-#results h2{margin:0}
-#results .exhibit{margin:20px 0 0}
-#results .exhibit .figure-link{padding:clamp(6px,1.5vw,16px)}
-.reading-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;margin-top:32px;padding-top:26px;border-top:1px solid var(--rule)}
-.reading-notes p{margin-top:10px;color:var(--mid)}
-.reading-notes strong{font-weight:600;color:var(--ink)}
 .small-note{display:none}
 .question{grid-template-columns:1fr 1fr;align-items:stretch}
 .question:has(.answer-box[hidden]){display:block}
@@ -40,7 +34,6 @@
   .options{grid-template-columns:1fr}
 }
 @media(max-width:800px){
-  .reading-notes{grid-template-columns:1fr;gap:22px;margin-top:24px;padding-top:22px}
   .ego-intro,.task-view,.question{grid-template-columns:minmax(0,1fr);gap:24px}
   .ego-intro h1{margin:12px 0}
   .ego-intro .subtitle{text-wrap:pretty;max-width:32ch}
