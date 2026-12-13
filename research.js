@@ -3,15 +3,7 @@ if (list) {
   const publications = [...list.querySelectorAll('.paper')];
   const tools = document.querySelector('.pub-tools');
   const views = [...tools.querySelectorAll('[data-view]')];
-  const expand = document.querySelector('#expand');
   const status = document.querySelector('#results');
-  const notes = () => [...list.querySelectorAll('.paper:not([hidden]) details')];
-
-  function sync() {
-    const allOpen = notes().every(note => note.open);
-    expand.textContent = allOpen ? 'Collapse summaries' : 'Expand summaries';
-    expand.setAttribute('aria-pressed', String(allOpen));
-  }
 
   function render(view) {
     views.forEach(control => control.setAttribute('aria-pressed', String(view === control.dataset.view)));
@@ -30,30 +22,20 @@ if (list) {
         list.append(item);
       });
     }
-    status.textContent = notes().length + ' papers shown';
-    sync();
+    status.textContent = publications.filter(item => !item.hidden).length + ' papers shown';
   }
   views.forEach(button => button.addEventListener('click', () => render(button.dataset.view)));
-  expand.addEventListener('click', () => {
-    const open = !notes().every(note => note.open);
-    notes().forEach(note => { note.open = open; });
-    sync();
-  });
-  notes().forEach(note => note.addEventListener('toggle', sync));
-  function showLinkedSummary() {
+  window.addEventListener('hashchange', () => {
     const target = publications.find(item => '#' + item.id === location.hash);
-    if (!target) return;
-    if (target.hidden) render('all');
-    target.querySelector('details').open = true;
-    target.scrollIntoView();
-  }
-  window.addEventListener('hashchange', showLinkedSummary);
+    if (target && target.hidden) {
+      render('all');
+      target.scrollIntoView();
+    }
+  });
   tools.hidden = false;
-  showLinkedSummary();
-  sync();
 }
 
-// Six anonymized frames from Figure 3. Preserve an explicit pause across view changes.
+// Play the source clip only while it is visible. Keep a manual pause across view changes.
 const video = document.querySelector('.clip video');
 if (video) {
   const button = document.querySelector('#play');
