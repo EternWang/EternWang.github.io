@@ -14,11 +14,11 @@
   <link rel="icon" href="favicon.ico?v=w1" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
-  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=26-12-13k">
-  <link rel="stylesheet" href="labbridge.css?v=26-12-13k">
-  <link rel="stylesheet" href="guides.css?v=26-12-13k">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13k">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13m">
+  <link rel="stylesheet" href="guides.css?v=26-12-13m">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13m">
   <script src="research.js?v=26-12-13g" defer></script>
   <script src="readers.js?v=26-12-13k" defer></script>
   <title>Common-reward bandits | Hongyu Wang</title>
@@ -131,22 +131,21 @@
       <section class="chapter" id="results">
         <p class="label">03 / Step sizes and baselines</p>
         <h2>Does a moving reward baseline help?</h2>
-        <figure class="exhibit compact">
-          <a class="figure-link" href="assets/bandits-gaps.png" aria-label="Enlarge Appendix · Table 4"><img src="assets/bandits-gaps.png" width="1481" height="414" alt="Appendix · Table 4. A smaller gap means a higher expected reward. Each entry reports the best result across five step sizes." loading="lazy" decoding="async"></a>
-          <figcaption><b>Appendix · Table 4</b> A smaller gap means a higher expected reward. Each entry reports the best result across five step sizes.</figcaption>
-        </figure>
-
         <div class="split-evidence">
           <div>
-            <h3>Why the games differ</h3>
-            <p>A moving baseline compares each reward with recent rewards. In the additive game, each player can improve the outcome independently. In the coordination game, changing to action 2 alone still costs both players their reward. Subtracting a baseline leaves that incentive intact.</p>
-            <h3>Where the guarantee ends</h3>
-            <p>The players’ updates jointly estimate the gradient of expected shared reward. That gradient can be small even when both players miss the best outcome. The paper establishes approximate stationarity and gives additional conditions for global convergence.</p>
+            <figure class="exhibit">
+              <a class="figure-link" href="assets/bandits-gaps.png" aria-label="Enlarge Appendix · Table 4"><img src="assets/bandits-gaps.png" width="1481" height="414" alt="Appendix · Table 4. A smaller gap means a higher expected reward. Each entry reports the best result across five step sizes." loading="lazy" decoding="async"></a>
+              <figcaption><b>Appendix · Table 4</b> Best of five step sizes (η) and the remaining gap to the optimal reward. Smaller gaps are better.</figcaption>
+            </figure>
+            <h3>When rewards add up</h3>
+            <p>A moving baseline compares each reward with recent rewards. In the additive game, each player can improve the outcome independently. The best observed gap fell from 0.0133 to 0.0054.</p>
+            <h3>When players must switch together</h3>
+            <p>In the block trap, the gap stayed near 0.09. Switching to action 2 alone still gives both players zero. A small gradient can therefore leave the players far from the best joint action.</p>
           </div>
-        <figure class="exhibit narrow">
-          <a class="figure-link" href="assets/bandits-dense.png" aria-label="Enlarge Appendix · Figure 4"><img src="assets/bandits-dense.png" width="1481" height="1842" alt="Appendix · Figure 4. The additive task and a simulated four-module routing problem. The green curves show the probability of selecting the best joint configuration." loading="lazy" decoding="async"></a>
-          <figcaption><b>Appendix · Figure 4</b> The additive task and a simulated four-module routing problem. The green curves show the probability of selecting the best joint configuration.</figcaption>
-        </figure>
+          <figure class="exhibit">
+            <a class="figure-link" href="assets/bandits-dense.png" aria-label="Enlarge Appendix · Figure 4"><img src="assets/bandits-dense.png" width="1481" height="1842" alt="Appendix · Figure 4. Green tracks the probability of the optimal choices in the additive game (top) and the four-module routing simulation (bottom)." loading="lazy" decoding="async"></a>
+            <figcaption><b>Appendix · Figure 4</b> The additive task and a simulated four-module routing problem. The green curves show the probability of selecting the best joint configuration.</figcaption>
+          </figure>
         </div>
       </section>
 

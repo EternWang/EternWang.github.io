@@ -1,7 +1,6 @@
-body.ego{--teal:#974419;--accent-bg:#fff2e8;--tint:#fbf7f2;--rule:#e7e1da}
 .ego-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:5%;align-items:center;padding:var(--intro-padding)}
 .ego-intro h1{margin:14px 0}
-.ego-intro .label,.answer-label{color:var(--teal);font-size:.83rem;font-weight:600;letter-spacing:.075em;text-transform:uppercase}
+.ego-intro .label,.answer-label{color:var(--teal);font-size:.77rem;font-weight:500;letter-spacing:.085em;text-transform:uppercase}
 .subtitle{font-size:var(--text-size);line-height:1.5;text-wrap:balance}
 .ego-intro .byline{max-width:46ch}
 .ego-intro .exhibit,.task-view .exhibit{margin-top:0}
@@ -12,14 +11,17 @@ body.ego{--teal:#974419;--accent-bg:#fff2e8;--tint:#fbf7f2;--rule:#e7e1da}
 .task-list{margin:0;list-style:none;padding:0;counter-reset:question}
 .task-list li{counter-increment:question;position:relative;padding-left:2.1rem}
 .task-list li+li{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
-.task-list li::before{content:counter(question,decimal-leading-zero);position:absolute;left:0;font:600 .9rem/1.6 var(--sans);color:var(--teal);font-variant-numeric:tabular-nums}
-.task-list h3{font:600 1.01rem/1.38 var(--sans);letter-spacing:-.01em;text-wrap:pretty}
-.task-list p{font-size:.96rem;line-height:1.45;color:var(--mid);margin-top:3px}
+.task-list li::before{content:counter(question,decimal-leading-zero);position:absolute;left:0;font:500 .82rem/1.65 var(--mono);color:var(--teal);font-variant-numeric:tabular-nums}
+.task-list h3{font:600 1.08rem/1.36 var(--serif);letter-spacing:-.01em;text-wrap:pretty}
+.task-list p{font-size:1rem;line-height:1.45;color:var(--mid);margin-top:3px}
 .question p{font-size:1rem;color:var(--mid)}
 .sequence{margin-top:24px}
 #results h2{margin:0}
 #results .exhibit{margin:20px 0 0}
 #results .exhibit .figure-link{padding:clamp(6px,1.5vw,16px)}
+.reading-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;margin-top:32px;padding-top:26px;border-top:1px solid var(--rule)}
+.reading-notes p{margin-top:10px;color:var(--mid)}
+.reading-notes strong{font-weight:600;color:var(--ink)}
 .small-note{display:none}
 .question{grid-template-columns:1fr 1fr;align-items:stretch}
 .question:has(.answer-box[hidden]){display:block}
@@ -38,6 +40,7 @@ body.ego{--teal:#974419;--accent-bg:#fff2e8;--tint:#fbf7f2;--rule:#e7e1da}
   .options{grid-template-columns:1fr}
 }
 @media(max-width:800px){
+  .reading-notes{grid-template-columns:1fr;gap:22px;margin-top:24px;padding-top:22px}
   .ego-intro,.task-view,.question{grid-template-columns:minmax(0,1fr);gap:24px}
   .ego-intro h1{margin:12px 0}
   .ego-intro .subtitle{text-wrap:pretty;max-width:32ch}

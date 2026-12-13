@@ -14,14 +14,14 @@
   <link rel="icon" href="favicon.ico?v=w1" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
-  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=26-12-13k">
-  <link rel="stylesheet" href="labbridge.css?v=26-12-13k">
-  <link rel="stylesheet" href="guides.css?v=26-12-13k">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13k">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13m">
+  <link rel="stylesheet" href="guides.css?v=26-12-13m">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13m">
   <script src="research.js?v=26-12-13g" defer></script>
   <script src="readers.js?v=26-12-13k" defer></script>
-  <link rel="stylesheet" href="egopass.css?v=26-12-13k">
+  <link rel="stylesheet" href="egopass.css?v=26-12-13m">
   <script src="egopass.js?v=26-12-13k" defer></script>
   <title>EgoPass-Bench | Hongyu Wang</title>
 </head>
@@ -57,7 +57,7 @@
       <section class="chapter" id="tasks">
         <p class="label">01 / Benchmark</p>
         <h2>One scene, five questions</h2>
-        <p class="dek">EgoPass-Bench includes 2,201 questions across 284 clips recorded with smart glasses. The first four tasks offer answer choices. The fifth asks the model to find relevant objects on its own.</p>
+        <p class="dek">An object can stay still and become harder to pass as the wearer approaches. EgoPass-Bench tests this distinction with 2,201 questions across 284 clips recorded with smart glasses. The first four tasks offer answer choices. The fifth asks the model to identify relevant objects on its own.</p>
         <div class="task-view">
           <figure class="exhibit">
             <a class="figure-link" href="assets/ego-motion.jpg" aria-label="Enlarge Figure 2"><img src="assets/ego-motion.jpg" width="2261" height="1002" alt="Figure 2. Six frames show the wearer moving forward and turning the camera. A white pole is on the sidewalk and a white scooter is on the road." loading="lazy"></a>
@@ -108,8 +108,20 @@
         <h2>Results</h2>
         <figure class="exhibit">
           <a class="figure-link" href="assets/ego-table2.png" aria-label="Enlarge Table 2"><img src="assets/ego-table2.png" width="1998" height="1035" alt="Table 2. Performance of 14 visual configurations and three baselines without visual history." loading="lazy"></a>
-          <figcaption><b>Table 2</b> Performance on EgoPass-Bench without visual history (%).</figcaption>
+          <figcaption><b>Table 2</b> Each visual model sees only the current clip, as ordered frames or native video. Scores are percentages.</figcaption>
         </figure>
+        <div class="reading-notes">
+          <div>
+            <h3>Motion and passage</h3>
+            <p><strong>Overall</strong> pools all 1,627 multiple-choice questions. Across all 14 visual configurations, models were more accurate at identifying an object’s motion than at judging how it affected passage.</p>
+            <p>The difference held when both questions concerned the same object. In 394 matched pairs, GPT-6 Astra answered 360 motion questions correctly and 262 passage questions correctly.</p>
+          </div>
+          <div>
+            <h3>Finding the right objects</h3>
+            <p>The 574 free-response questions give no target cue. <strong>Discovery</strong> rewards finding the relevant objects and penalizes extra reports. <strong>Labels</strong> scores changes in attention only for correctly matched objects. <strong>Exact</strong> requires the entire set and every label to be correct.</p>
+            <p>In Figure 2, reporting the scooter as well as the pole would lower the Discovery score and rule out an exact match.</p>
+          </div>
+        </div>
       </section>
     </article>
     <dialog id="figure" aria-labelledby="figure-caption">
