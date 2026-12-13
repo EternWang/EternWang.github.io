@@ -142,6 +142,7 @@ aside .authors{margin-top:8px}
   .choices button[aria-pressed=true]{background:var(--accent-bg)}
   .case-header .frame{font-size:.855rem}
   .case-header nav{gap:clamp(10px,3vw,18px)}
+  .case-header a{padding-block:10px}
   .reader .exhibit .figure-link{padding:5px}
   .reader{margin-top:28px}
   .explore+.reader{padding-top:20px}
@@ -160,7 +161,8 @@ aside .authors{margin-top:8px}
   .stepper .position{font-size:.8rem}
 }
 @media(max-width:359px){
-  .case-header nav a:nth-child(2){display:none}
+  .case-header .frame{gap:6px;font-size:.78rem}
+  .case-header nav{gap:8px}
 }
 @media print{
   .reader .reader-controls,.row-focus,.incentives,.game .hint{display:none}

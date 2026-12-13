@@ -47,8 +47,9 @@ h1{font-size:clamp(2.8rem,4.6vw,3.7rem);line-height:1.03;letter-spacing:-.045em}
 .date span{display:block}
 .entries h3{font-size:clamp(1.45rem,2vw,1.72rem);line-height:1.25}
 .entries article>div p{margin-top:.37em;color:#383934}
-.views{gap:0;font:500 .97rem/1.6 var(--sans);min-height:30px}
-.views button+button:before{content:"/";display:inline-block;margin:0 15px;color:#aaa392}
+.views{gap:12px;font:500 .97rem/1.6 var(--sans);margin:-7px 0 -7px -12px}
+.views button{position:relative;min-width:44px;min-height:44px;padding-inline:12px}
+.views button+button:before{content:"/";position:absolute;left:-9px;color:#aaa392;pointer-events:none}
 .views button[aria-pressed=true]{color:var(--ink);font-weight:650}
 .list-title{font-size:.9rem;margin:27px 0 17px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
 .paper{display:grid;grid-template-columns:clamp(160px,23%,210px) minmax(0,1fr);gap:clamp(20px,2vw,30px);align-items:start;margin-top:26px}
@@ -114,15 +115,19 @@ footer span{margin-right:auto}
 }
 @media(max-width:570px){
   .mast nav{font-size:clamp(.695rem,3.20vw,.92rem)}
+  .mast nav a{padding-block:7px}
+  .mast nav a:last-child{padding-inline:5px;margin-right:-5px}
   .frame{width:calc(100% - 32px)}
   .section>h2{font-size:.98rem}
-  .paper{display:block;margin-top:18px}
+  .paper{grid-template-columns:29% minmax(0,1fr);gap:0 13px;margin-top:18px}
   .paper+.paper{margin-top:18px;border-top:1px solid var(--rule);padding-top:19px}
-  .paper::after{content:"";display:block;clear:both}
-  .thumb{width:34%;float:left;margin:2px 13px 7px 0}
-  .paper h3{font-size:1.19rem;line-height:1.22}
-  .authors{clear:left;padding-top:3px}
-  .refs{line-height:1.9}
+  .thumb{align-self:center;margin:0}
+  .citation{display:contents}
+  .paper h3{align-self:center;font-size:clamp(1.13rem,4.6vw,1.21rem);line-height:1.24;text-wrap:balance}
+  .authors,.venue,.refs{grid-column:1/-1}
+  .authors{margin-top:10px;line-height:1.35}
+  .refs{margin-top:3px;line-height:1.9}
+  .refs a{padding-block:4px}
   .entry{display:block}
   .date{padding-top:0;margin-bottom:4px;font-size:.875rem}
   .date span{display:inline}

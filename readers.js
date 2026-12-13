@@ -19,7 +19,7 @@ const scenarios = [
 // Table 22. The positions below follow the rows in the original PDF,
 // including the shorter entries for decisions such as E01 and E08.
 const episodes = [
-  ['Catalogue search', 'Accepted', 'M', 'A researcher inspected the records retrieved by suggested search terms and read the sources. They held the catalogue, checked the results and decided how to use them.'],
+  ['Catalogue search', 'Accepted', 'M', 'A researcher used AI suggestions to search a historical catalogue. With direct access to the records, they could inspect the results, read the sources and decide which search terms to keep.'],
   ['Public health summary', 'Restricted', 'ML', 'One researcher confirmed that citations resolved. The lead compared a passage with its source, found a population mismatch and stopped the claim from going into the manuscript.'],
   ['Materials science', 'Repaired', 'M', 'A colleague obtained the source paper and compared it with the summary alongside the researcher who made the decision. They discussed the correction without a written record of the check.'],
   ['Interview summaries', 'Abandoned', 'A', 'The researcher held the transcripts, compared them with the generated summaries and decided against using the summaries. Access to the evidence made rejection possible.'],
