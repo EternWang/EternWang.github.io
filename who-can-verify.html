@@ -15,12 +15,12 @@
   <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13i">
-  <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
-  <link rel="stylesheet" href="guides.css?v=26-12-13h">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13i">
+  <link rel="stylesheet" href="style.css?v=26-12-13k">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13k">
+  <link rel="stylesheet" href="guides.css?v=26-12-13k">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13k">
   <script src="research.js?v=26-12-13g" defer></script>
-  <script src="readers.js?v=26-12-13h" defer></script>
+  <script src="readers.js?v=26-12-13k" defer></script>
   <title>Who Can Verify? | Hongyu Wang</title>
 </head>
 <body id="top" class="verify">
@@ -40,22 +40,12 @@
   <main class="frame" id="main">
     <article>
       <header class="hero">
-        <div class="kicker"><span>Who Can Verify?</span><span>2026</span></div>
+        <div class="kicker"><span>Who Can Verify?</span><span>Under review · 2026</span></div>
         <h1>What does “references checked” mean to the next person?</h1>
-        <p>A team can assign someone to check an AI-generated claim and still leave them without the evidence or authority to act on what they find.</p>
+        <p>A researcher checked that the cited papers existed. The team lead took that to mean the papers supported the claims. One study covered a different population. The project examines how teams define a check and who can act on its results.</p>
+        <p class="byline">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
       </header>
-      <div class="intro-grid">
-        <aside aria-label="Project details">
-          <p class="label">Research paper</p>
-          <a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view">Who Can Verify? Failures, Evidence, and Responsibility in AI-Mediated Research <span aria-hidden="true">↗</span></a>
-          <p class="authors">Y. Zhao, Y. Cao, Z. He, X. Zhou, <strong>H. Wang</strong>, M. Chen, A. Cohan, and H. Shen</p>
-          <p class="status">Manuscript under review</p>
-        </aside>
-        <div class="intro-text">
-          <p>On a public health team, a researcher marked a spreadsheet “references checked” after confirming that the cited papers existed. The lead investigator read that note as confirmation that the studies supported the claims. One paper concerned a different population.</p>
-          <p class="credit">I traced 17 decisions through interviews with 19 researchers and staff. For one code repair, I compared a neuroscientist’s and an engineer’s accounts with the actual patch to see where each person’s responsibility ended.</p>
-        </div>
-      </div>
+
       <figure class="exhibit overview">
         <a class="figure-link" href="assets/verify-fig1.png" aria-label="Enlarge Figure 1"><img src="assets/verify-fig1.png" width="1541" height="491" alt="Figure 1. The review identifies what a check requires. The interviews trace who could perform it and act on the result." decoding="async"></a>
         <figcaption><b>Figure 1</b> The review identifies what a check requires. The interviews trace who could perform it and act on the result.</figcaption>
@@ -64,7 +54,7 @@
       <section class="chapter" id="cases">
         <p class="label">01 / Interview cases</p>
         <h2>When is a bibliographic check sufficient?</h2>
-        <p class="dek">Two teams checked that cited papers existed. One was preparing a manuscript, the other a library catalogue. Compare what those checks allowed, then consider a researcher who could not get the underlying records at all.</p>
+        <p class="dek">Interviews with 19 researchers and staff documented 17 decisions. Two teams checked whether cited papers existed. One was preparing a manuscript, the other a library catalogue.</p>
         <div class="explore" data-switch aria-labelledby="handoff-title">
           <h3 id="handoff-title" class="sr">Three decisions about using research material</h3>
           <div class="choices" role="group" aria-label="Three decisions about using research material" hidden>
@@ -75,8 +65,8 @@
           <div class="details" aria-live="polite">
             <div class="detail" data-pane>
               <p class="label">E02 · Public health</p>
-              <h3>A note misled the lead investigator</h3>
-              <p>When the lead investigator compared the passage with its source, the population mismatch surfaced. The team removed the claim and used the summary only to locate candidate papers pending a passage-by-passage review.</p>
+              <h3>The team withdrew a claim</h3>
+              <p>After discovering the population mismatch, the team removed the claim. Until someone could check each passage, the summary served only as a list of candidate papers.</p>
             </div>
             <div class="detail" data-pane>
               <p class="label">E13 · Library</p>
@@ -91,15 +81,15 @@
           </div>
         </div>
         <div class="observation">
-          <h3>What the contrast tells us</h3>
-          <p>The catalogue team had agreed who would interpret the papers. The manuscript team discovered the ambiguity only when a claim failed review. The interviews document that contrast across different tasks. Testing the effect of a clearer handoff would require a controlled comparison.</p>
+          <h3>Where the handoff differed</h3>
+          <p>The catalogue team assigned interpretation to a specific colleague. The manuscript team left that responsibility implicit. Whether an explicit handoff prevents errors is a question for a controlled study.</p>
         </div>
       </section>
 
       <section class="chapter" id="patch">
         <p class="label">02 / Following a code repair</p>
         <h2>Who decides which peaks count?</h2>
-        <p class="dek">A neuroscience postdoc needed to extract events from a signal. The software engineer could check the calculation. Interpreting the events required another judgment. We followed the repair through the interviews, the patch and its accompanying task note.</p>
+        <p class="dek">A neuroscience postdoc needed to extract events from a signal. The software engineer could check the calculation. Interpreting the events required another judgment. The interviews, code patch and task note document how the two divided that work.</p>
         <div class="explore" data-switch aria-labelledby="patch-review-title">
           <h3 id="patch-review-title" class="sr">Follow one repair across two roles</h3>
           <div class="choices" role="group" aria-label="Follow one repair across two roles" hidden>
@@ -141,8 +131,8 @@
             </div>
           </div>
           <figure class="exhibit portrait">
-          <a class="figure-link" href="assets/verify-cases.png" aria-label="Enlarge Table 22"><span class="plot"><span class="row-focus" hidden></span><img src="assets/verify-cases.png" width="2171" height="1796" alt="Table 22. All 17 decisions. Eight rely on retrospective accounts alone. The other nine include materials that participants showed us." loading="lazy" decoding="async"></span></a>
-          <figcaption><b>Table 22</b> All 17 decisions. Eight rely on retrospective accounts alone. The other nine include materials that participants showed us.</figcaption>
+          <a class="figure-link" href="assets/verify-cases.png" aria-label="Enlarge Table 22"><span class="plot"><span class="row-focus" hidden></span><img src="assets/verify-cases.png" width="2171" height="1796" alt="Table 22. All 17 decisions. Eight rely on retrospective accounts alone. The other nine also draw on materials shared by participants." loading="lazy" decoding="async"></span></a>
+          <figcaption><b>Table 22</b> All 17 decisions. Eight rely on retrospective accounts alone. The other nine also draw on materials shared by participants.</figcaption>
         </figure>
         </div>
       </section>
@@ -150,24 +140,19 @@
       <section class="chapter" id="review">
         <p class="label">03 / Scoping review</p>
         <h2>How often did researchers test human review?</h2>
-        <p class="dek">Many papers recommended that a person check the output. Few compared the results of that review with another way of working.</p>
         <dl class="findings" aria-label="Human review in the literature">
           <div><dt>Recommendations for human review</dt><dd>956</dd></div>
           <div><dt>Specified both what to check and what to compare it with</dt><dd>241</dd></div>
           <div><dt>Tested human review against an alternative</dt><dd>17</dd></div>
         </dl>
         <div class="evidence-pair">
-          <figure class="exhibit readings">
-            <h3>What the review covered</h3>
-            <p>We reviewed 1,600 sources and identified 4,548 failure episodes in 1,233 of them. Across the review, we recorded 5,848 proposed or implemented responses.</p>
+          <figure class="exhibit">
             <a class="figure-link" href="assets/verify-fig2.png" aria-label="Enlarge Figure 2"><img src="assets/verify-fig2.png" width="2171" height="748" alt="Figure 2. Selection of studies and extraction of failure episodes. One study could contribute several episodes." loading="lazy" decoding="async"></a>
-            <figcaption><b>Figure 2</b> How we selected sources and identified failures.</figcaption>
+            <figcaption><b>Figure 2</b> Of 1,600 sources, 1,233 described at least one failure. The review identified 4,548 failure episodes.</figcaption>
           </figure>
-          <figure class="exhibit readings">
-            <h3>Which changes were tested?</h3>
-            <p>Researchers reported comparative evaluations for <strong>23.3%</strong> of tool changes and <strong>4.7%</strong> of changes to work practices. The difference leaves the relative effectiveness of the two approaches open.</p>
+          <figure class="exhibit">
             <a class="figure-link" href="assets/verify-fig3.png" aria-label="Enlarge Figure 3"><img src="assets/verify-fig3.png" width="2171" height="838" alt="Figure 3. The darkest segment shows how often a response was evaluated against a comparison, by failure family and type of response." loading="lazy" decoding="async"></a>
-            <figcaption><b>Figure 3</b> Dark blue marks responses tested against a comparison.</figcaption>
+            <figcaption><b>Figure 3</b> Dark blue marks comparative evaluations. They covered 23.3% of tool changes and 4.7% of changes to work practices.</figcaption>
           </figure>
         </div>
         <div class="interpretation">
@@ -182,10 +167,7 @@
         </div>
       </section>
 
-      <div class="source">
-        <span>Zhao et al. · Who Can Verify? · Figures 1–3 and Table 22.</span>
-        <a href="https://drive.google.com/file/d/1SSZTDZkNaiKq_maKJsVBa4NsbsGzClhy/view">Paper <span aria-hidden="true">↗</span></a>
-      </div>
+      <div class="source"><cite>Who Can Verify? Failures, Evidence, and Responsibility in AI-Mediated Research</cite></div>
     </article>
     <dialog id="figure" aria-labelledby="figure-caption">
       <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>

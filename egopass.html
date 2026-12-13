@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="EgoPass-Bench tests whether video models can identify which objects affect a pedestrian’s path. Explore the five tasks, try a question and compare 14 model configurations.">
+  <meta name="description" content="EgoPass-Bench tests whether video models can identify which objects affect a pedestrian’s path. Explore the five tasks, try a question and see the benchmark results.">
   <meta property="og:title" content="EgoPass-Bench | Hongyu Wang">
   <meta property="og:description" content="Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video">
   <meta property="og:type" content="article">
@@ -15,14 +15,14 @@
   <link rel="icon" href="favicon.svg?v=w1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=w1">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26-12-13i">
-  <link rel="stylesheet" href="labbridge.css?v=26-12-13d">
-  <link rel="stylesheet" href="guides.css?v=26-12-13h">
-  <link rel="stylesheet" href="evidence.css?v=26-12-13i">
+  <link rel="stylesheet" href="style.css?v=26-12-13k">
+  <link rel="stylesheet" href="labbridge.css?v=26-12-13k">
+  <link rel="stylesheet" href="guides.css?v=26-12-13k">
+  <link rel="stylesheet" href="evidence.css?v=26-12-13k">
   <script src="research.js?v=26-12-13g" defer></script>
-  <script src="readers.js?v=26-12-13h" defer></script>
-  <link rel="stylesheet" href="egopass.css?v=26-12-13i">
-  <script src="egopass.js?v=26-12-13i" defer></script>
+  <script src="readers.js?v=26-12-13k" defer></script>
+  <link rel="stylesheet" href="egopass.css?v=26-12-13k">
+  <script src="egopass.js?v=26-12-13k" defer></script>
   <title>EgoPass-Bench | Hongyu Wang</title>
 </head>
 <body id="top" class="ego">
@@ -47,7 +47,6 @@
           <h1>EgoPass-Bench</h1>
           <p class="subtitle">Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video</p>
           <p class="byline"><strong>Hongyu Wang</strong>, Chuhan Li, Congjin Xu, Xuandong Zhao, and Hua Shen</p>
-          <div class="paper-actions"><a href="https://arxiv.org/abs/2611.24995">Read the paper <span aria-hidden="true">↗</span></a><a href="#try">Try a question <span aria-hidden="true">↓</span></a></div>
         </div>
         <figure class="exhibit">
           <a class="figure-link" href="assets/egopass-fig1.png" aria-label="Open the complete Figure 1"><img src="assets/ego-path.jpg" fetchpriority="high" width="1454" height="880" alt="Figure 1. A pedestrian and a car approach a shared point. Time markers trace when each would reach it."></a>
@@ -57,39 +56,27 @@
 
       <section class="chapter" id="tasks">
         <p class="label">01 / Benchmark</p>
-        <h2>What matters to the person walking?</h2>
-        <p class="dek">A scooter can move across the image while standing still. A pole can stay in place and still force a change of course. We designed five tasks to separate what moves in a scene from what affects the wearer’s path.</p>
-        <dl class="findings" aria-label="Benchmark size">
-          <div><dt>Manually reviewed clips recorded with smart glasses</dt><dd>284</dd></div>
-          <div><dt>Questions about motion, passage and relevant objects</dt><dd>2,201</dd></div>
-          <div><dt>Model configurations across frame and video inputs</dt><dd>14</dd></div>
-        </dl>
-        <div class="task-view" data-switch aria-labelledby="task-heading">
+        <h2>One scene, five questions</h2>
+        <p class="dek">EgoPass-Bench includes 2,201 questions across 284 clips recorded with smart glasses. The first four tasks offer answer choices. The fifth asks the model to find relevant objects on its own.</p>
+        <div class="task-view">
           <figure class="exhibit">
             <a class="figure-link" href="assets/ego-motion.jpg" aria-label="Enlarge Figure 2"><img src="assets/ego-motion.jpg" width="2261" height="1002" alt="Figure 2. Six frames show the wearer moving forward and turning the camera. A white pole is on the sidewalk and a white scooter is on the road." loading="lazy"></a>
-            <figcaption><b>Figure 2</b> Five questions draw on the same sequence. The scooter is outlined in blue and the pole in red.</figcaption>
+            <figcaption><b>Figure 2</b> The white scooter is outlined in blue and the pole in red.</figcaption>
           </figure>
-          <div>
-            <h3 id="task-heading">One scene, five tasks</h3>
-            <div class="choices" hidden>
-              <button type="button">Motion</button>
-              <button type="button">Passage</button>
-              <button type="button">Discovery</button>
-            </div>
-            <div class="answers" aria-live="polite">
-              <div data-pane><h4>1–3 &nbsp; What moved?</h4><p>The wearer moves forward, and the camera turns. The view shifts without a turn in the walking path. The white scooter remains stationary.</p></div>
-              <div data-pane><h4>4 &nbsp; Does the scooter matter?</h4><p>At 0 and 2 seconds, the scooter leaves enough room for the wearer to pass. It requires no adjustment at either time.</p></div>
-              <div data-pane><h4>5 &nbsp; What did we leave unnamed?</h4><p>Without a target cue, the model must find relevant objects. Between 0 and 1.5 seconds, the white pole ahead requires more attention as the wearer approaches it.</p></div>
-            </div>
-          </div>
+          <ol class="task-list">
+            <li><h3>Is the wearer moving?</h3><p>Yes. The wearer is walking forward.</p></li>
+            <li><h3>Does the wearer turn or just look to the side?</h3><p>The camera turns as the wearer continues straight ahead.</p></li>
+            <li><h3>Is the white scooter moving?</h3><p>The scooter is stationary.</p></li>
+            <li><h3>How does the scooter affect passage at 0 and 2 seconds?</h3><p>It does not affect the wearer’s path at either time.</p></li>
+            <li><h3>Which objects need more or less attention?</h3><p>From 0 to 1.5 seconds, the white pole ahead requires more attention as the wearer approaches.</p></li>
+          </ol>
         </div>
-        <p class="credit">As first author, I built the question set, designed 394 pairs of questions about the same targets, led the human baseline study and implemented the one-to-one matching used to score object discovery.</p>
       </section>
 
       <section class="chapter" id="try">
         <p class="label">02 / Try a benchmark question</p>
-        <h2>Does this pedestrian need more attention?</h2>
-        <p class="dek">Watch the person in dark clothing, outlined in orange. Compare the space available to the wearer at 16.0 and 17.5 seconds.</p>
+        <h2>An approaching pedestrian</h2>
+        <p class="dek">Compare the space around the pedestrian outlined in orange at 16.0 and 17.5 seconds.</p>
         <figure class="exhibit sequence">
           <a class="figure-link" href="assets/ego-frames.jpg" aria-label="Enlarge the six frames from Figure 3"><img src="assets/ego-frames.jpg" width="1637" height="491" loading="lazy" alt="Six views of a pedestrian approaching and stepping to the left. The space to the right opens between 16.0 and 17.5 seconds."></a>
           <figcaption><b>Figure 3</b> <span class="wide-note">Six frames at half-second intervals.</span><span class="small-note">The two comparison frames. Tap to view all six.</span></figcaption>
@@ -114,88 +101,16 @@
             </div>
           </div>
         </div>
-        <details class="paper-detail">
-          <summary>View Figure 3 with all model answers and discovery results</summary>
-          <figure class="exhibit">
-            <a class="figure-link" href="assets/ego-yield.jpg" aria-label="Enlarge Figure 3"><img src="assets/ego-yield.jpg" width="2100" height="860" alt="Figure 3. Model responses to the pedestrian question and family-level discovery scores for 574 questions." loading="lazy"></a>
-            <figcaption><b>Figure 3</b> The left panel shows a single question. The right panel compares matched and extra reports across all discovery questions.</figcaption>
-          </figure>
-        </details>
+        <a class="figure-link full-figure" data-caption="Figure 3. Model answers for this pedestrian and discovery scores across 574 questions." href="assets/ego-yield.jpg">View Figure 3 with all model answers <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="chapter" id="results">
-        <p class="label">03 / Results</p>
-        <h2>What did the models miss?</h2>
-        <div class="split-evidence matched">
-          <div>
-            <h3>Two questions about the same target</h3>
-            <p>We paired 394 questions about object motion with questions about how the same object affected passage. GPT-6 Astra answered the motion question correctly but missed the passage question in <strong>107 pairs</strong>. The reverse happened in nine.</p>
-          </div>
-          <div class="paired-plot">
-            <div class="plot-heading">GPT-6 Astra · 394 paired comparisons</div>
-            <div class="plot-line"><span>Object motion</span><b>360 / 394</b><strong>91.37%</strong></div>
-            <div class="plot-track"><span style="width:91.37%"></span></div>
-            <div class="plot-line"><span>Passage judgment</span><b>262 / 394</b><strong>66.50%</strong></div>
-            <div class="plot-track"><span style="width:66.50%"></span></div>
-            <p>Paired difference of 24.9 percentage points (95% CI ±5.2).</p>
-          </div>
-        </div>
-        <div class="split-evidence benchmark">
-          <div>
-            <h3>Results across the full benchmark</h3>
-            <p>Here each task uses its own set of questions. Across 574 discovery questions, models had to name the relevant objects without any hints. Extra objects lowered the score. When nothing constrained the path, the correct response was an empty set.</p>
-            <p>The two human participants averaged <strong>79.46%</strong> on discovery. The highest model score was <strong>55.73%</strong>.</p>
-          </div>
-          <div class="score-reader" hidden>
-            <label for="configuration">Compare a model with the human mean</label>
-            <select id="configuration">
-                <optgroup label="Chronological frames">
-                  <option data-scores="91.29 49.48 55.73 48.26">GPT-6 Astra · Frames</option>
-                  <option data-scores="87.29 48.00 52.11 43.80">Gemini 3.8 Flash · Frames</option>
-                  <option data-scores="87.53 38.67 43.88 33.45">Qwen3.8 Max · Frames</option>
-                  <option data-scores="86.59 46.81 44.56 35.54">GPT-5.6 Sol · Frames</option>
-                  <option data-scores="84.24 46.96 45.40 34.21">Gemini 3.1 Pro · Frames</option>
-                  <option data-scores="85.41 40.30 40.17 29.49">Qwen3.8 Flash · Frames</option>
-                  <option data-scores="80.00 33.19 29.46 14.44">Llama 4 Maverick · Frames</option>
-                  <option data-scores="73.88 32.59 39.91 28.70">Llama 4 Scout · Frames</option>
-                </optgroup>
-                <optgroup label="Native video">
-                  <option data-scores="84.00 41.48 40.08 28.97">Qwen3.8 Max · Video</option>
-                  <option data-scores="83.29 38.52 34.82 29.07">Qwen3.8 Flash · Video</option>
-                  <option data-scores="79.06 37.19 29.20 24.30">Qwen3.5-397B · Video</option>
-                  <option data-scores="81.65 41.04 39.65 29.82">GLM-5.3 Flash · Video</option>
-                  <option data-scores="81.18 37.04 37.00 28.80">Gemma 4 31B · Video</option>
-                  <option data-scores="81.41 35.85 31.68 26.18">MiniMax M3 · Video</option>
-                </optgroup>
-            </select>
-            <table class="finding-table" aria-live="polite">
-              <caption class="sr">Table 2 results without visual history</caption>
-              <thead><tr><th scope="col">Task</th><th scope="col">Human</th><th scope="col">Model</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Object motion</th><td>94.12%</td><td></td></tr>
-                <tr><th scope="row">Passage relation</th><td>79.93%</td><td></td></tr>
-                <tr><th scope="row">Discovery</th><td>79.46%</td><td></td></tr>
-                <tr><th scope="row">Exact set and labels</th><td>77.79%</td><td></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <details class="paper-detail">
-          <summary>View Table 2 with all tasks and model configurations</summary>
-          <figure class="exhibit">
-            <a class="figure-link" href="assets/ego-table2.png" aria-label="Enlarge Table 2"><img src="assets/ego-table2.png" width="1998" height="1035" alt="Table 2. Performance of 14 visual configurations and three baselines without visual history." loading="lazy"></a>
-            <figcaption><b>Table 2</b> Scores use the current clip only. The appendix reports intervals and the treatment of ambiguous matches.</figcaption>
-          </figure>
-        </details>
-        <div class="interpretation">
-          <h3>What counts as relevant?</h3>
-          <p>We asked whether an object might obstruct the wearer’s path within two seconds, or whether the wearer would need to start adjusting within that time to avoid a later conflict. This definition explains why a stationary pole can matter more than a moving pedestrian.</p>
-        </div>
+        <h2>Results</h2>
+        <figure class="exhibit">
+          <a class="figure-link" href="assets/ego-table2.png" aria-label="Enlarge Table 2"><img src="assets/ego-table2.png" width="1998" height="1035" alt="Table 2. Performance of 14 visual configurations and three baselines without visual history." loading="lazy"></a>
+          <figcaption><b>Table 2</b> Performance on EgoPass-Bench without visual history (%).</figcaption>
+        </figure>
       </section>
-      <div class="source">
-        <span>Wang et al. · EgoPass-Bench · Figures 1–3, Table 2 and Appendix F.3</span>
-        <a href="https://arxiv.org/abs/2611.24995">Paper <span aria-hidden="true">↗</span></a>
-      </div>
     </article>
     <dialog id="figure" aria-labelledby="figure-caption">
       <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>

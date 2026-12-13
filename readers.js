@@ -120,7 +120,9 @@ const sectionLinks = [...document.querySelectorAll('.case-header nav a[href^="#"
 const chapters = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
 function updateNavigation() {
   const marker = Math.min(190, innerHeight / 3);
-  const active = chapters.filter(section => section.getBoundingClientRect().top <= marker).pop();
+  const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1;
+  const active = atEnd ? chapters[chapters.length - 1]
+    : chapters.filter(section => section.getBoundingClientRect().top <= marker).pop();
   sectionLinks.forEach((link, i) => {
     if (chapters[i] === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
