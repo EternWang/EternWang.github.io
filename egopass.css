@@ -1,11 +1,9 @@
-.ego-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:5%;align-items:center;padding:var(--intro-padding)}
-.ego-intro h1{margin:14px 0}
-.ego-intro .label,.answer-label{color:var(--teal);font-size:.77rem;font-weight:500;letter-spacing:.085em;text-transform:uppercase}
-.subtitle{font-size:var(--text-size);line-height:1.5;text-wrap:balance}
-.ego-intro .byline{max-width:46ch}
-.ego-intro .exhibit,.task-view .exhibit{margin-top:0}
-.ego-intro .exhibit .figure-link,.sequence .figure-link{padding:0;border:0;border-radius:6px}
-.ego-intro .figure-link:hover,.sequence .figure-link:hover{outline:2px solid var(--teal);outline-offset:3px}
+.ego .overview{max-width:720px}
+.ego .overview figcaption{text-align:center}
+.answer-label{color:var(--teal);font-size:.79rem;font-weight:500;letter-spacing:.085em;text-transform:uppercase}
+.task-view .exhibit{margin-top:0}
+.ego .overview .figure-link,.sequence .figure-link{padding:0;border:0;border-radius:6px}
+.ego .overview .figure-link:hover,.sequence .figure-link:hover{outline:2px solid var(--teal);outline-offset:3px}
 .task-view,.question{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:4%;align-items:center}
 .task-view .exhibit .figure-link{padding:7px}
 .task-list{margin:0;list-style:none;padding:0;counter-reset:question}
@@ -27,16 +25,12 @@
 .answer{background:var(--tint);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:24px 28px;display:flex;align-items:center}
 .answer h3{margin:9px 0}
 .answer p+p{margin-top:.7em}
-.answer-label{font-size:.79rem}
 @media(max-width:960px){
-  .ego-intro{gap:4%}
   .task-view{grid-template-columns:1fr;gap:22px}
   .options{grid-template-columns:1fr}
 }
 @media(max-width:800px){
-  .ego-intro,.task-view,.question{grid-template-columns:minmax(0,1fr);gap:24px}
-  .ego-intro h1{margin:12px 0}
-  .ego-intro .subtitle{text-wrap:pretty;max-width:32ch}
+  .task-view,.question{grid-template-columns:minmax(0,1fr);gap:24px}
   .task-view{margin-top:20px}
   .options{grid-template-columns:repeat(2,1fr)}
   .answer{padding:18px}
@@ -53,7 +47,7 @@
   .options button{padding:12px 14px}
 }
 @media print{
-  .ego-intro,.task-view{display:block}
+  .task-view{display:block}
   .answer-box,.hint-text{display:none}
   .explanation[hidden]{display:block!important}
 }
