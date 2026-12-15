@@ -48,7 +48,7 @@
   .gap-summary{grid-row:1;margin-bottom:14px}
 }
 /* Show the original stacked plots in reading order without changing the file used for zoom. */
-.exhibit .paired-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center;color:var(--ink);font-size:1.02rem;font-weight:550;padding:16px 10px 0}
+.exhibit .paired-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center;color:#1c1a16;font-size:1.02rem;font-weight:550;padding:16px 10px 0}
 .paired-plots span{display:grid;gap:8px}
 .paired-plots span+span{border-left:1px solid var(--rule)}
 .paired-plots img{aspect-ratio:1481/890;object-fit:cover;object-position:center top}

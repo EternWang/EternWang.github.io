@@ -16,7 +16,7 @@ p,.panels figcaption{font-size:var(--text-size);line-height:1.61;text-wrap:prett
 .byline{line-height:1.5;text-wrap:balance}
 .byline strong{color:var(--ink);font-weight:600}
 .publication-status{margin-top:6px;font:500 .79rem/1.6 var(--mono);letter-spacing:.025em;color:var(--teal)}
-.paper-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:42px;padding:9px 17px;background:#352f29;color:#fff;border-radius:6px;font-size:.98rem;line-height:1.2}
+.paper-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:42px;padding:9px 17px;background:var(--action);color:var(--on-accent);border-radius:6px;font-size:.98rem;line-height:1.2}
 .paper-link:hover{background:var(--teal);text-decoration:none}
 .summary,.dek{color:var(--mid)}
 .summary{max-width:46rem;margin:24px auto 0;text-wrap:balance}
@@ -33,7 +33,7 @@ h3{font:500 1.22rem/1.3 var(--serif);letter-spacing:-.01em}
 .exhibit .figure-link,.panels .figure-link{display:block;border:1px solid var(--rule);border-radius:5px;overflow:hidden;background:#fff;padding:clamp(10px,1.6vw,22px)}
 .exhibit .figure-link:hover,.panels .figure-link:hover{border-color:#a7a29b}
 .exhibit img,.panels img{display:block;width:100%;height:auto}
-.exhibit figcaption{margin-top:11px;color:#595345;font-size:.94rem;line-height:1.5;text-wrap:pretty}
+.exhibit figcaption{margin-top:11px;color:var(--caption);font-size:.94rem;line-height:1.5;text-wrap:pretty}
 .exhibit b{font-weight:600;color:var(--ink);margin-right:.65em}
 .observation{display:grid;grid-template-columns:32% minmax(0,1fr);gap:5%;margin-top:32px;align-items:center}
 .observation p{max-width:68ch}
@@ -95,6 +95,13 @@ footer .back{margin-right:auto}
   .exhibit figcaption{font-size:.84rem}
   .exhibit a.figure-link{padding:6px}
   #figure{padding:36px 8px 13px}
+}
+@media(max-width:379px){
+  /* Keep the home link and theme switch on the same line on narrow phones. */
+  :root[data-theme] .case-header .home{
+    flex:0 0 34px;height:38px;font-size:0;
+    background:url(favicon.svg) left center / 23px no-repeat;
+  }
 }
 @media(max-width:375px){
   .case-header .frame{font-size:.78rem}

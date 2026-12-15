@@ -23,7 +23,7 @@
 .payoffs td{padding:0;text-align:center}
 .payoffs tbody td,.payoffs button{background:var(--accent-bg);border-radius:6px;line-height:3.05}
 .payoffs button{display:block;width:100%;color:var(--ink)}
-.payoffs button[aria-pressed=true]{background:var(--teal);color:white;font-weight:600}
+.payoffs button[aria-pressed=true]{background:var(--teal);color:var(--on-accent);font-weight:600}
 .payoffs button:hover{box-shadow:0 0 0 2px var(--teal);text-decoration:none}
 .hint{text-align:center;margin-top:8px}
 @media(max-width:880px){
@@ -64,14 +64,15 @@
 .reader .reader-controls{grid-column:2;grid-row:1;min-width:0}
 .reader .exhibit .figure-link{padding:10px}
 .reader .plot{position:relative;display:block}
-.row-focus{position:absolute;inset-inline:0;background:var(--accent-bg);mix-blend-mode:multiply;border-left:3px solid var(--teal);pointer-events:none}
+/* The highlighted row always sits on the white background of the source plot. */
+.row-focus{position:absolute;inset-inline:0;background:#f1e3df;mix-blend-mode:multiply;border-left:3px solid #8a2d2d;pointer-events:none}
 .reader .stepper{display:flex;align-items:center;gap:8px;min-height:38px;flex-wrap:wrap}
 .stepper label{font-size:1.03rem;font-weight:570;letter-spacing:-.02em}
 .stepper .position,.measures,.probability,.barline{font-variant-numeric:tabular-nums}
 .stepper .position{color:var(--mid);margin-left:auto;white-space:nowrap;font-size:.88rem;margin-right:4px}
 .stepper button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);font:500 1.18rem/1 var(--serif)}
 .stepper button:hover{background:var(--accent-bg);text-decoration:none;border-color:var(--teal)}
-.reader select{font:530 1rem/1.4 var(--serif);color:var(--teal);width:100%;max-width:100%;padding:11px 8px;border-radius:5px;border:1px solid var(--rule);background:white;margin:13px 0 17px;cursor:pointer}
+.reader select{font:530 1rem/1.4 var(--serif);color:var(--teal);width:100%;max-width:100%;padding:11px 8px;border-radius:5px;border:1px solid var(--rule);background:var(--viewer);margin:13px 0 17px;cursor:pointer}
 .reader select:hover{border-color:var(--teal)}
 .reader .measures{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.28;letter-spacing:-.01em}
 .measures th,.measures td{text-align:right;padding:7px 0 7px 6px;border-bottom:1px solid var(--rule)}
