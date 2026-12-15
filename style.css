@@ -129,7 +129,7 @@ main.frame{container-type:inline-size}
 #ego .thumb>*{grid-area:1/1}
 #ego .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:bottom}
 .citation{min-width:0;display:flex;flex-direction:column}
-.paper h3{text-wrap:balance;font-size:2cqw;line-height:1.16;font-weight:550;letter-spacing:-.009em}
+.paper h3{font-size:2cqw;line-height:1.16;font-weight:550;letter-spacing:-.009em}
 .paper h3 span,.hero h1 span{white-space:nowrap}
 .authors,.venue,.finding{color:var(--mid);line-height:1.3;font-size:1.47cqw;text-wrap:pretty}
 .authors,.venue{font-optical-sizing:none}
@@ -215,7 +215,7 @@ footer span{margin-right:auto}
 @container(max-width:56rem){
   .paper{grid-template-columns:minmax(0,1fr);gap:20px;padding:clamp(13px,3cqw,24px)}
   .thumb{width:min(92%,480px);justify-self:center}
-  .paper h3{text-wrap:pretty;font-size:1.32rem;line-height:1.23}
+  .paper h3{font-size:1.32rem;line-height:1.23}
   .authors,.venue,.finding{font-size:1rem;line-height:1.43}
   .authors{padding-top:5px}
   .venue{margin-top:2px}
