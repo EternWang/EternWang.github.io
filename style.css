@@ -130,6 +130,9 @@ main.frame{container-type:inline-size}
 #ego .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:bottom}
 .citation{min-width:0;display:flex;flex-direction:column}
 .paper h3{font-size:2cqw;line-height:1.16;font-weight:550;letter-spacing:-.009em}
+@container (width > 56rem){
+  #legal h3{letter-spacing:-.016em}
+}
 .paper h3 span,.hero h1 span{white-space:nowrap}
 .authors,.venue,.finding{color:var(--mid);line-height:1.3;font-size:1.47cqw;text-wrap:pretty}
 .authors,.venue{font-optical-sizing:none}
