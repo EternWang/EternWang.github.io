@@ -4,6 +4,31 @@ if (publications) {
   const filters = document.querySelector('.views');
   const all = 'All';
 
+  // Native lazy loading can fetch the entire list before the first scroll.
+  // Observe the reserved frames so filters and direct links work in any order.
+  const thumbnails = publications.querySelectorAll('.thumb');
+  const observer = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) loadThumbnail(entry.target);
+        }
+      }, {rootMargin: '280px 0px'})
+    : null;
+
+  function loadThumbnail(link) {
+    const image = link.querySelector('img[data-src]');
+    observer?.unobserve(link);
+    if (!image) return;
+    image.src = image.dataset.src;
+    delete image.dataset.src;
+  }
+
+  for (const link of thumbnails) {
+    if (observer) observer.observe(link);
+    else loadThumbnail(link);
+  }
+  window.addEventListener('beforeprint', () => thumbnails.forEach(loadThumbnail));
+
   function filterBy(topic) {
     for (const button of filters.children) {
       button.setAttribute('aria-pressed', String(button.textContent === topic));

@@ -114,6 +114,7 @@ main.frame{container-type:inline-size}
 }
 /* Clip the same SVG as the zoom viewer, in its original viewBox coordinates. */
 .thumb{display:grid;align-items:center;overflow:hidden;min-width:0;padding:clamp(6px,.8cqw,9px);border:1px solid var(--rule);border-radius:11px;background:#fff}
+.thumb img[data-src]{visibility:hidden}
 .figure-crop{position:relative;overflow:hidden;width:100%;aspect-ratio:var(--w)/var(--h)}
 .figure-crop img{
   position:absolute;height:auto;width:calc(100% * var(--source-width,3000) / var(--w));
@@ -125,7 +126,8 @@ main.frame{container-type:inline-size}
 #verify .figure-crop{--x:1099;--y:14;--w:1891;--h:924}
 #bandits .figure-crop{--x:27;--y:127;--w:1509;--h:887}
 #ego .thumb{padding:0}
-#ego .thumb>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:bottom}
+#ego .thumb>*{grid-area:1/1}
+#ego .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:bottom}
 .citation{min-width:0;display:flex;flex-direction:column}
 .paper h3{text-wrap:balance;font-size:2cqw;line-height:1.16;font-weight:550;letter-spacing:-.009em}
 .paper h3 span,.hero h1 span{white-space:nowrap}
