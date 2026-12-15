@@ -120,7 +120,8 @@ main.frame{container-type:inline-size}
   position:absolute;height:auto;width:calc(100% * var(--source-width,3000) / var(--w));
   left:calc(-100% * var(--x) / var(--w));top:calc(-100% * var(--y) / var(--h))
 }
-#legal .figure-crop{--source-width:1926.7346;--x:24;--y:22;--w:1879;--h:838}
+#legal .thumb{width:min(100%,480px);padding:2px}
+#legal .thumb img{display:block;width:100%;height:auto}
 #join .figure-crop{--x:0;--y:5;--w:3000;--h:1568}
 #enough .figure-crop{--x:19;--y:14;--w:2959;--h:1383}
 #verify .figure-crop{--x:1099;--y:14;--w:1891;--h:924}
@@ -139,6 +140,9 @@ main.frame{container-type:inline-size}
 .authors{margin-top:auto;padding-top:.33cqw}
 .authors strong{font-weight:650;color:var(--ink)}
 .venue{color:var(--muted);margin-top:.09cqw}
+#legal .authors{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .72em;padding-top:.58em}
+#legal .authors span{white-space:nowrap}
+#legal .venue{margin-top:.26em}
 .finding{margin-top:auto;padding-top:.58cqw;font-size:1.53cqw;line-height:1.32}
 .refs{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:.74cqw}
 .refs a{font-size:.76rem;min-height:2.9cqw;padding:.34cqw 11px;gap:6px}
