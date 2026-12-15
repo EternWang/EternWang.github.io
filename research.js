@@ -2,6 +2,7 @@ const publications = document.querySelector('#papers-list');
 if (publications) {
   const papers = [...publications.querySelectorAll('.paper')];
   const filters = document.querySelector('.views');
+  const picker = document.querySelector('.topic select');
   const all = 'All';
 
   // Native lazy loading can fetch the entire list before the first scroll.
@@ -19,6 +20,7 @@ if (publications) {
     const image = link.querySelector('img[data-src]');
     observer?.unobserve(link);
     if (!image) return;
+    if (image.dataset.srcset) image.srcset = image.dataset.srcset;
     image.src = image.dataset.src;
     delete image.dataset.src;
   }
@@ -30,6 +32,7 @@ if (publications) {
   window.addEventListener('beforeprint', () => thumbnails.forEach(loadThumbnail));
 
   function filterBy(topic) {
+    picker.value = topic;
     for (const button of filters.children) {
       button.setAttribute('aria-pressed', String(button.textContent === topic));
     }
@@ -48,8 +51,10 @@ if (publications) {
     button.setAttribute('aria-pressed', String(topic === all));
     button.addEventListener('click', () => filterBy(topic));
     filters.append(button);
+    picker.add(new Option(topic === all ? 'All topics' : topic, topic));
   }
-  filters.hidden = false;
+  picker.addEventListener('change', () => filterBy(picker.value));
+  picker.parentElement.hidden = false;
 
   // Keep direct links to individual papers usable after filtering the list.
   const links = [...document.querySelectorAll('.mast nav a')];
@@ -90,66 +95,179 @@ if (viewer?.showModal) {
   frame.className = 'zoom-frame';
   frame.append(image);
   zoom.append(frame);
-  const size = document.createElement('button');
-  size.type = 'button';
-  size.className = 'size-toggle';
-  viewer.prepend(size);
-  // Keep the tapped part of a figure in view, or follow the selected table row.
-  let point = null;
-  function positionImage() {
-    if (!point || !image.naturalWidth) return;
-    const marker = frame.querySelector('.row-focus');
-    const y = marker ? marker.offsetTop + marker.offsetHeight / 2 : image.height * point.y;
-    zoom.scrollTo(image.width * point.x - zoom.clientWidth / 2, y - zoom.clientHeight / 2);
+  const controls = document.createElement('div');
+  controls.className = 'zoom-controls';
+  const levels = ['Fit', '2×', 'Full size'].map((label, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    if (index === 2) button.className = 'size-toggle';
+    button.addEventListener('click', () => {
+      const center = midpoint(zoom);
+      const focus = index && !expanded() ? initialFocus : relativePoint(image, center);
+      setLevel(index, focus);
+    });
+    controls.append(button);
+    return button;
+  });
+  viewer.prepend(controls);
+  const mobile = matchMedia('(max-width:740px), (pointer:coarse)');
+  const pointers = new Map();
+  let initialFocus, fitWidth, fullWidth, detailWidth, gesture, dragged;
+  let preview, region;
+  const expanded = () => zoom.getAttribute('aria-pressed') === 'true';
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+  function midpoint(element) {
+    const box = element.getBoundingClientRect();
+    return {x: box.left + box.width / 2, y: box.top + box.height / 2};
   }
-  function setZoom(expanded, event) {
-    size.textContent = expanded ? 'Fit to window' : 'Full size';
-    zoom.setAttribute('aria-label', size.textContent);
-    if (expanded) {
-      const box = image.getBoundingClientRect();
-      point = event.currentTarget === zoom && event.detail && box.width && box.height
-        ? { x: (event.clientX - box.left) / box.width, y: (event.clientY - box.top) / box.height }
-        : { x: 0.5, y: 0.5 };
-    } else {
-      point = null;
+
+  // Use the actual image rectangle, including any part cropped by its thumbnail.
+  function relativePoint(element, point) {
+    const box = element.getBoundingClientRect();
+    return {
+      x: box.width ? clamp((point.x - box.left) / box.width, 0, 1) : .5,
+      y: box.height ? clamp((point.y - box.top) / box.height, 0, 1) : .5
+    };
+  }
+
+  function showWidth(width, focus, target) {
+    const enlarged = width > fitWidth + 1;
+    zoom.setAttribute('aria-pressed', String(enlarged));
+    zoom.setAttribute('aria-label', enlarged ? 'Fit to window' : 'Zoom in');
+    image.style.width = enlarged ? width + 'px' : '';
+    const level = !enlarged ? 0 : width === fullWidth ? 2 : width === detailWidth ? 1 : -1;
+    levels.forEach((button, i) => button.setAttribute('aria-pressed', String(i === level)));
+    if (!enlarged) return zoom.scrollTo(0, 0);
+    const box = image.getBoundingClientRect();
+    const anchor = target || midpoint(zoom);
+    zoom.scrollBy(box.left + focus.x * box.width - anchor.x, box.top + focus.y * box.height - anchor.y);
+  }
+
+  function setLevel(index, focus) {
+    if (!fitWidth) return;
+    const width = [fitWidth, detailWidth, fullWidth][index];
+    showWidth(width, focus);
+  }
+
+  function prepareImage() {
+    if (!viewer.open || !image.naturalWidth) return;
+    viewer.removeAttribute('aria-busy');
+    zoom.setAttribute('aria-pressed', 'false');
+    image.style.width = '';
+    fitWidth = image.getBoundingClientRect().width;
+    fullWidth = image.src.endsWith('.svg') ? 3000 : image.naturalWidth;
+    initialFocus = {x:preview.x, y:preview.y};
+    let fraction = preview.fraction;
+    // EgoPass shows just the street scene, in pixels of the full two-panel figure.
+    if (region) {
+      const [x, y, w, h] = region;
+      initialFocus.x = (x + preview.x * w) / image.naturalWidth;
+      initialFocus.y = (y + preview.y * h) / image.naturalHeight;
+      fraction *= w / image.naturalWidth;
     }
-    zoom.setAttribute('aria-pressed', String(expanded));
-    if (expanded) positionImage();
-    else zoom.scrollTo(0, 0);
+    // For a cropped panel, magnify the visible detail rather than showing it at thumbnail scale.
+    const factor = mobile.matches ? Math.max(2, Math.round(2 / fraction)) : 2;
+    detailWidth = Math.min(fullWidth, fitWidth * factor);
+    levels[1].textContent = factor + '×';
+    levels[1].hidden = detailWidth === fullWidth;
+    const marker = frame.querySelector('.row-focus');
+    if (marker) initialFocus.y = (marker.offsetTop + marker.offsetHeight / 2) / image.height;
+    setLevel(mobile.matches ? 1 : 0, initialFocus);
   }
-  const toggleZoom = event => setZoom(!point, event);
-  zoom.addEventListener('click', toggleZoom);
-  size.addEventListener('click', toggleZoom);
-  image.addEventListener('load', positionImage);
+  image.addEventListener('load', prepareImage);
+  window.addEventListener('resize', () => {
+    if (viewer.open && fitWidth) prepareImage();
+  });
+
+  zoom.addEventListener('click', event => {
+    if (dragged && event.detail) return;
+    const point = event.detail ? relativePoint(image, {x:event.clientX, y:event.clientY}) : initialFocus;
+    setLevel(expanded() ? 0 : mobile.matches ? 1 : 2, point);
+  });
   zoom.addEventListener('keydown', event => {
-    if (!point) return;
+    if (!expanded()) return;
     const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
     if (!move) return;
     event.preventDefault();
     zoom.scrollBy(move[0] * zoom.clientWidth / 4, move[1] * zoom.clientHeight / 4);
   });
+
+  // One pointer pans. Two pointers scale around the image point under their midpoint.
+  function measurePointers() {
+    const [a,b] = pointers.values();
+    return b ? {x:(a.x+b.x)/2, y:(a.y+b.y)/2, distance:Math.hypot(b.x-a.x, b.y-a.y)} : a;
+  }
+  function startGesture() {
+    const center = measurePointers();
+    gesture = {center, left:zoom.scrollLeft, top:zoom.scrollTop,
+      width:image.getBoundingClientRect().width, focus:relativePoint(image, center)};
+  }
+  zoom.addEventListener('pointerdown', event => {
+    if (!fitWidth || event.button !== 0 || pointers.size >= 2) return;
+    dragged = pointers.size > 0;
+    zoom.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, {x:event.clientX, y:event.clientY});
+    startGesture();
+  });
+  zoom.addEventListener('pointermove', event => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, {x:event.clientX, y:event.clientY});
+    const point = measurePointers();
+    if (pointers.size === 2) {
+      const scale = point.distance / Math.max(1, gesture.center.distance);
+      showWidth(clamp(gesture.width * scale, fitWidth, fullWidth), gesture.focus, point);
+    } else {
+      const dx = point.x - gesture.center.x, dy = point.y - gesture.center.y;
+      if (Math.hypot(dx, dy) > 4) dragged = true;
+      if (dragged) zoom.scrollTo(gesture.left - dx, gesture.top - dy);
+    }
+  });
+  zoom.addEventListener('lostpointercapture', event => {
+    if (pointers.delete(event.pointerId) && pointers.size) startGesture();
+  });
+
   for (const link of document.querySelectorAll('.figure-link')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      const source = link.querySelector('img');
+      const point = event.detail ? {x:event.clientX, y:event.clientY} : midpoint(link);
+      preview = relativePoint(source, point);
+      preview.fraction = Math.min(1, link.clientWidth / (source.width || 1));
+      region = link.dataset.previewRegion?.split(' ').map(Number);
+      if (region) {
+        // The homepage trims the top of the street scene to 16:9.
+        const visible = source.height / source.width * region[2] / region[3];
+        preview.y = 1 - (1 - preview.y) * Math.min(1, visible);
+      }
       frame.querySelector('.row-focus')?.remove();
       const highlight = link.querySelector('.row-focus:not([hidden])');
       if (highlight) frame.append(highlight.cloneNode(false));
-      image.src = link.href;
-      caption.textContent = link.dataset.caption || link.querySelector('img').alt;
+      caption.textContent = link.dataset.caption || source.alt;
       if (highlight) {
         const select = link.closest('[data-reader]').querySelector('select');
         caption.textContent = select.selectedOptions[0].text + ' · ' + caption.textContent;
       }
-      setZoom(false);
+      fitWidth = 0;
+      viewer.setAttribute('aria-busy', 'true');
       viewer.showModal();
       viewer.scrollTop = 0;
+      image.src = link.href;
     });
   }
+  image.addEventListener('error', () => {
+    if (!viewer.open) return;
+    viewer.removeAttribute('aria-busy');
+    caption.textContent = 'Could not load this figure. Close and try again.';
+  });
   viewer.addEventListener('close', () => {
     if (viewer.open) return;
-    point = null;
+    pointers.clear();
+    fitWidth = 0;
     image.removeAttribute('src');
+    image.style.width = '';
   });
   viewer.addEventListener('click', event => {
     if (event.target !== viewer) return;

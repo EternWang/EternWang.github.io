@@ -16,8 +16,8 @@
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js?v=26-12-15a"></script>
-  <link rel="stylesheet" href="style.css?v=26-12-15f">
-  <script src="research.js?v=26-12-15b" defer></script>
+  <link rel="stylesheet" href="style.css?v=26-12-15g">
+  <script src="research.js?v=26-12-15g" defer></script>
   <title>Hongyu Wang | Research</title>
 </head>
 <body id="top">
@@ -66,7 +66,8 @@
 
     <section class="section" id="research" aria-labelledby="papers">
       <h2 id="papers">Research</h2>
-      <div class="views" role="group" aria-label="Filter research by topic" hidden></div>
+      <div class="views" role="group" aria-label="Filter research by topic"></div>
+      <div class="topic" hidden><select aria-label="Filter research by topic" aria-controls="papers-list"></select></div>
       <div id="results" class="sr" role="status"></div>
       <div id="papers-list">
         <article class="paper" id="legal" data-topic="Model evaluation">
@@ -93,7 +94,7 @@
           </div>
         </article>
         <article class="paper" id="ego" data-topic="Model evaluation">
-          <a class="thumb figure-link" href="assets/figures/egopass-overview.jpg" aria-label="View the full EgoPass-Bench Figure 1"><img data-src="assets/figures/egopass-preview.jpg" width="1785" height="1083" decoding="async" alt="EgoPass-Bench, Figure 1. The wearer’s path and a car’s trajectory intersect. The timing of their movements matters for passage."><noscript><img src="assets/figures/egopass-preview.jpg" alt=""></noscript></a>
+          <a class="thumb figure-link" href="assets/figures/egopass-overview.jpg" data-preview-region="42 48 1785 1083" aria-label="View the full EgoPass-Bench Figure 1"><img data-src="assets/responsive/egopass-900.jpg" data-srcset="assets/responsive/egopass-540.jpg 540w, assets/responsive/egopass-900.jpg 900w, assets/responsive/egopass-1280.jpg 1280w, assets/figures/egopass-preview.jpg 1785w" sizes="(max-width: 610px) calc(100vw - 32px), (max-width: 984px) 480px, 360px" width="1785" height="1083" decoding="async" alt="EgoPass-Bench, Figure 1. The wearer’s path and a car’s trajectory intersect. The timing of their movements matters for passage."><noscript><img src="assets/responsive/egopass-900.jpg" alt=""></noscript></a>
           <div class="citation">
             <h3><a href="egopass.html">EgoPass-Bench: Identifying Objects That May Affect the Wearer’s Passage in Egocentric Video</a></h3>
             <p class="authors"><strong>Hongyu Wang</strong>, Chuhan Li, Congjin Xu, Xuandong Zhao, and Hua Shen</p>
@@ -122,7 +123,7 @@
         </article>
         <article class="paper" id="enough" data-topic="Human–AI interaction">
           <a class="thumb figure-link" href="assets/figures/enough.svg" aria-label="Enlarge Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification.">
-            <span class="figure-crop"><img data-src="assets/figures/enough.svg" width="3000" height="1429" decoding="async" alt="Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."><noscript><img src="assets/figures/enough.svg" alt=""></noscript></span>
+            <span class="figure-crop"><img data-src="assets/responsive/enough-list.svg" width="3000" height="1429" decoding="async" alt="Enough for What?, Figure 1. Interviews, two scenario studies and findings about verification."><noscript><img src="assets/responsive/enough-list.svg" alt=""></noscript></span>
           </a>
           <div class="citation">
             <h3><a href="enough-for-what.html">Enough for What? Early-Career Researchers’ Verification of <span>AI-Assisted</span> Research</a></h3>
