@@ -140,9 +140,9 @@ main.frame{container-type:inline-size}
 .authors{margin-top:auto;padding-top:.33cqw}
 .authors strong{font-weight:650;color:var(--ink)}
 .venue{color:var(--muted);margin-top:.09cqw}
-#legal .authors{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .72em;padding-top:.58em}
+#legal .authors,#legal .venue{margin-top:.5em}
+#legal .authors{padding-top:0}
 #legal .authors span{white-space:nowrap}
-#legal .venue{margin-top:.26em}
 .finding{margin-top:auto;padding-top:.58cqw;font-size:1.53cqw;line-height:1.32}
 .refs{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:.74cqw}
 .refs a{font-size:.76rem;min-height:2.9cqw;padding:.34cqw 11px;gap:6px}
