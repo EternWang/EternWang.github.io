@@ -142,6 +142,9 @@ main.frame{container-type:inline-size}
 .authors strong{font-weight:650;color:var(--ink)}
 .venue{color:var(--muted);margin-top:.09cqw}
 #legal .authors,#legal .venue{margin-top:.5em}
+#legal .venue{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .75em}
+.award-nomination{display:inline-flex;align-items:center;gap:.3em;font-weight:700;color:var(--gold)}
+.award-nomination svg{flex:none;width:1em;height:1em}
 #legal .authors{padding-top:0}
 #legal .authors span{white-space:nowrap}
 .finding{margin-top:auto;padding-top:.58cqw;font-size:max(.9375rem,1.53cqw);line-height:1.32}
